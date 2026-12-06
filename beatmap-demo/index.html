@@ -294,7 +294,8 @@
     backgroundEnabled.onchange = () => {
       trackMenu.disabled = busy || Boolean(session) || sourceMenu.value === "live" || !backgroundEnabled.checked;
       if (session) {
-        session.musicGain.gain.setTargetAtTime(backgroundEnabled.checked ? 1 : 0,
+        if (session.media) session.media.muted = !backgroundEnabled.checked;
+        else session.musicGain.gain.setTargetAtTime(backgroundEnabled.checked ? 1 : 0,
           audioContext.currentTime, 0.015);
       }
     };
@@ -324,6 +325,7 @@
     let audioContext;
     let assets;
     let session;
+    let loading;
 
     function appendSong(song) {
       songs.push(song);
@@ -383,17 +385,20 @@
     });
 
     let pendingAudio;
-    async function fetchFile(path) {
-      const url = path.split("/").map(encodeURIComponent).join("/");
-      const response = await fetch(url, { cache: "no-cache" });
+    function assetUrl(path) {
+      return path.split("/").map(encodeURIComponent).join("/");
+    }
+
+    async function fetchFile(path, signal) {
+      const response = await fetch(assetUrl(path), { signal });
       if (!response.ok) throw new Error(`无法读取 ${path}（HTTP ${response.status}）`);
       return response;
     }
 
-    async function loadAssets() {
+    async function loadAssets(job, selection) {
       const song = songs[songMenu.selectedIndex];
       async function loadMusic(name) {
-        const response = await fetchFile(name);
+        const response = await fetchFile(name, job.controller.signal);
         return audioContext.decodeAudioData(await response.arrayBuffer());
       }
       if (sourceMenu.value === "live") {
@@ -406,7 +411,7 @@
           read: createLiveRhythmReader(playback, true), notes: [],
           laneGaps: stemLanes.map(stem => stem.gaps[settings[stem.id]] ?? Infinity) };
       }
-      const chart = await (await fetchFile(song.chart)).json();
+      const chart = await (await fetchFile(song.chart, job.controller.signal)).json();
       if (chart.audio !== song.audio) throw new Error("谱面和歌曲文件不匹配，请重新生成歌曲列表。");
       if (!Number.isFinite(chart?.bpm) || chart.bpm <= 0 ||
           !Array.isArray(chart.notes) || chart.notes.length === 0 ||
@@ -416,24 +421,33 @@
             (note.lane === undefined || (Number.isInteger(note.lane) && note.lane >= 0 && note.lane < 4)))) {
         throw new Error("beatmap.json 的 BPM 或节拍数据无效。");
       }
-      const track = backgroundEnabled.checked ? trackMenu.value : "original";
-      const playback = await loadMusic(track === "original" ? song.audio : song.stems[track]);
-      const notes = selectChartNotes(chart.notes, selectedStems(), playback.duration);
+      const { track, media: playback } = selection;
+      const notes = selectChartNotes(chart.notes, selectedStems(), playback.duration || Infinity);
       if (!notes.length) throw new Error("所选声轨没有可玩的音符，请启用其他声轨。");
       return { playback, notes, bpm: chart.bpm, name: song.name,
         method: chart.method, track };
     }
 
     function clearPlayback(message) {
+      if (loading) {
+        clearTimeout(loading.timeout);
+        loading.controller.abort();
+        releaseMedia(loading.media);
+        loading = null;
+      }
       if (session?.gettingReady) rhythmGuide.dismiss();
       if (session) {
         clearInterval(session.timer);
         session.guide.disconnect();
-        session.musicGain.disconnect();
+        session.musicGain?.disconnect();
         cancelAnimationFrame(session.frame);
-        session.source.onended = null;
-        if (!session.ended) session.source.stop();
-        session.source.disconnect();
+        clearTimeout(session.mediaTimeout);
+        if (session.source) {
+          session.source.onended = null;
+          if (!session.ended) session.source.stop();
+          session.source.disconnect();
+        }
+        releaseMedia(session.media);
         session = null;
       }
       stage.querySelectorAll(".note, .hold-beam, .hit-burst").forEach(element => element.remove());
@@ -441,6 +455,7 @@
       busy = false;
       addSong.disabled = rhythmHelp.disabled = songMenu.disabled = sourceMenu.disabled = false;
       backgroundEnabled.disabled = false;
+      play.textContent = "播放";
       trackMenu.disabled = sourceMenu.value === "live" || !backgroundEnabled.checked;
       syncStemOptions();
       stop.disabled = true;
@@ -449,6 +464,10 @@
     }
 
     function audibleSeconds(run) {
+      if (run.media) {
+        if (run.mediaStarted) return run.media.currentTime;
+        return Math.min(-0.001, (performance.now() - run.mediaStartAt) / 1000);
+      }
       const contextTime = audioContext.currentTime;
       const output = audioContext.getOutputTimestamp?.();
       const heardTime = output?.performanceTime > 0
@@ -458,6 +477,7 @@
     }
 
     function scheduleVoice(note, at, output) {
+      if (audioContext.state !== "running") return;
       const voice = voices[note.type];
       const osc = audioContext.createOscillator();
       const gain = audioContext.createGain();
@@ -476,7 +496,7 @@
     }
 
     function prepareNotes(run) {
-      const elapsed = audioContext.currentTime - run.startTime;
+      const elapsed = run.media ? audibleSeconds(run) : audioContext.currentTime - run.startTime;
       if (assets.read) {
         for (const beat of assets.read(Math.max(0, elapsed))) {
           const direction = beat.key === "swipeUp" ? "up" : beat.key === "swipeDown" ? "down" : null;
@@ -488,9 +508,11 @@
             lane, pitch_direction: direction, judged: false});
         }
       }
-      while (run.cue < assets.notes.length && assets.notes[run.cue].time <= elapsed + 0.42) {
+      if (run.media && (!run.mediaStarted || run.media.paused || run.media.readyState < 3)) return;
+      const lead = run.media ? 0.08 : 0.42;
+      while (run.cue < assets.notes.length && assets.notes[run.cue].time <= elapsed + lead) {
         const note = assets.notes[run.cue++];
-        const at = run.startTime + note.time;
+        const at = run.media ? audioContext.currentTime + note.time - elapsed : run.startTime + note.time;
         if (listen.checked && assets.track === "original" && at >= audioContext.currentTime) {
           scheduleVoice(note, at, run.guide);
         }
@@ -526,6 +548,8 @@
     }
 
     function render(run) {
+      if (run.media && !run.mediaStarted && !run.mediaStarting && !run.waitingForTap &&
+          performance.now() >= run.mediaStartAt) startMedia(run);
       const elapsed = audibleSeconds(run);
       if (run.gettingReady) {
         if (elapsed >= -approachSeconds) {
@@ -541,7 +565,7 @@
           }
         }
       }
-      const second = Math.floor(Math.max(0, Math.min(elapsed, assets.playback.duration)));
+      const second = Math.floor(Math.max(0, Math.min(elapsed, assets.playback.duration || Infinity)));
       const clockText = `${Math.floor(second / 60)}:${String(second % 60).padStart(2, "0")}`;
       if (clock.value !== clockText) clock.value = clockText;
 
@@ -628,7 +652,7 @@
         return true;
       });
 
-      if (run.ended && elapsed >= assets.playback.duration && run.falling.length === 0) {
+      if (run.ended && (run.media || (elapsed >= assets.playback.duration && run.falling.length === 0))) {
         clearPlayback(`播放结束 · 命中 ${run.hits}/${assets.notes.length} · ${run.score} 分`);
         return;
       }
@@ -775,12 +799,63 @@
       for (const lane of [...session.activeHolds.keys()]) finishHold(session, lane, false);
     });
 
+    function releaseMedia(media) {
+      if (!media) return;
+      media.onended = media.onerror = media.onwaiting = media.onplaying = null;
+      media.pause();
+      media.removeAttribute("src");
+      media.load();
+    }
+
+    async function startMedia(run) {
+      run.waitingForTap = false;
+      run.mediaStarting = true;
+      play.disabled = true;
+      play.textContent = "播放";
+      playbackStatus.textContent = "正在缓冲音乐…";
+      run.mediaTimeout = setTimeout(() => {
+        if (session === run) clearPlayback("音乐缓冲超时，可重试或切回原曲。");
+      }, 25000);
+      try {
+        await run.media.play();
+        if (session !== run) return;
+        run.mediaStarted = true;
+        playbackStatus.textContent = run.label;
+      } catch (error) {
+        if (session !== run) return;
+        if (error.name === "NotAllowedError") {
+          run.waitingForTap = true;
+          playbackStatus.textContent = "请再点一次播放，开启声音。";
+          play.textContent = "开启声音";
+          play.disabled = false;
+        } else {
+          clearPlayback("无法播放音乐，可重试或切回原曲。");
+        }
+      } finally {
+        clearTimeout(run.mediaTimeout);
+        run.mediaStarting = false;
+      }
+    }
+
     play.addEventListener("click", async () => {
+      if (session?.waitingForTap) {
+        audioContext.resume().catch(() => {});
+        void startMedia(session);
+        return;
+      }
+      if (session || busy) return;
       busy = true;
+      const job = { controller: new AbortController(), media: null, timeout: 0 };
+      let run;
+      loading = job;
+      job.timeout = setTimeout(() => {
+        if (loading === job) clearPlayback("读取超时，可重试或切回原曲。");
+      }, 30000);
       rhythmGuide.dismiss();
       play.disabled = addSong.disabled = rhythmHelp.disabled = true;
       songMenu.disabled = sourceMenu.disabled = trackMenu.disabled = true;
       backgroundEnabled.disabled = true;
+      stop.disabled = false;
       syncStemOptions(true);
       playbackStatus.textContent = "正在读取音乐和谱面…";
       scoreOutput.textContent = comboOutput.textContent = "0";
@@ -790,37 +865,68 @@
           throw new Error("请通过本地 HTTP 服务打开此页。");
         }
         audioContext ??= new AudioContext();
-        await audioContext.resume();
-        assets = await loadAssets();
+        let selection;
+        if (sourceMenu.value === "chart") {
+          const song = songs[songMenu.selectedIndex];
+          const track = backgroundEnabled.checked ? trackMenu.value : "original";
+          const media = new Audio();
+          job.media = media;
+          media.preload = "auto";
+          media.muted = !backgroundEnabled.checked;
+          media.src = assetUrl(track === "original" ? song.audio : song.stems[track]);
+          selection = { track, media };
+          audioContext.resume().catch(() => {});
+        } else {
+          await audioContext.resume();
+          if (loading !== job) return;
+        }
+        const loaded = await loadAssets(job, selection);
+        if (loading !== job) return;
+        assets = loaded;
 
-        const source = audioContext.createBufferSource();
-        source.buffer = assets.playback;
-        const musicGain = audioContext.createGain();
-        musicGain.gain.value = backgroundEnabled.checked ? 1 : 0;
-        source.connect(musicGain).connect(audioContext.destination);
+        const media = job.media;
+        const source = media ? null : audioContext.createBufferSource();
+        const musicGain = media ? null : audioContext.createGain();
+        if (source) {
+          source.buffer = assets.playback;
+          musicGain.gain.value = backgroundEnabled.checked ? 1 : 0;
+          source.connect(musicGain).connect(audioContext.destination);
+        }
         const guide = audioContext.createGain();
         guide.gain.value = listen.checked && assets.track === "original" ? 0.8 : 0;
         guide.connect(audioContext.destination);
-        const startTime = audioContext.currentTime + approachSeconds + (embedded ? 2.7 : 0);
-        const run = { source, musicGain, startTime, guide, next: 0, landed: 0, cue: 0,
+        const delay = approachSeconds + (embedded ? 2.7 : 0);
+        const startTime = audioContext.currentTime + delay;
+        const label = assets.read ? `实时识别 · ${assets.name}`
+          : `${assets.name} · ${assets.method === "stems" ? "四轨分离" : "原曲频段"} · ${assets.notes.length} 个音符`;
+        run = { source, musicGain, startTime, guide, next: 0, landed: 0, cue: 0,
+          media, mediaStartAt: performance.now() + delay * 1000, label,
           missCursor: 0, hits: 0, misses: 0, combo: 0, score: 0,
           gettingReady: embedded, countdown: 0, liveLaneTimes: [-Infinity, -Infinity, -Infinity, -Infinity],
           feedbackUntil: 0, activeHolds: new Map(), falling: [], ended: false };
-        source.onended = () => { run.ended = true; };
-        source.start(startTime);
+        clearTimeout(job.timeout);
+        loading = null;
         session = run;
+        if (source) {
+          source.onended = () => { run.ended = true; };
+          source.start(startTime);
+        } else {
+          media.onended = () => { run.ended = true; };
+          media.onerror = () => { if (session === run) clearPlayback("无法读取音乐，可重试或切回原曲。"); };
+          media.onwaiting = () => { if (run.mediaStarted) playbackStatus.textContent = "正在缓冲音乐…"; };
+          media.onplaying = () => { playbackStatus.textContent = run.label; };
+        }
         busy = false;
         if (embedded) rhythmGuide.show(readyHandsPrompt());
         else rhythmHelp.disabled = false;
         backgroundEnabled.disabled = false;
         stop.disabled = false;
-        playbackStatus.textContent = assets.read ? `实时识别 · ${assets.name}`
-          : `${assets.name} · ${assets.method === "stems" ? "四轨分离" : "原曲频段"} · ${assets.notes.length} 个音符`;
+        playbackStatus.textContent = label;
         prepareNotes(run);
         run.timer = setInterval(() => prepareNotes(run), 65);
         render(run);
       } catch (error) {
-        clearPlayback(error.message);
+        if (loading === job || (run && session === run)) clearPlayback(error.message);
       }
     });
 
