@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 500" role="img" aria-labelledby="title desc">
+  <title id="title">pet-beamer</title>
+  <desc id="desc">Rounded cream, orange and blue pet-beamer lettering with a small cat, paw prints and a tail-shaped final r.</desc>
+  <defs>
+    <linearGradient id="cream" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff8e8"/>
+      <stop offset="1" stop-color="#f5dfbc"/>
+    </linearGradient>
+    <linearGradient id="orange" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffad4e"/>
+      <stop offset="1" stop-color="#ed7c25"/>
+    </linearGradient>
+    <linearGradient id="blue" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#a8cbed"/>
+      <stop offset="1" stop-color="#75a9dd"/>
+    </linearGradient>
+    <filter id="word-shadow" x="-10%" y="-20%" width="120%" height="150%">
+      <feDropShadow dx="0" dy="12" stdDeviation="6" flood-color="#704b35" flood-opacity=".28"/>
+    </filter>
+    <filter id="cat-shadow" x="-20%" y="-20%" width="140%" height="150%">
+      <feDropShadow dx="0" dy="5" stdDeviation="3" flood-color="#704b35" flood-opacity=".2"/>
+    </filter>
+  </defs>
+
+  <g fill="none" stroke-linecap="round" opacity=".85">
+    <path d="M363 410 C598 458 1045 449 1274 395" stroke="url(#blue)" stroke-width="15"/>
+    <path d="M1397 365 C1450 417 1505 394 1530 343 C1541 322 1538 299 1523 286" stroke="url(#orange)" stroke-width="17"/>
+  </g>
+
+  <g filter="url(#word-shadow)" font-family="Arial Rounded MT Bold, Trebuchet MS, Arial, sans-serif" font-size="252" font-weight="900" letter-spacing="-12" text-anchor="middle" paint-order="stroke fill" stroke="#704b35" stroke-width="17" stroke-linejoin="round">
+    <text x="790" y="352">
+      <tspan fill="url(#cream)">p</tspan><tspan fill="url(#orange)">e</tspan><tspan fill="url(#cream)">t</tspan><tspan fill="url(#blue)">-</tspan><tspan fill="url(#cream)">b</tspan><tspan fill="url(#blue)">e</tspan><tspan fill="url(#cream)">a</tspan><tspan fill="url(#cream)">m</tspan><tspan fill="url(#orange)">e</tspan><tspan fill="url(#cream)">r</tspan>
+    </text>
+  </g>
+
+  <g transform="translate(205 55) scale(.38)" filter="url(#cat-shadow)" stroke="#704b35" stroke-width="11" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M190 222 L207 130 Q212 106 232 124 L268 157 Q315 133 359 157 L397 122 Q416 104 424 131 L442 224 Q453 270 415 296 Q363 333 296 314 Q219 304 195 266 Q184 250 190 222Z" fill="url(#cream)"/>
+    <path d="M211 151 L228 132 L254 168 Q235 174 218 192Z" fill="url(#orange)" stroke-width="7"/>
+    <path d="M379 168 L411 133 L422 189 Q407 175 390 174Z" fill="url(#orange)" stroke-width="7"/>
+    <path d="M224 230 Q240 214 257 231 M338 230 Q355 214 372 231" fill="none" stroke-width="9"/>
+    <path d="M282 251 Q299 267 316 251 M299 251 L299 263" fill="none" stroke-width="8"/>
+    <ellipse cx="266" cy="252" rx="12" ry="8" fill="#f09a78" stroke="none"/>
+    <ellipse cx="346" cy="252" rx="12" ry="8" fill="#f09a78" stroke="none"/>
+    <path d="M270 175 Q288 195 305 174 M330 174 Q347 195 365 175" fill="none" stroke="url(#orange)" stroke-width="13"/>
+    <path d="M205 275 Q183 299 165 277 Q151 260 173 251 M388 285 Q405 306 427 286 Q444 269 422 257" fill="url(#cream)" stroke-width="9"/>
+    <path d="M207 202 L161 196 M207 221 L159 229 M421 202 L465 195 M421 220 L467 228" fill="none" stroke-width="6"/>
+  </g>
+
+  <g fill="url(#blue)" opacity=".85">
+    <ellipse cx="88" cy="295" rx="20" ry="16"/><circle cx="60" cy="268" r="11"/><circle cx="88" cy="253" r="11"/><circle cx="116" cy="269" r="11"/>
+    <ellipse cx="1280" cy="140" rx="19" ry="15"/><circle cx="1254" cy="116" r="10"/><circle cx="1281" cy="103" r="10"/><circle cx="1307" cy="117" r="10"/>
+  </g>
+  <g fill="url(#orange)" opacity=".82">
+    <ellipse cx="1410" cy="175" rx="20" ry="16"/><circle cx="1383" cy="150" r="11"/><circle cx="1410" cy="136" r="11"/><circle cx="1437" cy="151" r="11"/>
+    <ellipse cx="129" cy="394" rx="19" ry="15"/><circle cx="104" cy="370" r="10"/><circle cx="130" cy="356" r="10"/><circle cx="155" cy="371" r="10"/>
+  </g>
+</svg>

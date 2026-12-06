@@ -1,0 +1,70 @@
+.play-guide-focus, .play-guide-card, .play-guide-arrow {
+  position: fixed;
+  z-index: 1000;
+  box-sizing: border-box;
+}
+.play-guide-focus {
+  border: 2px dashed #38291f;
+  border-radius: 9px;
+  box-shadow: 0 0 0 2px #fff4bd;
+  pointer-events: none;
+}
+.play-guide-arrow {
+  height: 2px;
+  background: #38291f;
+  transform-origin: 0 50%;
+  pointer-events: none;
+}
+.play-guide-arrow::after {
+  position: absolute;
+  right: 0;
+  top: -4px;
+  width: 8px;
+  height: 8px;
+  border: solid #38291f;
+  border-width: 2px 2px 0 0;
+  transform: rotate(45deg);
+  content: "";
+}
+.play-guide-card {
+  width: min(260px, calc(100vw - 20px));
+  margin: 0;
+  padding: 10px 11px;
+  border: 2px solid #38291f;
+  border-radius: 8px;
+  background: #fff4cd;
+  box-shadow: 0 4px 0 #26191238;
+  color: #261912;
+  cursor: default;
+  text-align: left;
+  font: 700 .8rem/1.4 "Segoe UI", "Microsoft YaHei", system-ui, sans-serif;
+}
+.play-guide-card strong { font-size: .92rem; }
+.play-guide-card p { margin: 3px 0 0; }
+.play-guide-actions { display: flex; justify-content: flex-end; gap: 6px; margin-top: 7px; }
+.play-guide-card .play-guide-actions button {
+  min-width: 0;
+  min-height: 28px;
+  padding: 3px 9px;
+  border: 1px solid #38291f;
+  border-radius: 5px;
+  background: #fffaf2;
+  color: #261912;
+  font: inherit;
+}
+.play-guide-card .play-guide-actions button:last-child { background: #a5e2f0; }
+.play-guide-focus img {
+  position: absolute;
+  top: 56%;
+  left: 50%;
+  width: min(60px, 68%);
+  filter: drop-shadow(0 2px 1px #26191266);
+  animation: guide-brush 1.65s ease-in-out infinite alternate;
+}
+@keyframes guide-brush {
+  from { transform: translate(-94%, -50%) rotate(-22deg); }
+  to { transform: translate(0, -38%) rotate(14deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .play-guide-focus img { animation: none; transform: translate(-50%, -50%); }
+}

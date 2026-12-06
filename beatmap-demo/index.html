@@ -1,0 +1,835 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>四轨节奏 Demo</title>
+  <script>if (new URLSearchParams(location.search).has("embedded")) document.documentElement.classList.add("embedded");</script>
+  <link rel="stylesheet" href="../play-guide.css">
+  <link rel="stylesheet" href="embedded.css">
+  <link rel="icon" href="data:,">
+  <style>
+    :root {
+      color-scheme: dark;
+      font-family: "Inter", "Microsoft YaHei", sans-serif;
+      background: #111319;
+      color: #f0f2f6;
+      --light: #78afff;
+      --heavy: #ff737c;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 28px 18px; }
+    main { width: min(100%, 480px); margin: auto; }
+    h1 { margin: 0 0 20px; font-size: 26px; }
+    .controls, .labels {
+      display: flex;
+      align-items: center;
+    }
+    .controls { gap: 10px; }
+    button {
+      border: 1px solid #515a6a;
+      border-radius: 8px;
+      background: #242a37;
+      color: inherit;
+      font: inherit;
+      padding: 8px 16px;
+      cursor: pointer;
+    }
+    button:disabled { opacity: .45; cursor: default; }
+    #clock {
+      margin-left: auto;
+      color: #c6cbd6;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    #status {
+      min-height: 1.5em;
+      margin: 12px 0;
+      color: #c6cbd6;
+      overflow-wrap: anywhere;
+    }
+    .labels > span {
+      width: 25%;
+      text-align: center;
+      margin-bottom: 8px;
+    }
+    .light { color: var(--light); }
+    .heavy { color: var(--heavy); }
+    #stage {
+      position: relative;
+      overflow: hidden;
+      height: clamp(180px, 58vh, 460px);
+      border: 1px solid #394151;
+      border-radius: 12px;
+      background: #1b202a;
+    }
+    .highway {
+      position: absolute;
+      inset: 8% 0 14%;
+      background: linear-gradient(#222937, #343d50);
+      clip-path: polygon(35% 0,65% 0,100% 100%,0 100%);
+    }
+    .highway i {
+      position: absolute;
+      inset: 0;
+      background: #515b70;
+      clip-path: polygon(calc(var(--far) - .5px) 0, calc(var(--far) + .5px) 0,
+        calc(var(--near) + 1px) 100%, calc(var(--near) - 1px) 100%);
+    }
+    #hitLine {
+      position: absolute;
+      top: 86%;
+      width: 100%;
+      height: 2px;
+      z-index: 200;
+      transform: translateY(-50%);
+      background: #dee4ee;
+    }
+    .note {
+      position: absolute;
+      width: 28px;
+      height: 28px;
+      border-radius: 4px;
+      background: currentColor;
+      display: grid;
+      place-items: center;
+      transform: translate(-50%, -50%) scale(var(--scale));
+    }
+    .note.hold {
+      width: 17.5%;
+      height: 15px;
+      border: 2px solid #f0f2f6;
+      border-radius: 4px;
+      box-shadow: 0 0 12px currentColor;
+    }
+    .note.hold.holding { filter: brightness(1.5); }
+    .hold-beam { position: absolute; inset: 0; background: currentColor; opacity: .32; pointer-events: none; }
+    .hold-beam.holding { opacity: .56; }
+    .note[data-direction]::after {
+      color: #10151f;
+      font: 700 23px/1 system-ui, sans-serif;
+    }
+    .note[data-direction="up"]::after { content: "↑"; }
+    .note[data-direction="down"]::after { content: "↓"; }
+    .pitch-key { color: #bdc4d1; text-align: center; font-size: 14px; }
+    .sources { display: grid; gap: 10px; margin: 14px 0; }
+    .sources input, .sources select { max-width: 100%; font: inherit; }
+    #stemOptions { margin: 0; padding: 8px 12px 10px; border: 1px solid #394151; border-radius: 8px; }
+    #stemOptions legend { padding: 0 5px; color: #c6cbd6; font-size: 14px; }
+    .stem-row { display: grid; grid-template-columns: minmax(0, 1fr) 28px 92px; align-items: center; gap: 8px; min-height: 38px; }
+    .stem-row.off { opacity: .48; }
+    .stem-row select { width: 100%; padding: 4px; background: #242a37; color: inherit; border: 1px solid #515a6a; border-radius: 5px; }
+    .stem-row kbd { text-align: center; font: 700 15px/1 system-ui, sans-serif; }
+    .hud { display: flex; align-items: center; gap: 14px; min-height: 34px; font-size: 14px; color: #c6cbd6; }
+    .hud output { color: #f0f2f6; font-variant-numeric: tabular-nums; }
+    #judgement { margin-left: auto; text-align: right; }
+    #judgement[data-kind="perfect"] { color: #f6db79; }
+    #judgement[data-kind="good"] { color: #77d9b0; }
+    #judgement[data-kind="miss"] { color: #ff737c; }
+    .key-buttons { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; margin-top: 8px; }
+    .lane-key { display: grid; gap: 3px; justify-items: center; min-width: 0; padding: 8px 3px; color: inherit; border-color: currentColor; }
+    .lane-key kbd { font: 700 20px/1 system-ui, sans-serif; }
+    .lane-key span { font-size: 12px; white-space: nowrap; }
+    .lane-key.flash { background: #4a5367; transform: translateY(2px); }
+    .hit-burst { position: absolute; top: 86%; width: 50px; height: 50px; border: 3px solid currentColor; border-radius: 50%; pointer-events: none; transform: translate(-50%, -50%); animation: burst .36s ease-out forwards; }
+    @keyframes burst { to { opacity: 0; transform: translate(-50%, -50%) scale(2); } }
+    body.listening #stage { height: 110px; display: grid; place-items: center; }
+    body.listening .highway, body.listening #hitLine, body.listening .labels { display: none; }
+    #current { font-size: 26px; }
+    body:not(.listening) #current { display: none; }
+    .note.light { width: 20px; height: 20px; opacity: .75; color: var(--light); }
+    .note.heavy { width: 32px; height: 32px; color: var(--heavy); }
+    [data-lane="0"] { color: #ff996e; }
+    [data-lane="1"] { color: #78afff; }
+    [data-lane="2"] { color: #77d9b0; }
+    [data-lane="3"] { color: #d4a7ff; }
+    .song-picker { display: flex; align-items: center; gap: 5px; min-width: 0; }
+    .song-picker label { display: flex; flex: 1; align-items: center; gap: 5px; min-width: 0; }
+    .song-picker select { flex: 1; min-width: 0; }
+    .rhythm-help { margin-left: auto; }
+    .stem-row label span { white-space: nowrap; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>四轨节奏 Demo</h1>
+    <div class="sources">
+      <div class="song-picker">
+        <label>歌曲 <select id="song"></select></label>
+        <button id="addRhythmSong" type="button" aria-label="添加歌曲" title="添加本地歌曲" disabled>＋</button>
+        <input id="rhythmSongFile" type="file" accept="audio/*,.mp3,.wav,.ogg,.m4a,.aac,.flac,.opus" hidden>
+      </div>
+      <label class="source-picker">识别方式 <select id="source"><option value="chart">分轨谱面</option><option value="live">实时识别</option></select></label>
+      <label id="trackLabel"><input id="backgroundEnabled" type="checkbox" checked> 背景音 <select id="track"><option value="original">原曲</option><option value="drums">仅鼓</option><option value="bass">仅贝斯</option><option value="vocals">仅人声</option><option value="other">仅其他乐器</option></select></label>
+      <fieldset id="stemOptions">
+        <legend>谱面轨道</legend>
+        <div class="stem-row" data-stem="drums"><label><input type="checkbox" checked><span>鼓</span></label><kbd>D</kbd><select aria-label="鼓轨道难度"><option value="easy">简单</option><option value="medium" selected>中等</option><option value="expert">专家</option></select></div>
+        <div class="stem-row" data-stem="bass"><label><input type="checkbox" checked><span>贝斯</span></label><kbd>F</kbd><select aria-label="贝斯轨道难度"><option value="easy">简单</option><option value="medium" selected>中等</option><option value="expert">专家</option></select></div>
+        <div class="stem-row" data-stem="vocals"><label><input type="checkbox" checked><span>人声</span></label><kbd>J</kbd><select aria-label="人声轨道难度"><option value="easy">简单</option><option value="medium" selected>中等</option><option value="expert">专家</option></select></div>
+        <div class="stem-row" data-stem="other"><label><input type="checkbox" checked><span>其他</span></label><kbd>K</kbd><select aria-label="其他轨道难度"><option value="easy">简单</option><option value="medium" selected>中等</option><option value="expert">专家</option></select></div>
+      </fieldset>
+      <label><input id="listen" type="checkbox"> 听拍模式（固定提示和引导音）</label>
+    </div>
+    <div class="controls">
+      <button id="play" type="button" disabled>播放</button>
+      <button id="stop" type="button" disabled>停止</button>
+      <button id="rhythmHelp" class="rhythm-help" type="button" aria-label="查看节奏模式操作提示" title="游玩提示">?</button>
+      <output id="clock">0.000 秒</output>
+    </div>
+    <p id="status" role="status">正在读取歌曲列表…</p>
+    <div class="hud" aria-live="polite"><span>分数 <output id="score">0</output></span><span>连击 <output id="combo">0</output></span><output id="judgement">准备好</output></div>
+    <div class="labels" aria-hidden="true">
+      <span data-lane="0">鼓</span><span data-lane="1">贝斯</span><span data-lane="2">人声</span><span data-lane="3">其他</span>
+    </div>
+    <div id="stage" aria-hidden="true">
+      <div class="highway"><i style="--far:42.5%;--near:25%"></i><i style="--far:50%;--near:50%"></i><i style="--far:57.5%;--near:75%"></i></div>
+      <div id="hitLine"></div><span id="current">—</span>
+    </div>
+    <div class="key-buttons" role="group" aria-label="击打轨道">
+      <button class="lane-key" type="button" data-lane="0" aria-label="击打鼓轨道 D 键"><kbd>D</kbd><span>鼓</span></button>
+      <button class="lane-key" type="button" data-lane="1" aria-label="击打贝斯轨道 F 键"><kbd>F</kbd><span>贝斯</span></button>
+      <button class="lane-key" type="button" data-lane="2" aria-label="击打人声轨道 J 键"><kbd>J</kbd><span>人声</span></button>
+      <button class="lane-key" type="button" data-lane="3" aria-label="击打其他乐器轨道 K 键"><kbd>K</kbd><span>其他</span></button>
+    </div>
+    <p class="pitch-key">方块到白线时击打；长条按住至结束。</p>
+  </main>
+  <script src="rhythm-analysis.js"></script>
+  <script src="gameplay.js"></script>
+  <script src="../play-guide.js"></script>
+  <script>
+    const play = document.querySelector("#play");
+    const stop = document.querySelector("#stop");
+    const clock = document.querySelector("#clock");
+    const playbackStatus = document.querySelector("#status");
+    const stage = document.querySelector("#stage");
+    const songMenu = document.querySelector("#song");
+    const sourceMenu = document.querySelector("#source");
+    const chartSource = sourceMenu.querySelector('[value="chart"]');
+    const addSong = document.querySelector("#addRhythmSong");
+    const songFile = document.querySelector("#rhythmSongFile");
+    const rhythmHelp = document.querySelector("#rhythmHelp");
+    const embedded = document.documentElement.classList.contains("embedded") && window.parent !== window;
+    const rhythmGuide = new PlayGuide("pet-beamer-rhythm-guide-v1");
+    const keyButtons = document.querySelector(".key-buttons");
+    const stemOptions = document.querySelector("#stemOptions");
+    const trackMenu = document.querySelector("#track");
+    const backgroundEnabled = document.querySelector("#backgroundEnabled");
+    const stemRows = [...document.querySelectorAll(".stem-row")];
+    const laneKeys = [...document.querySelectorAll(".lane-key")];
+    const laneLabels = [...document.querySelectorAll(".labels span")];
+    const scoreOutput = document.querySelector("#score");
+    const comboOutput = document.querySelector("#combo");
+    const judgement = document.querySelector("#judgement");
+    const frequencyNames = ["低频", "中低频", "中高频", "高频"];
+    let songs = [];
+    let busy = true;
+
+    function readyHandsPrompt() {
+      return { target: keyButtons, title: "先把手指放好",
+        text: "左手放在 D / F，右手放在 J / K。触屏可直接按对应轨道。方块到线时按下，长条持续按住。" };
+    }
+
+    function showRhythmHelp() {
+      rhythmGuide.start([
+        { target: addSong, title: "添加歌曲", text: "点「＋」选择本地音频，导入后会切到实时识别。" },
+        { target: stemOptions, title: "选择要玩的轨道", text: "取消勾选就能少打一条轨道。也可以把某条轨道调成简单。" },
+        readyHandsPrompt(),
+      ]);
+    }
+
+    function selectedStems() {
+      return Object.fromEntries(stemRows.map(row => [row.dataset.stem,
+        row.querySelector("input").checked ? row.querySelector("select").value : null]));
+    }
+    function syncStemOptions(locked = false) {
+      for (const [lane, row] of stemRows.entries()) {
+        const enabled = row.querySelector("input").checked;
+        row.querySelector("input").disabled = locked;
+        row.querySelector("select").disabled = locked || !enabled;
+        row.classList.toggle("off", !enabled);
+        laneKeys[lane].disabled = !enabled;
+      }
+    }
+    function refreshReady() {
+      if (session || busy) return;
+      const enabled = stemRows.some(row => row.querySelector("input").checked);
+      play.disabled = !songs.length || !enabled;
+      if (songs.length && !enabled) playbackStatus.textContent = "请至少启用一条谱面声轨。";
+      if (enabled && playbackStatus.textContent === "请至少启用一条谱面声轨。") {
+        playbackStatus.textContent = `${songs[songMenu.selectedIndex].name} · 已就绪`;
+      }
+    }
+    sourceMenu.onchange = () => {
+      const live = sourceMenu.value === "live";
+      document.body.classList.toggle("live-mode", live);
+      trackMenu.hidden = live;
+      trackMenu.disabled = live || !backgroundEnabled.checked;
+      const names = live ? frequencyNames : stemLanes.map(stem => stem.label);
+      names.forEach((name, lane) => {
+        laneLabels[lane].textContent = name;
+        stemRows[lane].querySelector("label span").textContent = name;
+        stemRows[lane].querySelector("select").setAttribute("aria-label", `${name}轨道难度`);
+        laneKeys[lane].querySelector("span").textContent = name;
+        laneKeys[lane].setAttribute("aria-label", `击打${name}轨道 ${stemLanes[lane].key} 键`);
+      });
+      syncStemOptions();
+      playbackStatus.textContent = live ? "实时识别使用原曲频段。" : "选择声轨和难度后播放。";
+      refreshReady();
+    };
+    songMenu.onchange = () => {
+      const song = songs[songMenu.selectedIndex];
+      if (!song) return;
+      chartSource.disabled = !song.chart;
+      if (chartSource.disabled) sourceMenu.value = "live";
+      sourceMenu.onchange();
+      playbackStatus.textContent = song.chart ? `${song.name} · 已就绪` : `${song.name} · 实时识别`;
+      const available = song.stems || {};
+      for (const option of trackMenu.options) {
+        option.disabled = option.value !== "original" && !available[option.value];
+      }
+      if (trackMenu.selectedOptions[0].disabled) trackMenu.value = "original";
+      trackMenu.disabled = sourceMenu.value === "live" || !backgroundEnabled.checked;
+      refreshReady();
+    };
+    backgroundEnabled.onchange = () => {
+      trackMenu.disabled = busy || Boolean(session) || sourceMenu.value === "live" || !backgroundEnabled.checked;
+      if (session) {
+        session.musicGain.gain.setTargetAtTime(backgroundEnabled.checked ? 1 : 0,
+          audioContext.currentTime, 0.015);
+      }
+    };
+    for (const row of stemRows) {
+      row.querySelector("input").onchange = () => { syncStemOptions(); refreshReady(); };
+    }
+    const listen = document.querySelector("#listen");
+    const current = document.querySelector("#current");
+    listen.onchange = () => {
+      document.body.classList.toggle("listening", listen.checked);
+      if (session) {
+        session.guide.gain.value = listen.checked && assets.track === "original" ? 0.8 : 0;
+        session.falling.forEach(({element, beam}) => { element.remove(); beam?.remove(); });
+        session.falling.length = 0;
+        session.next = session.landed;
+      }
+      current.textContent = "—";
+    };
+    const approachSeconds = 1.2;
+    const voices = {
+      heavy:  { label: "底鼓", wave: "sine",     hz: 145, end: 48,  length: 0.13, gain: 0.19 },
+      light:  { label: "轻鼓", wave: "triangle", hz: 920, end: 420, length: 0.045, gain: 0.10 },
+      bass:   { label: "贝斯", wave: "triangle", hz: 130, end: 110, length: 0.17, gain: 0.13 },
+      vocal:  { label: "人声", wave: "sine",     hz: 440, end: 550, length: 0.14, gain: 0.09 },
+      melody: { label: "旋律", wave: "triangle", hz: 990, end: 1320, length: 0.09, gain: 0.075 },
+    };
+    let audioContext;
+    let assets;
+    let session;
+
+    function appendSong(song) {
+      songs.push(song);
+      songMenu.add(new Option(song.name, String(songs.length - 1)));
+    }
+
+    async function loadSongList() {
+      try {
+        const response = await fetchFile("songs.json");
+        const data = await response.json();
+        for (const song of data.songs || []) appendSong(song);
+      } catch (error) {
+        playbackStatus.textContent = error.message;
+      }
+      try {
+        if (embedded) {
+          for (const song of await window.parent.getRhythmAudioLibrary()) appendSong(song);
+        }
+      } catch {
+        if (!songs.length) playbackStatus.textContent = "无法读取本地歌曲。可以点「＋」重新导入。";
+      }
+      busy = false;
+      addSong.disabled = false;
+      if (songs.length) songMenu.onchange();
+      else refreshReady();
+    }
+
+    addSong.addEventListener("click", () => songFile.click());
+    rhythmHelp.addEventListener("click", showRhythmHelp);
+    songFile.addEventListener("change", async () => {
+      const file = songFile.files[0];
+      songFile.value = "";
+      if (!file || busy || session) return;
+      busy = true;
+      play.disabled = addSong.disabled = songMenu.disabled = sourceMenu.disabled = true;
+      rhythmGuide.dismiss();
+      playbackStatus.textContent = "正在导入歌曲…";
+      try {
+        audioContext ??= new AudioContext();
+        let playback;
+        try { playback = await audioContext.decodeAudioData(await file.arrayBuffer()); }
+        catch { throw new Error("无法读取这段音频，请试试 MP3 或 WAV 文件。"); }
+        const name = file.name.replace(/\.[^.]+$/, "").trim() || file.name;
+        const song = embedded ? await window.parent.saveRhythmAudio(name, file) : { name, audioBlob: file };
+        appendSong(song);
+        songMenu.selectedIndex = songs.length - 1;
+        songMenu.onchange();
+        pendingAudio = { song, playback };
+        playbackStatus.textContent = `${name} · 导入成功`;
+      } catch (error) {
+        playbackStatus.textContent = error.message;
+      } finally {
+        busy = false;
+        addSong.disabled = songMenu.disabled = sourceMenu.disabled = false;
+        refreshReady();
+      }
+    });
+
+    let pendingAudio;
+    async function fetchFile(path) {
+      const url = path.split("/").map(encodeURIComponent).join("/");
+      const response = await fetch(url, { cache: "no-cache" });
+      if (!response.ok) throw new Error(`无法读取 ${path}（HTTP ${response.status}）`);
+      return response;
+    }
+
+    async function loadAssets() {
+      const song = songs[songMenu.selectedIndex];
+      async function loadMusic(name) {
+        const response = await fetchFile(name);
+        return audioContext.decodeAudioData(await response.arrayBuffer());
+      }
+      if (sourceMenu.value === "live") {
+        const playback = song.audioBlob
+          ? (pendingAudio?.song === song ? pendingAudio.playback : await audioContext.decodeAudioData(await song.audioBlob.arrayBuffer()))
+          : await loadMusic(song.audio);
+        pendingAudio = null;
+        const settings = selectedStems();
+        return { playback, name: song.name, track: "original",
+          read: createLiveRhythmReader(playback, true), notes: [],
+          laneGaps: stemLanes.map(stem => stem.gaps[settings[stem.id]] ?? Infinity) };
+      }
+      const chart = await (await fetchFile(song.chart)).json();
+      if (chart.audio !== song.audio) throw new Error("谱面和歌曲文件不匹配，请重新生成歌曲列表。");
+      if (!Number.isFinite(chart?.bpm) || chart.bpm <= 0 ||
+          !Array.isArray(chart.notes) || chart.notes.length === 0 ||
+          !chart.notes.every(note => note && Number.isFinite(note.time) &&
+            note.time >= 0 && Object.hasOwn(voices, note.type) &&
+            (note.duration === undefined || (Number.isFinite(note.duration) && note.duration >= 0 && note.duration <= 3.2)) &&
+            (note.lane === undefined || (Number.isInteger(note.lane) && note.lane >= 0 && note.lane < 4)))) {
+        throw new Error("beatmap.json 的 BPM 或节拍数据无效。");
+      }
+      const track = backgroundEnabled.checked ? trackMenu.value : "original";
+      const playback = await loadMusic(track === "original" ? song.audio : song.stems[track]);
+      const notes = selectChartNotes(chart.notes, selectedStems(), playback.duration);
+      if (!notes.length) throw new Error("所选声轨没有可玩的音符，请启用其他声轨。");
+      return { playback, notes, bpm: chart.bpm, name: song.name,
+        method: chart.method, track };
+    }
+
+    function clearPlayback(message) {
+      if (session?.gettingReady) rhythmGuide.dismiss();
+      if (session) {
+        clearInterval(session.timer);
+        session.guide.disconnect();
+        session.musicGain.disconnect();
+        cancelAnimationFrame(session.frame);
+        session.source.onended = null;
+        if (!session.ended) session.source.stop();
+        session.source.disconnect();
+        session = null;
+      }
+      stage.querySelectorAll(".note, .hold-beam, .hit-burst").forEach(element => element.remove());
+      current.textContent = "—";
+      busy = false;
+      addSong.disabled = rhythmHelp.disabled = songMenu.disabled = sourceMenu.disabled = false;
+      backgroundEnabled.disabled = false;
+      trackMenu.disabled = sourceMenu.value === "live" || !backgroundEnabled.checked;
+      syncStemOptions();
+      stop.disabled = true;
+      playbackStatus.textContent = message;
+      refreshReady();
+    }
+
+    function audibleSeconds(run) {
+      const contextTime = audioContext.currentTime;
+      const output = audioContext.getOutputTimestamp?.();
+      const heardTime = output?.performanceTime > 0
+        ? Math.min(contextTime, output.contextTime + (performance.now() - output.performanceTime) / 1000)
+        : contextTime;
+      return heardTime - run.startTime;
+    }
+
+    function scheduleVoice(note, at, output) {
+      const voice = voices[note.type];
+      const osc = audioContext.createOscillator();
+      const gain = audioContext.createGain();
+      const startHz = note.pitch_direction === "down" ? 990 : note.pitch_direction === "up" ? 550 : voice.hz;
+      const endHz = note.pitch_direction === "up" ? 990 : note.pitch_direction === "down" ? 550 : voice.end;
+      osc.type = voice.wave;
+      osc.frequency.setValueAtTime(startHz, at);
+      osc.frequency.exponentialRampToValueAtTime(endHz, at + voice.length);
+      gain.gain.setValueAtTime(0.0001, at);
+      gain.gain.exponentialRampToValueAtTime(voice.gain, at + 0.006);
+      gain.gain.exponentialRampToValueAtTime(0.0001, at + voice.length);
+      osc.connect(gain).connect(output);
+      osc.onended = () => { osc.disconnect(); gain.disconnect(); };
+      osc.start(at);
+      osc.stop(at + voice.length + 0.01);
+    }
+
+    function prepareNotes(run) {
+      const elapsed = audioContext.currentTime - run.startTime;
+      if (assets.read) {
+        for (const beat of assets.read(Math.max(0, elapsed))) {
+          const direction = beat.key === "swipeUp" ? "up" : beat.key === "swipeDown" ? "down" : null;
+          const lane = Number.isInteger(beat.lane) && beat.lane >= 0 && beat.lane < 4 ? beat.lane : 0;
+          const gap = assets.laneGaps[lane];
+          if (!Number.isFinite(gap) || beat.time - run.liveLaneTimes[lane] < gap) continue;
+          run.liveLaneTimes[lane] = beat.time;
+          assets.notes.push({time: beat.time, type: beat.key === "accent" ? "heavy" : "light",
+            lane, pitch_direction: direction, judged: false});
+        }
+      }
+      while (run.cue < assets.notes.length && assets.notes[run.cue].time <= elapsed + 0.42) {
+        const note = assets.notes[run.cue++];
+        const at = run.startTime + note.time;
+        if (listen.checked && assets.track === "original" && at >= audioContext.currentTime) {
+          scheduleVoice(note, at, run.guide);
+        }
+      }
+    }
+
+    function updateHud(run) {
+      scoreOutput.textContent = String(run.score);
+      comboOutput.textContent = String(run.combo);
+    }
+
+    function showJudgement(message, kind = "") {
+      judgement.textContent = message;
+      judgement.dataset.kind = kind;
+    }
+
+    function reportWrongInput() {
+      if (document.documentElement.classList.contains("embedded") && window.parent !== window) {
+        window.parent.postMessage({ type: "pet-beamer-rhythm-wrong" }, location.origin);
+      }
+    }
+
+    function projectOnLane(time, elapsed, lane) {
+      const travel = Math.min(1, Math.max(0, 1 + (elapsed - time) / approachSeconds));
+      const scale = 1 / (1 + (1 - travel) * (1 / 0.3 - 1));
+      const depth = (scale - 0.3) / 0.7;
+      return {
+        x: 50 + ((lane + 0.5) * 25 - 50) * scale,
+        y: 8 + depth * 78,
+        scale,
+        depth,
+      };
+    }
+
+    function render(run) {
+      const elapsed = audibleSeconds(run);
+      if (run.gettingReady) {
+        if (elapsed >= -approachSeconds) {
+          run.gettingReady = false;
+          rhythmGuide.dismiss();
+          showJudgement("开始");
+          rhythmHelp.disabled = false;
+        } else {
+          const countdown = Math.ceil(-elapsed - approachSeconds);
+          if (countdown !== run.countdown) {
+            run.countdown = countdown;
+            showJudgement(`就位 · ${countdown}`);
+          }
+        }
+      }
+      const second = Math.floor(Math.max(0, Math.min(elapsed, assets.playback.duration)));
+      const clockText = `${Math.floor(second / 60)}:${String(second % 60).padStart(2, "0")}`;
+      if (clock.value !== clockText) clock.value = clockText;
+
+      for (const [lane, note] of run.activeHolds) {
+        if (elapsed >= note.time + note.duration) finishHold(run, lane, true);
+      }
+
+      let missed = 0;
+      while (run.missCursor < assets.notes.length && assets.notes[run.missCursor].time < elapsed - hitWindow) {
+        const note = assets.notes[run.missCursor++];
+        if (note.judged) continue;
+        note.judged = true;
+        run.misses++;
+        run.combo = 0;
+        missed++;
+      }
+      if (missed) {
+        updateHud(run);
+        if (audioContext.currentTime >= run.feedbackUntil) {
+          showJudgement(missed > 1 ? `漏击 ×${missed}` : "漏击", "miss");
+        }
+      }
+
+      while (run.landed < assets.notes.length && assets.notes[run.landed].time <= elapsed) {
+        const note = assets.notes[run.landed++];
+        if (listen.checked) {
+          current.textContent = voices[note.type].label +
+            (note.duration > 0 ? " · 长按" : "") +
+            (Number.isInteger(note.lane) ? " · 轨道 " + (note.lane + 1) : "");
+        }
+      }
+      if (listen.checked) run.next = run.landed;
+      while (!listen.checked && run.next < assets.notes.length && assets.notes[run.next].time <= elapsed + approachSeconds) {
+        const note = assets.notes[run.next++];
+        if ((note.judged && !note.holding) ||
+            (!note.holding && elapsed - note.time > hitWindow)) continue;
+        const element = document.createElement("div");
+        element.className = `note ${note.type}${note.duration > 0 ? " hold" : ""}`;
+        const lane = Number.isInteger(note.lane) && note.lane >= 0 && note.lane <= 3
+          ? note.lane : (note.type === "heavy" ? 3 : 0);
+        element.dataset.lane = lane;
+        if (note.pitch_direction === "up" || note.pitch_direction === "down") {
+          element.dataset.direction = note.pitch_direction;
+        }
+        let beam = null;
+        if (note.duration > 0) {
+          beam = document.createElement("div");
+          beam.className = "hold-beam";
+          beam.dataset.lane = lane;
+          stage.append(beam);
+        }
+        stage.append(element);
+        run.falling.push({ element, beam, note });
+      }
+
+      run.falling = run.falling.filter(({ element, beam, note }) => {
+        const { time, lane } = note;
+        if ((note.judged && !note.holding) ||
+            (!note.holding && elapsed - time > hitWindow + 0.04)) {
+          element.remove();
+          beam?.remove();
+          return false;
+        }
+        const head = projectOnLane(time, elapsed, lane);
+        element.style.top = `${head.y}%`;
+        element.style.left = `${head.x}%`;
+        element.style.setProperty("--scale", head.scale);
+        element.style.zIndex = Math.round(head.depth * 100) + 1;
+        if (beam) {
+          const tail = projectOnLane(time + note.duration, elapsed, lane);
+          const halfWidth = 8.75;
+          beam.style.clipPath = `polygon(${(tail.x - halfWidth * tail.scale).toFixed(2)}% ${tail.y.toFixed(2)}%, ` +
+            `${(tail.x + halfWidth * tail.scale).toFixed(2)}% ${tail.y.toFixed(2)}%, ` +
+            `${(head.x + halfWidth * head.scale).toFixed(2)}% ${head.y.toFixed(2)}%, ` +
+            `${(head.x - halfWidth * head.scale).toFixed(2)}% ${head.y.toFixed(2)}%)`;
+          beam.style.zIndex = Math.round(head.depth * 100);
+          element.classList.toggle("holding", Boolean(note.holding));
+          beam.classList.toggle("holding", Boolean(note.holding));
+          beam.style.opacity = !note.holding && elapsed > time
+            ? String(Math.max(0, 0.32 * (1 - (elapsed - time) / (hitWindow + 0.04)))) : "";
+        }
+        element.style.opacity = note.holding ? "0.95" : elapsed > time
+          ? Math.max(0, 1 - (elapsed - time) / (hitWindow + 0.04)) : "";
+        return true;
+      });
+
+      if (run.ended && elapsed >= assets.playback.duration && run.falling.length === 0) {
+        clearPlayback(`播放结束 · 命中 ${run.hits}/${assets.notes.length} · ${run.score} 分`);
+        return;
+      }
+      run.frame = requestAnimationFrame(() => render(run));
+    }
+
+    function burstAt(lane) {
+      if (listen.checked) return;
+      const burst = document.createElement("div");
+      burst.className = "hit-burst";
+      burst.dataset.lane = lane;
+      burst.style.left = `${(lane + 0.5) * 25}%`;
+      burst.addEventListener("animationend", () => burst.remove(), { once: true });
+      stage.append(burst);
+    }
+
+    function finishHold(run, lane, completed) {
+      const note = run.activeHolds.get(lane);
+      if (!note) return;
+      run.activeHolds.delete(lane);
+      note.holding = false;
+      if (completed) {
+        note.hit = true;
+        run.hits++;
+        run.combo++;
+        const points = note.startPoints + Math.round(note.duration * 35) +
+          Math.min(run.combo - 1, 20) * 2;
+        run.score += points;
+        showJudgement(`长按完成 · +${points}`, "perfect");
+        scheduleVoice(note, audioContext.currentTime, audioContext.destination);
+        burstAt(lane);
+      } else {
+        run.misses++;
+        run.combo = 0;
+        showJudgement("松手过早", "miss");
+        reportWrongInput();
+      }
+      updateHud(run);
+      run.feedbackUntil = audioContext.currentTime + 0.45;
+    }
+
+    function releaseHold(lane) {
+      if (!session) return;
+      const note = session.activeHolds.get(lane);
+      if (!note) return;
+      finishHold(session, lane,
+        audibleSeconds(session) >= note.time + note.duration - 0.12);
+    }
+
+    function strike(lane) {
+      const button = laneKeys[lane];
+      if (!session || button.disabled) return;
+      const run = session;
+      const elapsed = audibleSeconds(run);
+      if (elapsed < 0 || elapsed > assets.playback.duration + hitWindow) return;
+      if (run.activeHolds.has(lane)) return;
+      button.classList.remove("flash");
+      void button.offsetWidth;
+      button.classList.add("flash");
+      setTimeout(() => button.classList.remove("flash"), 150);
+
+      const note = findPlayableNote(assets.notes, lane, elapsed, run.missCursor);
+      if (note) {
+        note.judged = true;
+        const grade = hitGrade(elapsed - note.time);
+        if (note.duration > 0) {
+          note.holding = true;
+          note.startPoints = grade.points;
+          run.activeHolds.set(lane, note);
+          showJudgement(`按住 · ${grade.label}起点`, grade.kind);
+          run.feedbackUntil = audioContext.currentTime + 0.45;
+          scheduleVoice(note, audioContext.currentTime, audioContext.destination);
+          burstAt(lane);
+          return;
+        }
+        note.hit = true;
+        run.hits++;
+        run.combo++;
+        run.score += grade.points + Math.min(run.combo - 1, 20) * 2;
+        updateHud(run);
+        showJudgement(`${grade.label} · ${Math.round(Math.abs(elapsed - note.time) * 1000)} ms`, grade.kind);
+        run.feedbackUntil = audioContext.currentTime + 0.45;
+        scheduleVoice(note, audioContext.currentTime, audioContext.destination);
+        burstAt(lane);
+        return;
+      }
+
+      let nearest = null;
+      for (const candidate of assets.notes) {
+        if (candidate.time < elapsed - 0.36) continue;
+        if (candidate.time > elapsed + 0.36) break;
+        if (candidate.lane === lane &&
+            (!nearest || Math.abs(candidate.time - elapsed) < Math.abs(nearest.time - elapsed))) {
+          nearest = candidate;
+        }
+      }
+      if (nearest?.hit) {
+        showJudgement("已击中");
+        run.feedbackUntil = audioContext.currentTime + 0.45;
+        return;
+      }
+      run.combo = 0;
+      updateHud(run);
+      showJudgement(nearest ? (nearest.time > elapsed ? "太早" : "太晚") : "空打", "miss");
+      reportWrongInput();
+      run.feedbackUntil = audioContext.currentTime + 0.45;
+    }
+
+    laneKeys.forEach((button, lane) => {
+      button.addEventListener("pointerdown", event => {
+        button.setPointerCapture(event.pointerId);
+        strike(lane);
+      });
+      button.addEventListener("pointerup", () => releaseHold(lane));
+      button.addEventListener("pointercancel", () => releaseHold(lane));
+      button.addEventListener("click", event => {
+        if (event.detail === 0) {
+          strike(lane);
+          releaseHold(lane);
+        }
+      });
+    });
+    const keyLanes = { KeyD: 0, KeyF: 1, KeyJ: 2, KeyK: 3 };
+    document.addEventListener("keydown", event => {
+      const lane = keyLanes[event.code];
+      if (lane === undefined || event.repeat || event.altKey || event.ctrlKey || event.metaKey) return;
+      if (event.target.closest?.("input, select, textarea")) return;
+      if (session) event.preventDefault();
+      strike(lane);
+    });
+    document.addEventListener("keyup", event => {
+      const lane = keyLanes[event.code];
+      if (lane !== undefined) releaseHold(lane);
+    });
+    window.addEventListener("keydown", event => {
+      if (event.key !== "Escape") return;
+      if (rhythmGuide.target && !session?.gettingReady) rhythmGuide.finish();
+      else if (embedded) {
+        window.parent.postMessage({ type: "pet-beamer-rhythm-exit" }, location.origin);
+      }
+    });
+    window.addEventListener("blur", () => {
+      if (!session) return;
+      for (const lane of [...session.activeHolds.keys()]) finishHold(session, lane, false);
+    });
+
+    play.addEventListener("click", async () => {
+      busy = true;
+      rhythmGuide.dismiss();
+      play.disabled = addSong.disabled = rhythmHelp.disabled = true;
+      songMenu.disabled = sourceMenu.disabled = trackMenu.disabled = true;
+      backgroundEnabled.disabled = true;
+      syncStemOptions(true);
+      playbackStatus.textContent = "正在读取音乐和谱面…";
+      scoreOutput.textContent = comboOutput.textContent = "0";
+      showJudgement("准备好");
+      try {
+        if (location.protocol === "file:") {
+          throw new Error("请通过本地 HTTP 服务打开此页。");
+        }
+        audioContext ??= new AudioContext();
+        await audioContext.resume();
+        assets = await loadAssets();
+
+        const source = audioContext.createBufferSource();
+        source.buffer = assets.playback;
+        const musicGain = audioContext.createGain();
+        musicGain.gain.value = backgroundEnabled.checked ? 1 : 0;
+        source.connect(musicGain).connect(audioContext.destination);
+        const guide = audioContext.createGain();
+        guide.gain.value = listen.checked && assets.track === "original" ? 0.8 : 0;
+        guide.connect(audioContext.destination);
+        const startTime = audioContext.currentTime + approachSeconds + (embedded ? 2.7 : 0);
+        const run = { source, musicGain, startTime, guide, next: 0, landed: 0, cue: 0,
+          missCursor: 0, hits: 0, misses: 0, combo: 0, score: 0,
+          gettingReady: embedded, countdown: 0, liveLaneTimes: [-Infinity, -Infinity, -Infinity, -Infinity],
+          feedbackUntil: 0, activeHolds: new Map(), falling: [], ended: false };
+        source.onended = () => { run.ended = true; };
+        source.start(startTime);
+        session = run;
+        busy = false;
+        if (embedded) rhythmGuide.show(readyHandsPrompt());
+        else rhythmHelp.disabled = false;
+        backgroundEnabled.disabled = false;
+        stop.disabled = false;
+        playbackStatus.textContent = assets.read ? `实时识别 · ${assets.name}`
+          : `${assets.name} · ${assets.method === "stems" ? "四轨分离" : "原曲频段"} · ${assets.notes.length} 个音符`;
+        prepareNotes(run);
+        run.timer = setInterval(() => prepareNotes(run), 65);
+        render(run);
+      } catch (error) {
+        clearPlayback(error.message);
+      }
+    });
+
+    stop.addEventListener("click", () => {
+      clearPlayback("已停止");
+      clock.value = "0.000 秒";
+    });
+    if (embedded) showRhythmHelp();
+    loadSongList();
+  </script>
+</body>
+</html>

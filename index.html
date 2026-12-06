@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>刷猫小游戏 - Brush Jjaemu</title>
+<title>pet-beamer</title>
 
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐱</text></svg>" />
 
@@ -58,8 +58,7 @@ button { cursor: pointer; }
     radial-gradient(circle at 82% 16%, rgba(255, 255, 255, 0.64) 0 6%, transparent 6.5%),
     linear-gradient(180deg, #9fe0ee 0 56%, #77be73 56% 100%);
   box-shadow: 0 28px 0 rgba(38, 25, 18, 0.12), 0 16px 40px rgba(38, 25, 18, 0.18);
-  cursor: url("assets/comb.png") 406 210, auto;
-  touch-action: none;
+  cursor: var(--tool-cursor, url("cursor-comb.png") 56 32), auto;
   user-select: none;
 }
 
@@ -83,9 +82,10 @@ button { cursor: pointer; }
 
 .status-strip {
   display: grid;
-  grid-template-columns: 52px minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr);
   align-items: start;
   gap: 12px;
+  padding-right: 100px;
 }
 
 .hud { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
@@ -120,6 +120,11 @@ button { cursor: pointer; }
 }
 
 .mute-btn {
+  position: absolute;
+  top: 18px;
+  bottom: auto;
+  right: 18px;
+  z-index: 22;
   display: grid;
   place-items: center;
   width: 52px;
@@ -128,6 +133,24 @@ button { cursor: pointer; }
   font-size: 1.35rem;
   line-height: 1;
 }
+.volume-popup {
+  position: absolute;
+  top: 18px;
+  right: 78px;
+  z-index: 24;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 10px;
+  border: 2px solid var(--ink);
+  border-radius: 10px;
+  background: var(--paper-strong);
+  font-size: .75rem;
+  font-weight: 850;
+  pointer-events: none;
+}
+.volume-popup[hidden] { display: none; }
+.volume-popup progress { width: 78px; height: 10px; accent-color: #32869a; }
 
 .care-panel {
   width: 100%;
@@ -309,6 +332,101 @@ button { cursor: pointer; }
   background: var(--paper-strong);
 }
 
+.exit-rhythm-btn {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  z-index: 2;
+  display: none;
+  width: 38px;
+  height: 38px;
+  min-height: 38px !important;
+  padding: 0;
+  border: 3px solid #8d3025 !important;
+  border-radius: 50% !important;
+  color: #fff !important;
+  background: linear-gradient(180deg, #ff8d78, #db4939) !important;
+  box-shadow: 0 3px 0 rgba(90, 25, 18, 0.24);
+  font-size: 1.25rem;
+  line-height: 1;
+}
+
+.stage.rhythm-mode .exit-rhythm-btn { display: block; }
+.stage.rhythm-mode .key-hint,
+.stage.rhythm-mode .beat-tip { display: none; }
+.stage.rhythm-mode .rhythm-topbar { padding-right: 40px; }
+.stage.rhythm-mode .rhythm-card { margin-top: 4px; padding: 3px; }
+.stage.rhythm-mode .beat-lane { height: 40px; }
+.stage.rhythm-mode .rhythm-actions { grid-template-columns: repeat(5, minmax(0, 32px)); gap: 4px; }
+.stage.rhythm-mode .rhythm-panel button { min-height: 32px; }
+.stage.rhythm-mode .rhythm-status-row { margin-top: 4px; }
+.stage.rhythm-mode {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  gap: 10px;
+  padding: 18px 18px 106px;
+  cursor: auto;
+}
+.stage.rhythm-mode .top-panels {
+  position: relative;
+  inset: auto;
+  display: grid;
+  grid-template-columns: clamp(290px, 36%, 380px) clamp(390px, 47%, 540px);
+  grid-template-areas: "hud cats" "care care" "rhythm rhythm";
+  gap: 10px 18px;
+  align-items: start;
+}
+.stage.rhythm-mode :is(.left-stack, .right-stack, .status-strip) { display: contents; }
+.stage.rhythm-mode .hud { grid-area: hud; }
+.stage.rhythm-mode .cat-selector {
+  grid-area: cats;
+  width: calc(100% - 100px);
+}
+.stage.rhythm-mode .care-panel {
+  grid-area: care;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) auto;
+  align-items: center;
+  gap: 8px;
+  justify-self: center;
+  width: min(100%, 540px);
+  padding: 8px 10px;
+}
+.stage.rhythm-mode .care-row { margin: 0; }
+.stage.rhythm-mode .rhythm-panel {
+  grid-area: rhythm;
+  position: relative;
+  justify-self: center;
+  width: min(100%, 560px);
+  padding: 6px;
+}
+.stage.rhythm-mode .cat-zone {
+  position: relative;
+  inset: auto;
+  align-self: end;
+  justify-self: center;
+  max-height: 100%;
+  width: min(62vw, 350px);
+  transform: none;
+}
+.top-panels, .overlay, .modal, .selector { cursor: auto; }
+
+.stage:not(.rhythm-mode) .rhythm-panel {
+  padding: 0;
+  border: 0;
+  box-shadow: none;
+  background: transparent;
+}
+
+.stage:not(.rhythm-mode) .song-headline,
+.stage:not(.rhythm-mode) .rhythm-actions,
+.stage:not(.rhythm-mode) .rhythm-card {
+  display: none;
+}
+
+.stage:not(.rhythm-mode) .rhythm-topbar { display: block; }
+.stage:not(.rhythm-mode) .mode-btn { display: block; margin-left: auto; }
+
 .rhythm-card {
   margin-top: 10px;
   padding: 10px;
@@ -332,6 +450,7 @@ button { cursor: pointer; }
 }
 
 .rhythm-preview { position: absolute; inset: 0; }
+.stage.rhythm-mode.listen-mode .beat-lane { display: none; }
 
 .preview-note {
   position: absolute;
@@ -362,6 +481,15 @@ button { cursor: pointer; }
 .preview-note.rest { background: #e7f4f8; opacity: 0.72; }
 .preview-note.peek { background: #ffca9f; }
 .preview-note.look { background: #ff9e8f; }
+.preview-note.swipe-up { background: #d5e6a7; }
+.preview-note.swipe-down { background: #d9cdf5; }
+.preview-note.swipe-up::after, .preview-note.swipe-down::after {
+  top: 50%;
+  transform: translate(-50%, -50%);
+  color: var(--ink);
+  font-size: .95rem;
+  line-height: 1;
+}
 
 .preview-note.count {
   width: 32px; height: 32px; border-radius: 999px; background: #fff;
@@ -377,6 +505,78 @@ button { cursor: pointer; }
   filter: brightness(1.2);
   box-shadow: 0 0 0 6px rgba(255, 255, 255, 0.7), 0 0 24px rgba(255, 211, 107, 0.6), 0 10px 18px rgba(38, 25, 18, 0.2);
 }
+
+.rhythm-intro {
+  display: none;
+  align-items: center;
+  gap: 10px;
+  width: max-content;
+  max-width: 100%;
+  margin: 12px auto;
+  padding: 9px 12px;
+  border: 2px solid rgba(38, 25, 18, 0.16);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.88);
+  color: var(--ink);
+  font-size: 0.82rem;
+  font-weight: 900;
+}
+
+.rhythm-intro-group { display: flex; align-items: center; gap: 5px; }
+.rhythm-intro-label { min-width: 2.5em; font-size: 0.72rem; opacity: 0.76; }
+.rhythm-keycap {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border: 2px solid #32869a;
+  border-radius: 6px;
+  background: linear-gradient(180deg, #d8f7ff, #86d6e7);
+  box-shadow: 0 2px 0 rgba(38, 25, 18, 0.2);
+  font-size: 0.84rem;
+}
+.rhythm-intro-group.accent .rhythm-keycap {
+  border-color: #bd8622;
+  background: linear-gradient(180deg, #fff4bd, #ffc94f);
+}
+.stage.rhythm-mode .rhythm-intro { display: flex; }
+.stage.running.rhythm-intro-active .rhythm-intro {
+  position: absolute;
+  z-index: 42;
+  top: 50%;
+  left: 14px;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  margin: 0;
+  padding: 8px;
+  transform: translateY(-50%);
+  font-size: 0.72rem;
+  animation: rhythm-intro-in 180ms ease-out both;
+}
+.stage.running.rhythm-intro-active .rhythm-intro-group { gap: 4px; }
+.stage.running.rhythm-intro-active .rhythm-keycap { width: 26px; height: 26px; }
+.rhythm-keycap { transition: transform 90ms ease, filter 90ms ease, box-shadow 90ms ease; }
+.rhythm-keycap.active { transform: translateY(3px) scale(0.94); filter: brightness(1.16); box-shadow: 0 0 0 4px rgba(255,255,255,.72), 0 0 16px currentColor; }
+@keyframes rhythm-intro-in { from { opacity: 0; translate: -8px 0; } to { opacity: 1; translate: 0 0; } }
+
+.timing-calibration {
+  display: none;
+  align-items: center;
+  gap: 4px;
+  color: rgba(38, 25, 18, 0.7);
+  font-size: 0.68rem;
+  font-weight: 850;
+}
+.stage.rhythm-mode .timing-calibration { display: flex; }
+.timing-calibration button {
+  width: 25px;
+  min-height: 25px !important;
+  padding: 0;
+  border-width: 2px !important;
+  border-radius: 7px !important;
+}
+.timing-calibration output { min-width: 40px; text-align: center; font-variant-numeric: tabular-nums; }
 
 .hit-line {
   position: absolute;
@@ -394,11 +594,22 @@ button { cursor: pointer; }
 
 .rhythm-status-row {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 10px;
   margin-top: 10px;
 }
+.rhythm-panel .rhythm-guide-btn {
+  min-height: 25px;
+  flex-shrink: 0;
+  border-width: 2px;
+  padding: 0 7px;
+  font-size: .72rem;
+}
+.rhythm-guide-btn[aria-pressed="true"] { background: #d6f0f5; }
+.panel .rhythm-guide-demo { min-width: 0; min-height: 34px; padding: 4px 10px; font-size: .8rem; }
+.rhythm-guide-demo[hidden] { display: none; }
 
 #judgeText {
   min-width: 88px;
@@ -463,7 +674,11 @@ button { cursor: pointer; }
   top: 22%;
   left: 50%;
   color: #fff;
-  font-size: clamp(3.5rem, 15vw, 10rem);
+  width: max-content;
+  max-width: calc(100% - 24px);
+  white-space: nowrap;
+  font-size: clamp(2.5rem, 12vw, 7rem);
+  font-family: "Microsoft YaHei", "PingFang SC", sans-serif;
   font-weight: 1000;
   line-height: 0.85;
   opacity: 0;
@@ -481,9 +696,10 @@ button { cursor: pointer; }
 .cat-zone {
   position: absolute;
   left: 50%;
-  bottom: 78px;
+  bottom: clamp(94px, 11vh, 112px);
   z-index: 17;
-  width: min(40vw, 292px);
+  width: min(34vw, 250px);
+  max-height: calc(100% - 360px);
   aspect-ratio: 0.5 / 0.86;
   overflow: hidden;
   transform: translateX(-50%);
@@ -501,8 +717,18 @@ button { cursor: pointer; }
 
 .stage.relaxed .cat-photo, .stage.watching .cat-photo { transform: translateX(0); }
 
-.stage.brushing .cat-zone { animation: groom-wiggle 160ms infinite alternate ease-in-out; }
-.stage.beat-pop .cat-zone { animation: beat-pop 160ms ease-out; }
+.stage.brushing .cat-zone { animation: none; }
+.stage.beat-pop .cat-photo { animation: beat-pop 160ms ease-out; }
+.stage.rhythm-input-tap .cat-photo { animation: cat-tap-bounce 210ms ease-out; }
+.stage.rhythm-input-accent .cat-photo { animation: cat-accent-sway 230ms ease-out; }
+.stage.rhythm-tool-tap .comb-ghost { animation: rhythm-tool-tap 220ms ease-out both; }
+.stage.rhythm-tool-accent .comb-ghost { animation: rhythm-tool-accent 240ms ease-out both; }
+@keyframes rhythm-tool-tap { 0% { opacity: 1; transform: translate(-50%, -50%) rotate(-14deg) translateY(-18px); } 55% { opacity: 1; transform: translate(-50%, -50%) rotate(10deg) translateY(8px); } 100% { opacity: 0; transform: translate(-50%, -50%) rotate(-14deg) translateY(-10px); } }
+@keyframes rhythm-tool-accent { 0% { opacity: 1; transform: translate(-50%, -50%) rotate(-28deg) translateX(-18px); } 55% { opacity: 1; transform: translate(-50%, -50%) rotate(24deg) translateX(16px); } 100% { opacity: 0; transform: translate(-50%, -50%) rotate(-14deg) translateX(0); } }
+.stage.hit-accent .cat-zone { filter: drop-shadow(0 0 22px rgba(255, 211, 107, 0.95)); }
+.stage.hit-tap .cat-zone { filter: drop-shadow(0 0 16px rgba(119, 214, 236, 0.9)); }
+.stage.hit-accent .cat-zone,
+.stage.hit-tap .cat-zone { transition: filter 70ms ease-out; }
 
 .thin-fur {
   position: absolute;
@@ -668,8 +894,12 @@ button { cursor: pointer; }
   margin: 0 0 8px;
   font-size: clamp(2.2rem, 9vw, 4.8rem);
   line-height: 0.94;
+  font-family: "Brush Script MT", "Segoe Script", "Lucida Handwriting", cursive;
+  font-style: italic;
+  letter-spacing: 0;
 }
 
+.panel h1 .game-logo { display: block; width: min(100%, 420px); height: auto; margin: -22px auto -16px; }
 .panel p { margin: 0 auto 18px; max-width: 25rem; font-weight: 760; line-height: 1.45; }
 
 .stats-block {
@@ -749,8 +979,36 @@ button { cursor: pointer; }
   background: white;
   font-weight: 760;
 }
+.cat-form input[type="file"] { min-height: 48px; cursor: pointer; }
+.cat-form input[type="file"]::file-selector-button { min-height: 30px; margin-right: 10px; padding: 0 12px; border: 2px solid var(--ink); border-radius: 8px; background: #dff2f6; color: var(--ink); font: inherit; font-weight: 850; cursor: pointer; }
 
 .field-tip { color: rgba(38, 25, 18, 0.72); font-size: 0.68rem; line-height: 1.35; }
+#songModal { grid-template-rows: minmax(0, 1fr); }
+#songForm { max-height: 100%; overflow-y: auto; overscroll-behavior: contain; }
+.cat-form .song-pattern { display: grid; gap: 6px; margin-top: 12px; }
+.song-pattern > label { margin: 0; }
+.cat-form .song-pattern[hidden] { display: none; }
+.audio-file-picker {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 46px;
+  min-width: 0;
+  padding: 6px 8px;
+  border: 3px solid var(--ink);
+  border-radius: 12px;
+  background: white;
+}
+.audio-file-picker strong { flex-shrink: 0; padding: 6px 9px; border-radius: 6px; background: #dff2f6; }
+.audio-file-picker:focus-within { outline: 3px solid #32869a; outline-offset: 2px; }
+.cat-form .audio-file-picker input { position: absolute; inset: 0; height: 100%; min-height: 0; opacity: 0; }
+.audio-file-status { min-width: 0; overflow: hidden; color: rgba(38, 25, 18, 0.72); text-overflow: ellipsis; white-space: nowrap; }
+.song-form-error { margin: 10px 0 0; color: #9e2e23; font-size: .8rem; font-weight: 850; }
+.cat-form .source-toggle .toggle-option { display: flex; align-items: center; margin: 0; }
+.cat-form .source-toggle input { width: auto; min-height: 0; margin: 0; padding: 0; }
+.pattern-actions { display: flex; gap: 8px; margin-top: 6px; }
+.pattern-actions button { min-height: 34px; padding: 0 10px; border: 2px solid var(--ink); border-radius: 9px; background: #e6f0c8; font-size: .76rem; font-weight: 900; }
 
 .form-actions {
   display: grid;
@@ -833,6 +1091,20 @@ button { cursor: pointer; }
   text-align: center;
 }
 
+.stage.rhythm-mode .next-key-indicator {
+  top: auto;
+  left: clamp(8px, 5%, 46px);
+  bottom: 122px;
+  gap: 4px;
+  padding: 6px 8px;
+  border-width: 2px;
+  border-radius: 10px;
+  font-size: 0.78rem;
+  transform: none;
+  animation: none;
+}
+.stage.rhythm-mode .next-key-indicator .indicator-key { min-width: 25px; padding: 2px 5px; font-size: 0.76rem; }
+
 .combo-milestone {
   position: absolute;
   z-index: 28;
@@ -910,12 +1182,23 @@ button { cursor: pointer; }
 }
 
 @keyframes groom-wiggle { from { transform: translateX(-2px) rotate(-0.6deg); } to { transform: translateX(2px) rotate(0.6deg); } }
-@keyframes comb-scrub { from { transform: translateX(-6px) rotate(-4deg); } to { transform: translateX(8px) rotate(5deg); } }
+@keyframes comb-scrub { from { transform: translate(-50%, -50%) rotate(-4deg); } to { transform: translate(-50%, -50%) rotate(5deg); } }
 
 @keyframes beat-pop {
-  0% { transform: scale(1); }
-  50% { transform: scale(1.05) rotate(-1.5deg); }
-  100% { transform: scale(1); }
+  0% { scale: 1; }
+  50% { scale: 1.06; rotate: -1.5deg; }
+  100% { scale: 1; rotate: 0deg; }
+}
+
+@keyframes cat-tap-bounce {
+  0%, 100% { translate: 0 0; }
+  36% { translate: 0 -13px; }
+}
+
+@keyframes cat-accent-sway {
+  0%, 100% { translate: 0 0; rotate: 0deg; }
+  30% { translate: -10px 0; rotate: -3deg; }
+  70% { translate: 10px 0; rotate: 3deg; }
 }
 
 @keyframes plus-float {
@@ -933,23 +1216,56 @@ button { cursor: pointer; }
   25%, 49%, 75%, 100% { opacity: 0; }
 }
 
+@media (min-width: 781px) and (max-width: 960px) {
+  .stage.rhythm-mode .rhythm-topbar { grid-template-columns: auto minmax(0, 1fr) auto; }
+  .stage.rhythm-mode .rhythm-actions { grid-column: auto; }
+}
+
 @media (max-width: 960px) {
   .top-panels { display: grid; grid-template-columns: minmax(0, 1fr); }
   .left-stack, .right-stack { width: auto; }
   .rhythm-topbar { grid-template-columns: minmax(110px, auto) minmax(0, 1fr); }
   .rhythm-actions { grid-column: 1 / -1; justify-content: end; }
-  .cat-zone { width: min(34vw, 250px); }
+  .cat-zone { width: min(30vw, 220px); max-height: calc(100% - 350px); }
+}
+
+@media (max-width: 780px) {
+  .stage.rhythm-mode .top-panels {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "hud" "cats" "care" "rhythm";
+  }
+  .stage.rhythm-mode .hud { width: calc(100% - 64px); }
+  .stage.rhythm-mode .mute-btn { top: 0; right: 0; }
+  .stage.rhythm-mode .volume-popup { top: 0; right: 58px; }
+  .stage.rhythm-mode .cat-selector { width: 100%; }
+  .stage.rhythm-mode .mode-btn,
+  .stage.rhythm-mode .song-headline > .label { display: none; }
+  .stage.rhythm-mode .rhythm-topbar { grid-template-columns: minmax(0, 1fr) auto; gap: 6px; }
+  .stage.rhythm-mode .rhythm-actions { grid-column: auto; }
 }
 
 @media (max-width: 700px) {
   .top-panels { top: 14px; left: 14px; right: 14px; gap: 10px; }
-  .status-strip { grid-template-columns: 48px minmax(0, 1fr); gap: 10px; }
-  .mute-btn { width: 48px; height: 48px; }
+  .status-strip { grid-template-columns: minmax(0, 1fr); gap: 10px; padding-right: 72px; }
+  .mute-btn { width: 48px; height: 48px; top: 14px; right: 14px; }
   .cat-selector { grid-template-columns: 34px minmax(0, 1fr) 34px 32px 32px 32px; }
   .selector button, .upload-btn { min-width: 36px; height: 36px; }
   .rhythm-topbar { grid-template-columns: 1fr; gap: 8px; }
   .rhythm-actions { grid-template-columns: repeat(5, minmax(0, 1fr)); }
-  .cat-zone { width: min(32vw, 220px); bottom: 88px; }
+  .cat-zone { width: min(30vw, 200px); bottom: 88px; max-height: calc(100% - 330px); }
+  .stage.rhythm-mode { padding: 10px 10px 96px; }
+  .stage.rhythm-mode .top-panels { gap: 8px; }
+  .stage.rhythm-mode .rhythm-actions { grid-template-columns: repeat(5, 26px); }
+  .stage.rhythm-mode .next-key-indicator { flex-direction: column; left: 8px; bottom: 110px; padding: 4px; }
+  .volume-popup { top: 10px; right: 68px; }
+}
+
+@media (max-width: 365px) {
+  .stage.rhythm-mode .rhythm-topbar { grid-template-columns: minmax(0, 1fr); }
+  .stage.rhythm-mode .rhythm-actions { justify-content: start; }
+  .stage.rhythm-mode .rhythm-status-row { gap: 6px; }
+  .rhythm-status-row #judgeText { min-width: 58px; padding-inline: 4px; font-size: .72rem; }
+  .timing-calibration output { min-width: 26px; }
 }
 
 @media (max-width: 560px) {
@@ -960,14 +1276,14 @@ button { cursor: pointer; }
   .hud { gap: 6px; }
   .hud > div, .selector, .care-panel, .mute-btn, .rhythm-panel { border-width: 3px; box-shadow: 0 6px 0 var(--shadow); }
   .hud > div { padding: 8px 7px; }
-  .status-strip { grid-template-columns: 46px minmax(0, 1fr); gap: 8px; }
-  .mute-btn { width: 46px; height: 46px; font-size: 1.2rem; }
+  .status-strip { grid-template-columns: minmax(0, 1fr); gap: 8px; padding-right: 68px; }
+  .mute-btn { width: 46px; height: 46px; top: 10px; right: 10px; font-size: 1.2rem; }
   .rhythm-panel { padding: 8px; }
   .rhythm-actions { grid-template-columns: repeat(5, minmax(0, 1fr)); }
   .rhythm-panel button { min-height: 34px; border-width: 2px; font-size: 0.78rem; }
   .rhythm-card { padding: 8px; }
   .beat-lane { height: 56px; }
-  .hit-line { left: 74%; }
+  .hit-line { left: 76%; }
   .preview-note::after { font-size: 0.52rem; }
   .care-panel { padding: 7px; }
   .care-row { grid-template-columns: 34px 1fr; gap: 5px; margin-bottom: 5px; font-size: 0.68rem; }
@@ -977,7 +1293,7 @@ button { cursor: pointer; }
   .selector button, .upload-btn { min-width: 30px; height: 30px; border-width: 2px; }
   .selector strong { font-size: 0.86rem; }
   .selector small { font-size: 0.6rem; }
-  .cat-zone { width: min(46vw, 190px); bottom: 88px; }
+  .cat-zone { width: min(40vw, 174px); bottom: 88px; max-height: calc(100% - 310px); }
   .tool-selector { width: min(92vw, 390px); grid-template-columns: 46px minmax(98px, 1fr) 46px 46px 46px; top: calc(100% - 90px + 12px); gap: 5px; padding: 5px; }
   .tool-selector button, .tool-selector .upload-btn { min-width: 46px; height: 46px; }
   .tool-current { min-height: 46px; border-width: 3px; }
@@ -988,6 +1304,8 @@ button { cursor: pointer; }
   .form-actions { grid-template-columns: 1fr; }
 }
 </style>
+<link rel="stylesheet" href="integrated-rhythm.css" />
+<link rel="stylesheet" href="play-guide.css" />
 </head>
 <body>
 <main class="game-shell" aria-label="刷猫反应小游戏">
@@ -1000,21 +1318,25 @@ button { cursor: pointer; }
           <div><span class="label">状态</span><strong id="mood">放松</strong></div>
         </div>
         <div class="selector cat-selector" aria-label="选择猫咪">
-          <button id="prevCatBtn" type="button" aria-label="上一只猫">◀</button>
+          <button id="prevCatBtn" type="button" aria-label="上一只猫" title="换猫咪：上一只">◀</button>
           <div>
             <span class="label">猫咪</span>
             <strong id="catName">加载中</strong>
             <small id="catPersonality">正在整理猫咪资料</small>
           </div>
-          <button id="nextCatBtn" type="button" aria-label="下一只猫">▶</button>
-          <button id="editCatBtn" class="edit-btn" type="button" aria-label="编辑当前猫咪">✎</button>
-          <button id="addCatBtn" class="add-btn" type="button" aria-label="添加猫咪">＋</button>
-          <button id="deleteCatBtn" class="delete-btn" type="button" aria-label="删除当前猫咪">×</button>
+          <button id="nextCatBtn" type="button" aria-label="下一只猫" title="换猫咪：下一只">▶</button>
+          <button id="editCatBtn" class="edit-btn" type="button" aria-label="编辑当前猫咪" title="编辑当前猫咪">✎</button>
+          <button id="addCatBtn" class="add-btn" type="button" aria-label="添加猫咪" title="添加猫咪角色">＋</button>
+          <button id="deleteCatBtn" class="delete-btn" type="button" aria-label="删除当前猫咪" title="删除当前猫咪">×</button>
         </div>
       </div>
       <div class="right-stack">
         <div class="status-strip">
-          <button id="muteBtn" class="mute-btn" type="button" aria-label="静音切换">🔈</button>
+          <button id="muteBtn" class="mute-btn" type="button" aria-label="调整音量" title="点击调整音量；音量条会短暂显示">🔈</button>
+          <div id="volumePopup" class="volume-popup" hidden>
+            <progress id="volumeMeter" max="100" value="100" aria-label="当前音量"></progress>
+            <span id="volumePercent">100%</span>
+          </div>
           <div class="care-panel" aria-live="polite">
             <div class="care-row"><span>舒服</span><div class="care-meter comfort-meter"><i id="comfortFill"></i></div></div>
             <div class="care-row"><span>警惕</span><div class="care-meter alert-meter"><i id="alertFill"></i></div></div>
@@ -1023,7 +1345,7 @@ button { cursor: pointer; }
         </div>
         <div class="rhythm-panel" aria-label="模式与节奏设置">
           <div class="rhythm-topbar">
-            <button id="modeBtn" class="mode-btn" type="button">自由模式</button>
+            <button id="modeBtn" class="mode-btn" type="button" title="进入四轨节奏模式">节奏模式</button>
             <div class="song-headline" aria-live="polite">
               <span class="label">当前谱面</span>
               <strong id="songName">呼噜练习曲</strong>
@@ -1045,10 +1367,18 @@ button { cursor: pointer; }
             <div class="rhythm-status-row">
               <b id="judgeText">准备</b>
               <span id="countInText" class="count-in-text"></span>
+              <button id="rhythmGuideBtn" class="rhythm-guide-btn" type="button" aria-pressed="true">听拍模式</button>
+              <div class="timing-calibration" aria-label="节拍判定校准">
+                <span>校准</span>
+                <button id="timingMinusBtn" type="button" aria-label="判定提前 10 毫秒">−</button>
+                <output id="timingOffsetValue">+0</output><span>ms</span>
+                <button id="timingPlusBtn" type="button" aria-label="判定延后 10 毫秒">+</button>
+              </div>
             </div>
             <small id="keyHint" class="key-hint">自由模式主要用鼠标或触摸梳毛</small>
             <small id="beatTip" class="beat-tip">普通模式下，小猫会随机回头</small>
           </div>
+          <button id="exitRhythmBtn" class="exit-rhythm-btn" type="button" aria-label="退出节奏模式" title="退出节奏模式">×</button>
         </div>
       </div>
     </div>
@@ -1062,21 +1392,33 @@ button { cursor: pointer; }
       <div class="thin-fur" id="thinFur"></div>
     </div>
     <div class="selector tool-selector" aria-label="选择工具">
-      <button id="prevToolBtn" type="button" aria-label="上一个工具">◀</button>
+      <button id="prevToolBtn" type="button" aria-label="上一个工具" title="换梳毛工具：上一个">◀</button>
       <div class="tool-current" aria-live="polite">
         <img id="toolIcon" src="assets/comb.png" alt="" draggable="false" />
         <strong id="toolName">梳子</strong>
       </div>
-      <button id="nextToolBtn" type="button" aria-label="下一个工具">▶</button>
-      <label class="upload-btn tool-upload" aria-label="上传工具">＋<input id="toolUpload" type="file" accept="image/*" /></label>
-      <button id="deleteToolBtn" class="delete-btn" type="button" aria-label="删除当前工具">×</button>
+      <button id="nextToolBtn" type="button" aria-label="下一个工具" title="换梳毛工具：下一个">▶</button>
+      <label class="upload-btn tool-upload" aria-label="上传工具" title="上传自己的梳毛工具">＋<input id="toolUpload" type="file" accept="image/*" /></label>
+      <button id="deleteToolBtn" class="delete-btn" type="button" aria-label="删除当前工具" title="删除当前工具">×</button>
     </div>
+    <button id="freeGuideBtn" class="free-guide-btn" type="button" aria-label="查看自由模式操作提示" title="游玩提示">?</button>
     <img id="combGhost" class="comb-ghost" src="assets/comb.png" alt="" draggable="false" aria-hidden="true" />
     <div class="floor-fur" id="floorFur" aria-hidden="true"></div>
     <div class="overlay show" id="overlay">
       <div class="panel">
-        <h1>Brush Jjaemu</h1>
-        <p id="message">慢慢梳会更舒服，太快会让猫紧张。它回头时立刻停手。</p>
+        <h1><img class="game-logo" src="logo-preview.svg" alt="pet-beamer" /></h1>
+        <p id="message">给猫咪梳毛，留意它回头。也可以跟着音乐打节奏。</p>
+        <div class="rhythm-intro" id="rhythmIntro" aria-label="节奏模式按键：J 和 F 轻拍，K 和 D 重拍">
+          <div class="rhythm-intro-group">
+            <span class="rhythm-intro-label">轻拍</span>
+            <kbd class="rhythm-keycap" data-rhythm-key="KeyJ">J</kbd><kbd class="rhythm-keycap" data-rhythm-key="KeyF">F</kbd>
+          </div>
+          <div class="rhythm-intro-group accent">
+            <span class="rhythm-intro-label">重拍</span>
+            <kbd class="rhythm-keycap" data-rhythm-key="KeyK">K</kbd><kbd class="rhythm-keycap" data-rhythm-key="KeyD">D</kbd>
+          </div>
+        </div>
+        <button id="rhythmGuideDemo" class="rhythm-guide-demo" type="button" hidden>试听练习提示音</button>
         <div class="stats-block" id="statsBlock">
           <div class="stats-grade" id="statsGrade">S</div>
           <div class="stats-grid">
@@ -1086,6 +1428,22 @@ button { cursor: pointer; }
           </div>
         </div>
         <button id="startBtn" type="button">开始</button>
+        <button id="startRhythmBtn" type="button" title="直接进入四轨节奏模式">玩节奏模式</button>
+      </div>
+    </div>
+    <div id="integratedRhythm" class="integrated-rhythm" hidden>
+      <header class="integrated-rhythm-header">
+        <strong>四轨节奏模式</strong>
+        <button id="closeIntegratedRhythm" type="button" title="退出节奏模式，返回自由模式">返回自由模式 ×</button>
+      </header>
+      <div class="integrated-rhythm-body">
+        <button class="integrated-side-cat" type="button" data-side="0" title="点击切换左边的小猫">
+          <img id="rhythmCatLeft" alt="左边的小猫" draggable="false" /><span id="rhythmCatLeftName"></span>
+        </button>
+        <iframe id="integratedRhythmFrame" title="四轨节奏游戏" allow="autoplay"></iframe>
+        <button class="integrated-side-cat" type="button" data-side="1" title="点击切换右边的小猫">
+          <img id="rhythmCatRight" alt="右边的小猫" draggable="false" /><span id="rhythmCatRightName"></span>
+        </button>
       </div>
     </div>
     <div class="modal" id="catModal" aria-hidden="true">
@@ -1106,16 +1464,32 @@ button { cursor: pointer; }
     <div class="modal" id="songModal" aria-hidden="true">
       <form class="cat-form" id="songForm">
         <h2 id="songModalTitle">添加歌曲</h2>
-        <p id="songModalHint" class="modal-hint">支持继续使用 1 / 2 / 0 / S / L 的旧节拍格式。</p>
+        <p id="songModalHint" class="modal-hint"></p>
         <label>曲名<input id="newSongName" type="text" required maxlength="24" placeholder="我的节拍" /></label>
         <label>BPM<input id="newSongBpm" type="number" required min="40" max="220" value="100" /></label>
-        <label>节拍序列<input id="newSongPattern" type="text" required placeholder="1,0,2,S,1,0,L,0" /><small class="field-tip">1=普通拍，2=重拍，0=空拍，S=偷看，L=回头。</small></label>
-        <label>音频文件<input id="newSongAudio" type="file" accept="audio/*" /><small class="field-tip">编辑时留空会保留当前音频；音频会一起保存到本地。</small></label>
+        <label>
+          音频文件
+          <span class="audio-file-picker">
+            <strong aria-hidden="true">选择文件</strong>
+            <span id="newSongAudioStatus" class="audio-file-status" aria-live="polite">尚未选择文件</span>
+            <input id="newSongAudio" type="file" accept="audio/*,.mp3,.wav,.ogg,.m4a,.aac,.flac,.opus" aria-label="选择音频文件" aria-describedby="newSongAudioStatus" />
+          </span>
+        </label>
         <label>节拍来源</label>
         <div class="source-toggle" id="beatSourceToggle">
-          <label class="toggle-option"><input type="radio" name="beatSource" value="auto" /> 自动识别（分析音频 BPM）</label>
+          <label class="toggle-option"><input type="radio" name="beatSource" value="auto" /> 播放时识别节拍、重音和音高走向</label>
           <label class="toggle-option"><input type="radio" name="beatSource" value="manual" checked /> 自定义节拍（使用上面的序列）</label>
         </div>
+        <div class="song-pattern" id="songPatternFields">
+          <label>节拍序列<input id="newSongPattern" type="text" required placeholder="1,0,2,S,1,0,L,0" /></label>
+          <div class="pattern-actions">
+            <button type="button" data-pattern-token="U">加入上滑 ↑</button>
+            <button type="button" data-pattern-token="D">加入下滑 ↓</button>
+          </div>
+          <small class="field-tip">1=轻拍，2=重拍，0=空拍，S=偷看，L=回头，U/D=上滑/下滑。</small>
+          <small class="field-tip">游玩时可用 ↑ / ↓，或在游戏区用鼠标或手指上下滑动。</small>
+        </div>
+        <p id="songFormError" class="song-form-error" role="alert" hidden></p>
         <div class="form-actions">
           <button id="cancelSongBtn" type="button">取消</button>
           <button id="restoreSongBtn" class="secondary-btn" type="button" hidden>恢复默认</button>
@@ -1126,32 +1500,18 @@ button { cursor: pointer; }
   </section>
 </main>
 
-<script type="module">
-  /* web-audio-beat-detector: esm.sh 自动打包依赖，无需 import-map。
-     失败时 __beatDetectorGuess 设为 null，游戏仍可正常工作（使用手动节拍）。 */
-  (async function initBeatDetector() {
-    try {
-      var mod = await import("https://esm.sh/web-audio-beat-detector@8.2.36");
-      window.__beatDetectorGuess = mod.guess;
-      console.log("beat-detector 已就绪 (esm.sh)");
-    } catch (e) {
-      if (location.protocol === "file:") {
-        console.warn("file:// 协议下 CDN 模块加载受限。请使用 Live Server 打开以启用自动节拍识别。");
-      }
-      console.warn("Beat detector CDN 加载失败，自动识别不可用。将使用手动 BPM/节拍。", e.message);
-      window.__beatDetectorGuess = null;
-    }
-  })();
-</script>
+<script src="beatmap-demo/rhythm-analysis.js"></script>
 <script>
 /* =====================================================================
-   Brush Jjaemu — 精准节拍调度器重构版
+   pet-beamer — 精准节拍调度器
    基于 AudioContext.currentTime 的前瞻性调度器 (Look-ahead Scheduler)
    ===================================================================== */
 
 /* ---------- DOM refs ---------- */
 const stage = document.querySelector("#stage");
 const nextKeyIndicator = document.querySelector("#nextKeyIndicator");
+const rhythmGuideBtn = document.querySelector("#rhythmGuideBtn");
+const rhythmGuideDemo = document.querySelector("#rhythmGuideDemo");
 const statsBlock = document.querySelector("#statsBlock");
 const statsGrade = document.querySelector("#statsGrade");
 const statsMaxCombo = document.querySelector("#statsMaxCombo");
@@ -1163,6 +1523,9 @@ const combGhost = document.querySelector("#combGhost");
 const overlay = document.querySelector("#overlay");
 const startBtn = document.querySelector("#startBtn");
 const muteBtn = document.querySelector("#muteBtn");
+const volumePopup = document.querySelector("#volumePopup");
+const volumeMeter = document.querySelector("#volumeMeter");
+const volumePercent = document.querySelector("#volumePercent");
 const scoreEl = document.querySelector("#score");
 const bestEl = document.querySelector("#best");
 const moodEl = document.querySelector("#mood");
@@ -1171,6 +1534,7 @@ const comfortFill = document.querySelector("#comfortFill");
 const alertFill = document.querySelector("#alertFill");
 const comboText = document.querySelector("#comboText");
 const modeBtn = document.querySelector("#modeBtn");
+const exitRhythmBtn = document.querySelector("#exitRhythmBtn");
 const prevSongBtn = document.querySelector("#prevSongBtn");
 const nextSongBtn = document.querySelector("#nextSongBtn");
 const editSongBtn = document.querySelector("#editSongBtn");
@@ -1182,6 +1546,10 @@ const judgeText = document.querySelector("#judgeText");
 const keyHint = document.querySelector("#keyHint");
 const beatTip = document.querySelector("#beatTip");
 const countInText = document.querySelector("#countInText");
+const rhythmIntro = document.querySelector("#rhythmIntro");
+const timingOffsetValue = document.querySelector("#timingOffsetValue");
+const timingMinusBtn = document.querySelector("#timingMinusBtn");
+const timingPlusBtn = document.querySelector("#timingPlusBtn");
 const rhythmPreview = document.querySelector("#rhythmPreview");
 const fxLayer = document.querySelector("#fxLayer");
 const deathTitle = document.querySelector("#deathTitle");
@@ -1218,6 +1586,9 @@ const newSongName = document.querySelector("#newSongName");
 const newSongBpm = document.querySelector("#newSongBpm");
 const newSongPattern = document.querySelector("#newSongPattern");
 const newSongAudio = document.querySelector("#newSongAudio");
+const newSongAudioStatus = document.querySelector("#newSongAudioStatus");
+const songPatternFields = document.querySelector("#songPatternFields");
+const songFormError = document.querySelector("#songFormError");
 const prevToolBtn = document.querySelector("#prevToolBtn");
 const nextToolBtn = document.querySelector("#nextToolBtn");
 const deleteToolBtn = document.querySelector("#deleteToolBtn");
@@ -1232,6 +1603,7 @@ const BASE_DIFFICULTY = {
 };
 
 const BEST_STORAGE_KEY = "brush-photo-cat-best";
+const TIMING_OFFSET_STORAGE_KEY = "pet-beamer-rhythm-offset-ms";
 const LEGACY_CUSTOM_CATS_STORAGE_KEY = "brush-photo-cat-custom-cats";
 const LEGACY_CUSTOM_SONGS_STORAGE_KEY = "brush-photo-cat-custom-songs";
 const DB_NAME = "brush-photo-cat-db";
@@ -1281,26 +1653,31 @@ const RHYTHM_EVENT_DEFS = {
   tap:    { key:"tap", label:"普通拍", judgeable:true,  previewLabel:"拍", scoreBonus:0, comfortBonus:0, alertEase:4, keybind:"J / F", tip:"顺着节拍梳，保持均匀手感。" },
   accent: { key:"accent", label:"重拍",  judgeable:true,  previewLabel:"重", scoreBonus:1, comfortBonus:2, alertEase:6, keybind:"K / D", tip:"重拍到了，这一下更赚分。" },
   rest:   { key:"rest", label:"空拍",   judgeable:false, previewLabel:"空", keybind:"-", tip:"空拍收一下手，别乱刷。" },
-  look:   { key:"look", label:"回头",   judgeable:false, previewLabel:"看", watch:true, watchReward:2, graceBeats:0.85, watchBeats:1.15, keybind:"松开", tip:"回头拍到了，马上停手。" },
-  peek:   { key:"peek", label:"偷看",   judgeable:false, previewLabel:"瞄", watch:true, watchReward:1, graceBeats:0.52, watchBeats:0.8,  keybind:"松开", tip:"偷看会很短，轻轻收手。" },
+  look:   { key:"look", label:"回头",   judgeable:false, previewLabel:"看", watch:true, watchReward:2, graceBeats:0.34, watchBeats:0.62, keybind:"松开", tip:"回头拍到了，马上停手。" },
+  peek:   { key:"peek", label:"偷看",   judgeable:false, previewLabel:"瞄", watch:true, watchReward:1, graceBeats:0.28, watchBeats:0.5,  keybind:"松开", tip:"偷看会很短，轻轻收手。" },
 };
 
-const RHYTHM_KEY_BINDINGS = { KeyJ:"tap", KeyF:"tap", KeyK:"accent", KeyD:"accent" };
+RHYTHM_EVENT_DEFS.swipeUp = { key:"swipeUp", label:"上滑", judgeable:true, previewLabel:"↑", scoreBonus:1, comfortBonus:2, alertEase:5, keybind:"↑", tip:"沿拍点向上滑动。" };
+RHYTHM_EVENT_DEFS.swipeDown = { key:"swipeDown", label:"下滑", judgeable:true, previewLabel:"↓", scoreBonus:1, comfortBonus:2, alertEase:5, keybind:"↓", tip:"沿拍点向下滑动。" };
+
+const RHYTHM_KEY_BINDINGS = { KeyJ:"tap", KeyF:"tap", KeyK:"accent", KeyD:"accent", ArrowUp:"swipeUp", ArrowDown:"swipeDown" };
 
 const RHYTHM_PATTERN_ALIAS = {
   0:"rest", 1:"tap", 2:"accent", "-":"rest", R:"rest", REST:"rest",
   TAP:"tap", T:"tap", A:"accent", ACCENT:"accent",
   L:"look", LOOK:"look", X:"look", "!":"look",
   S:"peek", P:"peek", PEEK:"peek",
+  U:"swipeUp", UP:"swipeUp", SWIPEUP:"swipeUp", "↑":"swipeUp",
+  D:"swipeDown", DOWN:"swipeDown", DN:"swipeDown", SWIPEDOWN:"swipeDown", "↓":"swipeDown",
 };
 
 const cats = [];
 const songs = [];
 
 const tools = [
-  { name:"梳子", img:"assets/comb.png", cursorHotspot:"406 210" },
-  { name:"锄头", img:"assets/hoe.png", cursorHotspot:"347 290" },
-  { name:"掏耳勺", img:"assets/earpick.png", cursorHotspot:"406 286" },
+  { name:"梳子", img:"assets/comb.png", cursorImg:"cursor-comb.png", cursorHotspot:"56 32" },
+  { name:"锄头", img:"assets/hoe.png", cursorImg:"cursor-hoe.png", cursorHotspot:"56 52" },
+  { name:"掏耳勺", img:"assets/earpick.png", cursorImg:"cursor-earpick.png", cursorHotspot:"56 44" },
 ];
 
 /* ---------- Look-ahead Scheduler ---------- */
@@ -1313,8 +1690,8 @@ class LookAheadScheduler {
     this.running = false;
   }
 
-  addEvent(time, callback) {
-    const evt = { time, callback };
+  addEvent(time, callback, scheduleAudio = false) {
+    const evt = { time, callback, scheduleAudio };
     let lo = 0, hi = this.events.length;
     while (lo < hi) {
       const mid = (lo + hi) >>> 1;
@@ -1348,9 +1725,11 @@ class LookAheadScheduler {
 
     while (this.events.length > 0 && this.events[0].time <= horizon) {
       const evt = this.events.shift();
-      const delayMs = Math.max(0, (evt.time - now) * 1000);
-      if (delayMs < this.lookAhead * 1000) {
-        setTimeout(() => { try { evt.callback(evt.time); } catch(e) { console.warn("Scheduler cb error", e); } }, delayMs);
+      if (evt.scheduleAudio) {
+        if (evt.time >= now - 0.04) evt.callback(evt.time);
+      } else {
+        const delayMs = Math.max(0, (evt.time - now) * 1000);
+        setTimeout(() => evt.callback(evt.time), delayMs);
       }
     }
 
@@ -1431,8 +1810,20 @@ const state = {
   comfort: 0, alert: 0, combo: 0,
   nextWatchAt: 0, nextWatchTimer: 0, leaveWatchTimer: 0, graceTimer: 0, warningGraceUntil: 0,
   audio: null, songBufferSource: null, songGain: null,
+  rhythmGuideEnabled: localStorage.getItem("pet-beamer-listen") !== "off",
+  rhythmGuideGain: null,
+  backgroundMusicTimer: 0, backgroundMusicStep: 0,
   brushNoise: null, brushNoiseGain: null, brushNoiseFilter: null,
   muted: false,
+  volumeLevel: 1,
+  volumePopupTimer: 0,
+  rhythmRunId: 0,
+  rhythmChart: null,
+  rhythmCountIn: 0,
+  timingOffsetMs: clamp(Number(localStorage.getItem(TIMING_OFFSET_STORAGE_KEY) || 0), -200, 200),
+  rhythmIntroTimer: 0,
+  rhythmToolTimer: 0,
+  swipeStartPoint: null,
   catIndex: 0, toolIndex: 0,
   rhythmMode: false, songIndex: 0,
   watchReason: "normal", watchReward: 0, watchEligible: false,
@@ -1440,9 +1831,9 @@ const state = {
   db: null, managedObjectUrls: new Set(), migrationNotice: "",
   editingCatId: null, editingSongId: null,
   beatDuration: 0, rhythmStartTime: 0,
-  rhythmScheduleCursor: 0, schedulerTimer: 0,
+  schedulerTimer: 0,
   previewFrame: 0,
-  lastAnnouncedBeat: -Infinity, lastJudgedBeat: -1,
+  lastJudgedBeat: -1,
   countInBeats: 4, phraseMisses: 0, phraseStartBeat: 0,
   statsPerfect: 0, statsGood: 0, statsMiss: 0, statsMaxCombo: 0,
   scheduler: null,
@@ -1487,6 +1878,10 @@ function setNextKeyIndicator(eventKey) {
   } else if (event.key === "accent") {
     nextKeyIndicator.innerHTML = '<span class="indicator-key accent-key">K/D</span><span>重梳!</span>';
     nextKeyIndicator.classList.add("accent-indicator","show");
+  } else if (event.key === "swipeUp" || event.key === "swipeDown") {
+    const arrow = event.key === "swipeUp" ? "\u2191" : "\u2193";
+    nextKeyIndicator.innerHTML = `<span class="indicator-key">${arrow}</span><span>${event.label}</span>`;
+    nextKeyIndicator.classList.add("tap-indicator", "show");
   } else if (event.key === "look") {
     nextKeyIndicator.innerHTML = '<span class="indicator-key">!!</span><span>松手!</span>';
     nextKeyIndicator.classList.add("watch-indicator","show");
@@ -1505,6 +1900,7 @@ function triggerScreenShake() {
 }
 
 function flashCat(result) {
+  if (state.rhythmMode && state.rhythmGuideEnabled) return;
   catStateImg.classList.remove("cat-hit-flash","perfect-flash","miss-flash");
   void catStateImg.offsetWidth;
   if (result === "Perfect") { catStateImg.classList.add("cat-hit-flash","perfect-flash"); triggerScreenShake(); }
@@ -1535,13 +1931,14 @@ function updateKeyHint(text) { keyHint.innerHTML = text; }
 function setCountInText(text) { countInText.textContent = text; }
 
 function describeRhythmKeys() {
-  return '<span class="keycap">J</span><span class="keycap">F</span> 普通拍 &nbsp; <span class="keycap accent-key">K</span><span class="keycap accent-key">D</span> 重拍 &nbsp; 回头/偷看 → 松手';
+  return '<span class="keycap">J</span><span class="keycap">F</span> \u8f7b\u62cd &nbsp; <span class="keycap accent-key">K</span><span class="keycap accent-key">D</span> \u91cd\u62cd &nbsp; \u2191 / \u2193 \u6216\u4e0a\u4e0b\u6ed1\u52a8';
 }
 
 function describeSongRhythm(song) {
   const hasLook = song.pattern.includes("look");
   const hasPeek = song.pattern.includes("peek");
   const hasAccent = song.pattern.includes("accent");
+  if (song.pattern.includes("swipeUp") || song.pattern.includes("swipeDown")) return "\u8ddf\u7740\u7bad\u5934\u65b9\u5411\u4e0a\u4e0b\u6ed1\u52a8\uff0c\u4e5f\u53ef\u4ee5\u7528\u65b9\u5411\u952e\u8f93\u5165\u3002";
   if (hasLook && hasPeek) return hasAccent ? "这首歌有重拍、偷看和回头，读谱会更关键。" : "这首歌会在空拍里偷看，也会突然回头。";
   if (hasLook) return "这首歌会跟着重音回头，重拍后别贪手。";
   if (hasPeek) return "这首歌会在空拍偷看，留一点收手空间。";
@@ -1593,11 +1990,14 @@ function enrichSongPattern(pattern, isCustom) {
 }
 
 function normalizeSongDefinition(song) {
+  const pattern = Array.isArray(song.pattern) ? song.pattern : [];
   return {
     ...song,
     builtin: Boolean(song.builtin), custom: Boolean(song.custom), override: Boolean(song.override),
     audioBlob: song.audioBlob || null, audioBuffer: song.audioBuffer || null,
-    pattern: enrichSongPattern(Array.isArray(song.pattern) ? song.pattern : [], Boolean(song.custom)),
+    pattern: song.patternProvided && pattern.length
+      ? pattern.map(normalizeBeatToken)
+      : enrichSongPattern(pattern, Boolean(song.custom)),
     patternProvided: Boolean(song.patternProvided),
     source: song.source === "auto" ? "auto" : "manual",
   };
@@ -1733,7 +2133,7 @@ function ensureAudioContext() {
   }
   if (!state.songGain) {
     state.songGain = state.audio.createGain();
-    state.songGain.gain.value = 0.18;
+    state.songGain.gain.value = 0.18 * state.volumeLevel;
     state.songGain.connect(state.audio.destination);
   }
 }
@@ -1743,24 +2143,15 @@ function unlockAudio() {
   if (state.audio.state === "suspended") state.audio.resume();
 }
 
-function decodeAudioBlob(blob) {
-  if (!blob) return Promise.resolve(null);
-  ensureAudioContext();
-  /* 确保 AudioContext 不被浏览器挂起（尤其 file:// 协议下） */
-  try { if (state.audio.state === "suspended") state.audio.resume(); } catch(e) {}
-  return blob.arrayBuffer().then(function(bytes) {
-    /* .slice(0) 复制一份 ArrayBuffer，避免某些浏览器对 detached buffer 报错 */
-    var copy = bytes.slice(0);
-    return state.audio.decodeAudioData(copy).catch(function(err) {
-      console.warn("decodeAudioData Promise 失败，尝试回调方式", err);
-      return new Promise(function(resolve, reject) {
-        state.audio.decodeAudioData(copy, resolve, reject);
-      });
-    });
-  }).catch(function(err) {
-    console.warn("音频解码失败，将保存无音频的歌曲", err);
+async function decodeAudioBlob(blob) {
+  if (!blob) return null;
+  try {
+    unlockAudio();
+    return await state.audio.decodeAudioData(await blob.arrayBuffer());
+  } catch (error) {
+    console.warn("音频解码失败", error);
     return null;
-  });
+  }
 }
 
 function loadImage(src) {
@@ -1854,7 +2245,8 @@ function serializeCatRecord(cat) {
 }
 
 function serializeSongRecord(song) {
-  return { id: song.id, builtin: song.builtin, custom: song.custom, override: song.override, name: song.name, bpm: song.bpm, pattern: song.pattern, audioBlob: song.audioBlob || null };
+  const { id, builtin, custom, override, name, bpm, pattern, patternProvided, source, audioBlob } = song;
+  return { id, builtin, custom, override, name, bpm, pattern, patternProvided, source, audioBlob };
 }
 
 async function persistCats() {
@@ -1880,14 +2272,18 @@ function getPoint(event) {
 
 function moveComb(point) {
   const rect = stage.getBoundingClientRect();
-  combGhost.style.left = `${point.x - rect.left}px`;
-  combGhost.style.top = `${point.y - rect.top}px`;
+  combGhost.style.left = `${point.x - rect.left - stage.clientLeft}px`;
+  combGhost.style.top = `${point.y - rect.top - stage.clientTop}px`;
   combGhost.classList.add("visible");
 }
 
 function isUiInteractionTarget(target) {
   if (!(target instanceof Element)) return false;
   return Boolean(target.closest(".modal.show, .overlay.show, .hud, .care-panel, .rhythm-panel, .selector, .mute-btn, .panel, button, input, label, select, textarea"));
+}
+
+function isTextEntryTarget(target) {
+  return target instanceof Element && Boolean(target.closest("input, textarea, select, [contenteditable='true']"));
 }
 
 /* ---------- UI updates ---------- */
@@ -1899,14 +2295,38 @@ function updateCareMeters() {
 }
 
 function updateMuteButton() {
-  muteBtn.textContent = state.muted ? "🔇" : "🔊";
-  muteBtn.setAttribute("aria-label", state.muted ? "开启声音" : "静音");
+  const volumeGlyph = state.volumeLevel === 0 ? "🔇" : state.volumeLevel < 0.5 ? "🔈" : "🔊";
+  muteBtn.textContent = volumeGlyph;
+  muteBtn.setAttribute("aria-label", `音量 ${Math.round(state.volumeLevel * 100)}%，点击调整`);
+  muteBtn.title = `音量 ${Math.round(state.volumeLevel * 100)}%，点击调整`;
+}
+
+function updateTimingOffset() {
+  timingOffsetValue.textContent = `${state.timingOffsetMs > 0 ? "+" : ""}${state.timingOffsetMs}`;
+  timingMinusBtn.disabled = state.timingOffsetMs <= -200;
+  timingPlusBtn.disabled = state.timingOffsetMs >= 200;
+}
+
+function adjustTimingOffset(delta) {
+  state.timingOffsetMs = clamp(state.timingOffsetMs + delta, -200, 200);
+  localStorage.setItem(TIMING_OFFSET_STORAGE_KEY, String(state.timingOffsetMs));
+  updateTimingOffset();
+  setJudgeState("校准", "good");
+}
+
+function showRhythmIntro() {
+  window.clearTimeout(state.rhythmIntroTimer);
+  stage.classList.add("rhythm-intro-active");
+  if (state.running) {
+    state.rhythmIntroTimer = window.setTimeout(() => stage.classList.remove("rhythm-intro-active"), Math.max(2600, state.countInBeats * state.beatDuration * 1000));
+  }
 }
 
 function updateOverlayCopy() {
+  rhythmGuideDemo.hidden = !state.rhythmMode;
   messageEl.textContent = state.rhythmMode
-    ? "跟着节拍梳毛：重拍更赚分，回头和偷看时要及时收手。"
-    : "按住并在猫身上移动来梳毛。它会随机回头，而且盯你的时间并不固定。";
+    ? "听拍时，高音提示轻梳，低音提示重梳，滑音对应 ↑ 或 ↓。听到落拍声时按键。"
+    : "给猫咪梳毛，留意它回头。也可以跟着音乐打节奏。";
 }
 
 /* ---------- Apply cat/song/tool ---------- */
@@ -1948,7 +2368,7 @@ function applyTool() {
   toolIcon.src = tool.img;
   toolIcon.alt = tool.name;
   combGhost.src = tool.img;
-  stage.style.cursor = `url("${tool.img}") ${tool.cursorHotspot}, auto`;
+  stage.style.setProperty("--tool-cursor", `url("${tool.cursorImg}") ${tool.cursorHotspot}`);
 }
 
 
@@ -1976,13 +2396,42 @@ function clearTimers() {
   window.clearTimeout(state.leaveWatchTimer);
   window.clearTimeout(state.graceTimer);
   window.clearTimeout(state.schedulerTimer);
+  window.clearTimeout(state.rhythmToolTimer);
   if (state.previewFrame) cancelAnimationFrame(state.previewFrame);
   state.nextWatchTimer = 0;
   state.leaveWatchTimer = 0;
   state.graceTimer = 0;
   state.schedulerTimer = 0;
+  state.rhythmToolTimer = 0;
   state.previewFrame = 0;
   if (state.scheduler) state.scheduler.stop();
+}
+
+function stopBackgroundMusic() {
+  window.clearTimeout(state.backgroundMusicTimer);
+  state.backgroundMusicTimer = 0;
+  state.backgroundMusicStep = 0;
+}
+
+function startBackgroundMusic() {
+  stopBackgroundMusic();
+  if (!state.running || state.rhythmMode || state.muted) return;
+  const chords = [
+    [261.63, 329.63, 392],
+    [349.23, 440, 523.25],
+    [220, 261.63, 329.63],
+    [196, 246.94, 293.66],
+  ];
+  const playStep = () => {
+    if (!state.running || state.rhythmMode || state.muted) return;
+    const step = state.backgroundMusicStep++;
+    const chord = chords[Math.floor(step / 4) % chords.length];
+    const note = chord[step % chord.length];
+    tone({ frequency: note, duration: 0.34, type: "sine", gain: 0.018 });
+    if (step % 4 === 0) tone({ frequency: chord[0] / 2, duration: 0.52, type: "triangle", gain: 0.012 });
+    state.backgroundMusicTimer = window.setTimeout(playStep, 520);
+  };
+  playStep();
 }
 
 function scheduleWatch() {
@@ -2114,6 +2563,7 @@ function startGame() {
   furPool = furPool || new FurParticlePool(fxLayer, 60);
 
   state.running = true;
+  stage.classList.add("running");
   state.pointerDown = false;
   state.grooming = false;
   state.watching = false;
@@ -2149,17 +2599,26 @@ function startGame() {
   updateBeatTip(state.rhythmMode ? describeSongRhythm(getCurrentSong()) : "普通模式下，小猫会随机回头。");
   updateKeyHint(state.rhythmMode ? describeRhythmKeys() : "普通模式主要用鼠标或触摸梳毛。");
   if (state.initFailed) updateBeatTip("已用降级数据启动，功能可以正常玩。");
-  if (state.rhythmMode) startRhythmTrack();
+  if (state.rhythmMode) {
+    stopBackgroundMusic();
+    startRhythmTrack();
+    showRhythmIntro();
+  } else {
+    startBackgroundMusic();
+  }
 }
 
 function endGame(reason, songEndData) {
   if (!state.running) return;
   reason = reason || "caught";
   state.running = false;
+  stage.classList.remove("running", "rhythm-intro-active", "rhythm-input-tap", "rhythm-input-accent");
+  window.clearTimeout(state.rhythmIntroTimer);
   state.pointerDown = false;
   state.grooming = false;
   state.activeRhythmKeys.clear();
   clearTimers();
+  stopBackgroundMusic();
   stopBrushLoop();
   stopRhythmTrack();
   nextKeyIndicator.classList.remove("show");
@@ -2171,7 +2630,7 @@ function endGame(reason, songEndData) {
     setRelaxedState();
     moodEl.textContent = "演奏结束";
     setJudgeState("Finished", "perfect");
-  } else {
+  } else if (reason === "caught") {
     setWarningState();
     moodEl.textContent = "被抓";
     deathTitle.classList.add("show");
@@ -2192,6 +2651,13 @@ function endGame(reason, songEndData) {
     : 0;
   const grade = getGrade(accuracy);
   const isFullCombo = state.statsMiss === 0 && totalJudged > 0;
+
+  if (reason === "songChange") {
+    overlay.classList.remove("show");
+    deathTitle.classList.remove("show");
+    startBtn.textContent = "再来一次";
+    return;
+  }
 
   window.setTimeout(function() {
     if (state.rhythmMode && totalJudged > 0) {
@@ -2222,24 +2688,24 @@ function endGame(reason, songEndData) {
 }
 
 /* ---------- Audio synthesis ---------- */
-function startSongAudio(syncStartTime, audioOffset) {
+function startSongAudio(syncStartTime) {
   stopSongAudio();
   var song = getCurrentSong();
-  if (!song.audioBuffer || !state.audio || state.muted) return;
+  if (!song.audioBuffer || !state.audio) return;
 
   var source = state.audio.createBufferSource();
   source.buffer = song.audioBuffer;
   source.loop = false;
   source.connect(state.songGain);
 
-  var offset = audioOffset || 0;
-  var startAt = Math.max(state.audio.currentTime + 0.02, syncStartTime + offset);
+  const startAt = Math.max(state.audio.currentTime, syncStartTime);
+  const offset = startAt - syncStartTime;
 
   /* 歌曲自然结束时自动结算 */
   source.onended = function() {
     if (!state.running || !state.rhythmMode) return;
     var songEndData = {
-      totalBeats: Math.floor((source.buffer.duration - offset) / state.beatDuration),
+      totalBeats: state.rhythmChart?.length ?? (state.beatDuration ? Math.floor(source.buffer.duration / state.beatDuration) : 0),
     };
     endGame("songEnd", songEndData);
   };
@@ -2250,6 +2716,7 @@ function startSongAudio(syncStartTime, audioOffset) {
 
 function stopSongAudio() {
   if (!state.songBufferSource) return;
+  state.songBufferSource.onended = null;
   try { state.songBufferSource.stop(); } catch {}
   state.songBufferSource.disconnect();
   state.songBufferSource = null;
@@ -2292,23 +2759,25 @@ function stopBrushLoop() {
   state.brushNoiseGain.gain.setTargetAtTime(0.0001, state.audio.currentTime, 0.04);
 }
 
-function tone({ frequency, duration, type = "sine", gain = 0.05, delay = 0 }) {
-  if (!state.audio || state.muted) return;
-  const now = state.audio.currentTime + delay;
+function tone({ frequency, duration, type = "sine", gain = 0.05, delay = 0, at, output }) {
+  if (!state.audio || (!output && state.muted)) return;
+  if (!output) gain *= state.volumeLevel;
+  const now = Math.max(state.audio.currentTime, at ?? state.audio.currentTime + delay);
   const oscillator = state.audio.createOscillator();
   const volume = state.audio.createGain();
   oscillator.type = type;
   oscillator.frequency.setValueAtTime(frequency, now);
   volume.gain.setValueAtTime(0.0001, now);
-  volume.gain.exponentialRampToValueAtTime(gain, now + 0.015);
+  volume.gain.exponentialRampToValueAtTime(gain, now + Math.min(0.015, duration / 4));
   volume.gain.exponentialRampToValueAtTime(0.0001, now + duration);
-  oscillator.connect(volume).connect(state.audio.destination);
+  oscillator.connect(volume).connect(output || state.audio.destination);
   oscillator.start(now);
   oscillator.stop(now + duration + 0.02);
 }
 
 function noiseBurst({ duration = 0.08, gain = 0.03, delay = 0, lowpass = 1800, highpass = 260 } = {}) {
   if (!state.audio || state.muted) return;
+  gain *= state.volumeLevel;
   const now = state.audio.currentTime + delay;
   const sampleRate = state.audio.sampleRate;
   const buffer = state.audio.createBuffer(1, Math.ceil(sampleRate * duration), sampleRate);
@@ -2331,27 +2800,95 @@ function noiseBurst({ duration = 0.08, gain = 0.03, delay = 0, lowpass = 1800, h
 
 function playRustleSound() { unlockAudio(); noiseBurst({ duration: 0.09, gain: 0.022, lowpass: 1500, highpass: 420 }); noiseBurst({ duration: 0.05, gain: 0.012, delay: 0.03, lowpass: 2200, highpass: 700 }); }
 function playPurrSound() { unlockAudio(); tone({ frequency: 72, duration: 0.16, type: "triangle", gain: 0.025 }); tone({ frequency: 92, duration: 0.12, type: "sine", gain: 0.018, delay: 0.05 }); }
-function playBrushAccent(result) { unlockAudio(); const gain = result === "Perfect" ? 0.032 : 0.018; noiseBurst({ duration: 0.055, gain, lowpass: result === "Perfect" ? 2600 : 1900, highpass: 360 }); }
-function playMissSound() { unlockAudio(); tone({ frequency: 180, duration: 0.08, type: "sawtooth", gain: 0.02 }); }
+function playBrushAccent(result, beatKey = "tap") {
+  unlockAudio();
+  const isAccent = beatKey === "accent";
+  if (state.rhythmMode && getCurrentSong().audioBuffer) {
+    noiseBurst({ duration: isAccent ? 0.047 : 0.033, gain: isAccent ? 0.018 : 0.012, lowpass: 2700, highpass: 550 });
+    return;
+  }
+  const gain = result === "Perfect" ? 0.032 : 0.018;
+  noiseBurst({ duration: isAccent ? 0.09 : 0.055, gain, lowpass: isAccent ? 3000 : 1900, highpass: isAccent ? 220 : 360 });
+  if (result !== "Miss" && isAccent) {
+    tone({ frequency: result === "Perfect" ? 150 : 125, duration: 0.13, type: "triangle", gain: result === "Perfect" ? 0.065 : 0.04 });
+  } else if (result !== "Miss") {
+    tone({ frequency: result === "Perfect" ? 620 : 480, duration: 0.055, type: "triangle", gain: 0.018 });
+  }
+}
+function playMissSound() {
+  if (state.rhythmMode && getCurrentSong().audioBuffer) return;
+  unlockAudio();
+  tone({ frequency: 180, duration: 0.08, type: "sawtooth", gain: 0.02 });
+}
 function playFailSound() { unlockAudio(); tone({ frequency: 980, duration: 0.26, type: "square", gain: 0.12 }); tone({ frequency: 1420, duration: 0.2, type: "sawtooth", gain: 0.09, delay: 0.08 }); }
 
-function playCountInSound(count, delay = 0) {
-  unlockAudio();
+function playCountInSound(count, at, output) {
   const strong = count === 1;
-  tone({ frequency: strong ? 960 : 760, duration: strong ? 0.09 : 0.06, type: strong ? "square" : "triangle", gain: strong ? 0.045 : 0.028, delay });
+  tone({ frequency: strong ? 960 : 760, duration: strong ? 0.09 : 0.06, type: "triangle", gain: strong ? 0.08 : 0.05, at, output });
 }
 
-function playBeatSound(beatEvent, delay = 0) {
+function playBeatCue(key, at, output) {
+  switch (key) {
+    case "tap":
+      tone({ frequency: 1175, duration: 0.035, gain: 0.12, at, output });
+      break;
+    case "accent":
+      tone({ frequency: 330, duration: 0.075, type: "triangle", gain: 0.18, at, output });
+      break;
+    case "swipeUp":
+    case "swipeDown": {
+      const rising = key === "swipeUp";
+      tone({ frequency: rising ? 740 : 1175, duration: 0.029, gain: 0.10, at, output });
+      tone({ frequency: rising ? 1175 : 740, duration: 0.029, gain: 0.10, at: at + 0.029, output });
+      break;
+    }
+    case "look":
+    case "peek":
+      tone({ frequency: 365, duration: 0.062, type: "triangle", gain: 0.11, at, output });
+      break;
+  }
+}
+
+function playBeatLanding(beatEvent, at, output) {
+  const gain = beatEvent.key === "accent" ? 0.15 : 0.11;
+  tone({ frequency: 585, duration: 0.028, type: "triangle", gain, at, output });
+}
+
+function updateRhythmAudioMix() {
+  if (!state.audio) return;
+  const now = state.audio.currentTime;
+  const guideLevel = state.rhythmGuideEnabled || !getCurrentSong()?.audioBuffer ? state.volumeLevel : 0;
+  state.rhythmGuideGain?.gain.setTargetAtTime(guideLevel, now, 0.015);
+  state.songGain.gain.setTargetAtTime(0.18 * state.volumeLevel, now, 0.03);
+}
+
+function updateRhythmGuideButton() {
+  rhythmGuideBtn.setAttribute("aria-pressed", String(state.rhythmGuideEnabled));
+  rhythmGuideBtn.textContent = state.rhythmGuideEnabled ? "听拍模式 · 开" : "听拍模式 · 关";
+  stage.classList.toggle("listen-mode", state.rhythmGuideEnabled);
+}
+
+function previewRhythmGuide() {
   unlockAudio();
-  if (beatEvent.key === "look") { tone({ frequency: 620, duration: 0.08, type: "square", gain: 0.04, delay }); tone({ frequency: 310, duration: 0.08, type: "triangle", gain: 0.025, delay: delay + 0.04 }); }
-  else if (beatEvent.key === "peek") { tone({ frequency: 520, duration: 0.05, type: "triangle", gain: 0.02, delay }); }
-  else if (beatEvent.key === "accent") { tone({ frequency: 920, duration: 0.05, type: "square", gain: 0.03, delay }); tone({ frequency: 460, duration: 0.04, type: "triangle", gain: 0.012, delay: delay + 0.03 }); }
-  else if (beatEvent.key === "rest") { tone({ frequency: 700, duration: 0.025, type: "sine", gain: 0.012, delay }); }
-  else { tone({ frequency: 880, duration: 0.035, type: "sine", gain: 0.025, delay }); }
+  const light = state.audio.currentTime + 0.04;
+  playBeatCue("tap", light);
+  playBeatLanding(getBeatEvent("tap"), light + 0.14);
+  playBeatCue("accent", light + 0.48);
+  playBeatLanding(getBeatEvent("accent"), light + 0.62);
+  playBeatCue("swipeUp", light + 0.96);
+  playBeatLanding(getBeatEvent("swipeUp"), light + 1.1);
+  playBeatCue("swipeDown", light + 1.44);
+  playBeatLanding(getBeatEvent("swipeDown"), light + 1.58);
 }
 
 /* ---------- Rhythm track (refactored: LookAheadScheduler) ---------- */
 function stopRhythmTrack() {
+  state.rhythmRunId++;
+  state.rhythmChart = null;
+  state.readRhythm = null;
+  state.beatDuration = 0;
+  state.rhythmGuideGain?.disconnect();
+  state.rhythmGuideGain = null;
   window.clearTimeout(state.schedulerTimer);
   state.schedulerTimer = 0;
   if (state.previewFrame) cancelAnimationFrame(state.previewFrame);
@@ -2365,23 +2902,57 @@ function stopRhythmTrack() {
 function getBeatEvent(eventKey) { return RHYTHM_EVENT_DEFS[eventKey] || RHYTHM_EVENT_DEFS.rest; }
 
 function getBeatEventAt(beatIndex) {
+  if (state.rhythmChart) return getBeatEvent(state.rhythmChart[beatIndex]?.key);
   const song = getCurrentSong();
   const patternIndex = ((beatIndex % song.pattern.length) + song.pattern.length) % song.pattern.length;
   const eventKey = song.pattern[patternIndex];
   return { ...getBeatEvent(eventKey), patternIndex };
 }
 
-function getJudgeWindows(beatEvent, bpm) {
-  const beatMs = 60000 / bpm;
-  const perfectWindow = clamp(Math.round(beatMs * 0.18), 55, beatEvent.key === "accent" ? 96 : 88);
-  const judgeWindow = clamp(Math.round(beatMs * 0.42), 120, beatEvent.key === "accent" ? 235 : 215);
+function getJudgeWindows(beatEvent, interval) {
+  const beatMs = interval * 1000;
+  const auto = Boolean(state.rhythmChart);
+  const perfectWindow = clamp(Math.round(beatMs * (auto ? 0.23 : 0.2)), auto ? 35 : 65, beatEvent.key === "accent" ? 110 : 100);
+  const judgeWindow = clamp(Math.round(beatMs * (auto ? 0.48 : 0.45)), auto ? 65 : 150, beatEvent.key === "accent" ? 270 : 250);
   return { perfectWindow, judgeWindow };
 }
 
+function rhythmIntervalAt(beatNumber) {
+  return state.rhythmChart?.[beatNumber]?.interval || state.beatDuration;
+}
+
 function rhythmBeatTime(beatNumber) {
-  /* hitTime = songStartAudioTime + audioOffset + (beatIndex * 60/bpm)
-     audioOffset 补偿 MP3 编码器静音填充，和 startSongAudio 的 offset 对齐 */
-  return state.songStartAudioTime + (state.audioOffset || 0) + beatNumber * state.beatDuration;
+  if (state.rhythmChart) {
+    if (beatNumber < 0) {
+      return state.rhythmStartTime + (state.readRhythm ? 0 : state.rhythmChart[0]?.time || 0) + beatNumber * state.beatDuration;
+    }
+    return state.rhythmStartTime + (state.rhythmChart[beatNumber]?.time ?? Infinity);
+  }
+  return state.rhythmStartTime + beatNumber * state.beatDuration;
+}
+
+function rhythmBeatAtOrAfter(time) {
+  if (!state.rhythmChart || time < rhythmBeatTime(0)) {
+    return Math.ceil((time - rhythmBeatTime(0)) / state.beatDuration);
+  }
+  let low = 0;
+  let high = state.rhythmChart.length;
+  while (low < high) {
+    const middle = (low + high) >>> 1;
+    if (rhythmBeatTime(middle) < time) low = middle + 1;
+    else high = middle;
+  }
+  return low;
+}
+
+function rhythmPreviewPosition(time) {
+  if (state.rhythmChart?.length === 0) return -state.rhythmCountIn;
+  const after = rhythmBeatAtOrAfter(time);
+  const before = after - 1;
+  const beforeTime = rhythmBeatTime(before);
+  const step = (rhythmBeatTime(after) - beforeTime) || state.beatDuration;
+  const interval = Number.isFinite(step) ? step : rhythmIntervalAt(before);
+  return before + (time - beforeTime) / interval;
 }
 
 function completePhraseIfNeeded(beatNumber) {
@@ -2390,7 +2961,7 @@ function completePhraseIfNeeded(beatNumber) {
     state.score += 6;
     scoreEl.textContent = String(state.score);
     spawnHint("小节 Clear +6", "#b8ffb1");
-    playBrushAccent("Perfect");
+    if (!getCurrentSong().audioBuffer) playBrushAccent("Perfect");
   }
   state.phraseMisses = 0;
   state.phraseStartBeat = beatNumber;
@@ -2419,11 +2990,11 @@ function announceTransportBeat(beatNumber) {
 
   completePhraseIfNeeded(beatNumber);
   const beatEvent = getBeatEventAt(beatNumber);
+  if (state.rhythmChart) {
+    const text = `约 ${Math.round(60 / rhythmIntervalAt(beatNumber))} BPM`;
+    if (songBpmEl.textContent !== text) songBpmEl.textContent = text;
+  }
   state.currentBeatKey = beatEvent.key;
-  stage.classList.remove("beat-pop");
-  void stage.offsetWidth;
-  stage.classList.add("beat-pop");
-
   if (beatEvent.watch) { enterRhythmWarning(beatEvent); }
   else if (beatEvent.judgeable && state.grooming) {
     state.alert = clamp(state.alert - beatEvent.alertEase, 0, 100);
@@ -2445,22 +3016,49 @@ function scheduleRhythmLoop() {
   scheduler.clear();
   scheduler.start();
 
-  /* Pre-schedule all beat events using the look-ahead scheduler */
-  const totalBeats = 512;
-  for (let beat = -state.countInBeats; beat <= totalBeats; beat++) {
+  const totalBeats = state.rhythmChart?.length ?? 512;
+  scheduleRhythmBeats(-state.rhythmCountIn, totalBeats);
+  if (state.readRhythm) {
+    const update = () => {
+      if (!state.readRhythm) return;
+      const elapsed = currentAudioTime() - state.rhythmStartTime;
+      const first = state.rhythmChart.length;
+      state.rhythmChart.push(...state.readRhythm(Math.max(0, elapsed)));
+      scheduleRhythmBeats(first, state.rhythmChart.length);
+      state.schedulerTimer = window.setTimeout(update, 100);
+    };
+    update();
+  }
+}
+
+function scheduleRhythmBeats(first, end) {
+  const scheduler = state.scheduler;
+  const run = state.rhythmRunId;
+  const output = state.rhythmGuideGain;
+  for (let beat = first; beat < end; beat++) {
     const beatTime = rhythmBeatTime(beat);
     const event = getBeatEventAt(beat);
 
-    /* Schedule sound (precise timing via scheduler) */
-    scheduler.addEvent(beatTime, () => {
-      if (!state.running || !state.rhythmMode) return;
-      if (beat < 0) { playCountInSound(Math.abs(beat)); }
-      else { playBeatSound(event); }
-    });
+    scheduler.addEvent(beatTime, (time) => {
+      if (run !== state.rhythmRunId || !state.running || !state.rhythmMode) return;
+      if (!state.rhythmGuideEnabled && getCurrentSong().audioBuffer) return;
+      if (beat < 0) playCountInSound(Math.abs(beat), time, output);
+      else if (event.judgeable) playBeatLanding(event, time, output);
+    }, true);
+
+    if (beat >= 0 && event.key !== "rest") {
+      const previousGap = beatTime - rhythmBeatTime(beat - 1);
+      const lead = Math.min(0.18, previousGap * 0.68);
+      scheduler.addEvent(beatTime - lead, (time) => {
+        if (run === state.rhythmRunId && (state.rhythmGuideEnabled || !getCurrentSong().audioBuffer)) {
+          playBeatCue(event.key, time, output);
+        }
+      }, true);
+    }
 
     /* Schedule transport announcement ~2ms before beat for visual lead */
     scheduler.addEvent(beatTime - 0.002, () => {
-      if (!state.running || !state.rhythmMode) return;
+      if (run !== state.rhythmRunId || !state.running || !state.rhythmMode) return;
       announceTransportBeat(beat);
     });
   }
@@ -2469,25 +3067,30 @@ function scheduleRhythmLoop() {
 /* RAF-driven preview render */
 function renderRhythmPreview() {
   if (!state.running || !state.rhythmMode) { rhythmPreview.innerHTML = ""; return; }
-  const now = currentAudioTime();
-  const lookBackBeats = 1.2;
+  if (state.rhythmGuideEnabled) {
+    state.previewFrame = 0;
+    rhythmPreview.replaceChildren();
+    return;
+  }
+  const now = currentAudioTime() - state.timingOffsetMs / 1000;
+  const playhead = rhythmPreviewPosition(now);
+  const lookBackBeats = 4.2;
   const lookAheadBeats = 4.6;
-  const startBeat = Math.floor((now - state.rhythmStartTime) / state.beatDuration - lookBackBeats);
-  const endBeat = Math.ceil((now - state.rhythmStartTime) / state.beatDuration + lookAheadBeats);
+  const startBeat = Math.floor(playhead - lookBackBeats) - 1;
+  const endBeat = Math.min(Math.ceil(playhead + lookAheadBeats), (state.rhythmChart?.length ?? Infinity) - 1);
   const markup = [];
 
-  for (let beat = Math.max(-state.countInBeats, startBeat); beat <= endBeat; beat += 1) {
-    const beatTime = rhythmBeatTime(beat);
-    const deltaBeats = (beatTime - now) / state.beatDuration;
-    const position = ((deltaBeats + lookBackBeats) / (lookBackBeats + lookAheadBeats)) * 100;
-    if (position < -8 || position > 108) continue;
+  for (let beat = Math.max(-state.rhythmCountIn, startBeat); beat <= endBeat; beat += 1) {
+    const deltaBeats = beat - playhead;
+    const position = 76 + deltaBeats * (100 / (lookBackBeats + lookAheadBeats));
+    if (position < -20 || position > 108) continue;
     if (beat < 0) {
       markup.push(`<span class="preview-note count${Math.abs(deltaBeats) < 0.18 ? " is-now" : ""}" data-label="${Math.abs(beat) === 1 ? "GO" : Math.abs(beat)}" style="left:${position}%;"></span>`);
       continue;
     }
     const event = getBeatEventAt(beat);
     const nextEvent = getBeatEventAt(beat + 1);
-    const classes = ["preview-note", event.key];
+    const classes = ["preview-note", event.key === "swipeUp" ? "swipe-up" : event.key === "swipeDown" ? "swipe-down" : event.key];
     if (Math.abs(deltaBeats) < 0.18) classes.push("is-now");
     if (!event.watch && nextEvent.watch && deltaBeats > -0.2 && deltaBeats < 1.25) classes.push("is-danger");
     markup.push(`<span class="${classes.join(" ")}" data-label="${event.previewLabel}" style="left:${position}%;"></span>`);
@@ -2496,113 +3099,38 @@ function renderRhythmPreview() {
   state.previewFrame = requestAnimationFrame(renderRhythmPreview);
 }
 
-/* ---------- Auto Beat Generator (web-audio-beat-detector) ---------- */
-function generateFallbackPattern(bpm) {
-  /* 4/4 time: downbeat=accent, beats 2,3,4=tap, some random peek/look on offbeats */
-  const pattern = [];
-  for (let bar = 0; bar < 8; bar++) {
-    for (let beat = 0; beat < 4; beat++) {
-      if (beat === 0) pattern.push("accent");
-      else pattern.push("tap");
-    }
-    /* Insert a peek or look in a random position within the bar */
-    const r = Math.random();
-    if (r < 0.25) pattern[pattern.length - 2] = "peek";
-    else if (r < 0.45) pattern[pattern.length - 1] = "look";
-  }
-  /* Ensure at least one look and one peek */
-  if (!pattern.includes("look")) pattern[pattern.length - 1] = "look";
-  if (!pattern.includes("peek")) pattern[Math.floor(pattern.length / 2)] = "peek";
-  return pattern;
-}
-
-async function analyzeAndGenerateBeats(audioBuffer) {
-  /* 内置兜底：如果库没加载或识别失败，返回默认 120 BPM */
-  var DEFAULT_BPM = 120;
-  var guessFn = window.__beatDetectorGuess;
-
-  if (!guessFn) {
-    console.warn("beat-detector 未加载，使用默认 BPM=" + DEFAULT_BPM);
-    var pattern = generateFallbackPattern(DEFAULT_BPM);
-    return { bpm: DEFAULT_BPM, offset: 0, pattern: pattern };
-  }
-
-  try {
-    var result = await Promise.race([
-      guessFn(audioBuffer),
-      new Promise(function(_, reject) { setTimeout(function() { reject(new Error("分析超时")); }, 3000); }),
-    ]);
-    var bpm = Math.round(result.bpm);
-    var clampedBpm = clamp(bpm, 60, 200);
-    var pattern = generateFallbackPattern(clampedBpm);
-    return { bpm: clampedBpm, offset: result.offset, pattern: pattern };
-  } catch (err) {
-    console.warn("beat detection 调用失败，使用默认 BPM=" + DEFAULT_BPM, err);
-    var pattern = generateFallbackPattern(DEFAULT_BPM);
-    return { bpm: DEFAULT_BPM, offset: 0, pattern: pattern };
-  }
-}
-
-/* Start rhythm track with auto-beat generation if needed */
-function startRhythmTrack() {
+/* ---------- Start the track after the audio and chart are ready ---------- */
+async function startRhythmTrack(skipCountIn = false) {
+  stopRhythmTrack();
+  const run = state.rhythmRunId;
   const song = getCurrentSong();
   unlockAudio();
-  state.beatDuration = 60 / song.bpm;
-  /* audioOffset 补偿 MP3 编码器在文件头插入的静音填充 */
-  state.audioOffset = 0.12;
-  const anchorTime = currentAudioTime() + 0.18;
-  const songStartAudioTime = anchorTime + state.countInBeats * state.beatDuration;
-  state.rhythmStartTime = songStartAudioTime;
-  state.songStartAudioTime = songStartAudioTime;
-  state.rhythmScheduleCursor = -state.countInBeats;
-  state.lastAnnouncedBeat = -state.countInBeats - 1;
   state.lastJudgedBeat = -1;
-  state.currentBeatKey = "rest";
   state.phraseMisses = 0;
   state.phraseStartBeat = 0;
+  if (song.source === "auto" && song.audioBlob && song.analysis === undefined) {
+    setJudgeState("分析中", "good");
+  }
+  await ensureSongAudioDecoded(song);
+  if (run !== state.rhythmRunId || !state.running || !state.rhythmMode) return;
 
+  if (song.source === "auto" && song.audioBuffer) {
+    state.readRhythm = createLiveRhythmReader(song.audioBuffer);
+    state.rhythmChart = state.readRhythm(0);
+  }
+  state.beatDuration = state.rhythmChart?.[0]?.interval || 60 / song.bpm;
+  state.rhythmCountIn = skipCountIn ? 0 : state.countInBeats;
+  state.rhythmStartTime = currentAudioTime() + 0.23 + state.rhythmCountIn * state.beatDuration;
+  if (song.source === "auto") {
+    songBpmEl.textContent = state.readRhythm ? "边播边识别" : `${song.bpm} BPM (预设)`;
+  }
+  state.rhythmGuideGain = state.audio.createGain();
+  state.rhythmGuideGain.gain.value = state.rhythmGuideEnabled ? state.volumeLevel : 0;
+  state.rhythmGuideGain.connect(state.audio.destination);
+  updateRhythmAudioMix();
   scheduleRhythmLoop();
   renderRhythmPreview();
-
-  void ensureSongAudioDecoded(song).then(async () => {
-    if (!state.running || !state.rhythmMode || getCurrentSong()?.id !== song.id) return;
-
-    /* 节拍来源双选：
-       source === "auto"  → 调用 analyzeAndGenerateBeats 自动识别
-       source === "manual" → 使用用户在表单里填的 pattern，绝不覆盖 */
-    const shouldAutoAnalyze = song.audioBuffer
-      && song.audioBuffer.duration > 0
-      && song.custom
-      && song.source === "auto"
-      && window.__beatDetectorGuess;
-    if (shouldAutoAnalyze) {
-      try {
-        setJudgeState("分析中", "good");
-        updateBeatTip("正在分析音频节拍...");
-        const generated = await analyzeAndGenerateBeats(song.audioBuffer);
-        song.bpm = generated.bpm;
-        song.pattern = generated.pattern;
-        state.beatDuration = 60 / song.bpm;
-        state.rhythmStartTime = currentAudioTime() + state.countInBeats * state.beatDuration;
-        songBpmEl.textContent = `${song.bpm} BPM (自动)`;
-        updateBeatTip(describeSongRhythm(song));
-        state.scheduler.clear();
-        scheduleRhythmLoop();
-      } catch (err) {
-        console.warn("自动分析失败，使用用户 BPM + 预设节拍", err);
-        /* 保留用户填的 BPM，只生成兜底 pattern */
-        song.pattern = generateFallbackPattern(song.bpm);
-        state.beatDuration = 60 / song.bpm;
-        state.rhythmStartTime = currentAudioTime() + state.countInBeats * state.beatDuration;
-        songBpmEl.textContent = song.bpm + " BPM (预设节拍)";
-        updateBeatTip("音频分析失败，已使用你填的 BPM + 自动节拍。");
-        state.scheduler.clear();
-        scheduleRhythmLoop();
-      }
-    }
-
-    startSongAudio(state.songStartAudioTime, state.audioOffset || 0);
-  });
+  startSongAudio(state.rhythmStartTime);
 }
 
 function enterRhythmWarning(beatEvent) {
@@ -2713,30 +3241,63 @@ function createRhythmPoint() {
   return { x: rect.left + rect.width / 2, y: rect.top + rect.height / 2 };
 }
 
-function judgeRhythmHit(point, inputType = null) {
-  if (!state.running || !state.rhythmMode || state.watching) return;
+function animateCatOnRhythmInput(inputType) {
+  const motionClass = inputType === "accent" ? "rhythm-input-accent" : "rhythm-input-tap";
+  stage.classList.remove("beat-pop", "rhythm-input-tap", "rhythm-input-accent");
+  void stage.offsetWidth;
+  stage.classList.add(motionClass);
+  if (nextKeyIndicator.classList.contains("show")) {
+    nextKeyIndicator.animate(
+      [{ scale: 0.9, filter: "brightness(1.35)" }, { scale: 1, filter: "none" }],
+      { duration: 160, easing: "ease-out" },
+    );
+  }
+  const point = createRhythmPoint();
+  moveComb(point);
+  combGhost.src = getCurrentTool().img;
+  stage.classList.remove("rhythm-tool-tap", "rhythm-tool-accent");
+  void stage.offsetWidth;
+  stage.classList.add(inputType === "accent" ? "rhythm-tool-accent" : "rhythm-tool-tap");
+  window.clearTimeout(state.rhythmToolTimer);
+  state.rhythmToolTimer = window.setTimeout(() => {
+    combGhost.classList.remove("visible");
+    stage.classList.remove("rhythm-tool-tap", "rhythm-tool-accent");
+  }, 280);
+}
+
+function judgeRhythmHit(point, inputType = null, inputTime = currentAudioTime()) {
+  if (!state.running || !state.rhythmMode || state.watching || !state.beatDuration || state.rhythmChart?.length === 0) return;
   unlockAudio();
-  const audioNow = currentAudioTime();
-  if (audioNow < state.rhythmStartTime - state.beatDuration * 0.35) {
-    setJudgeState("太早", "miss");
-    updateBeatTip("先听完倒数，再开始记分。");
+  const audioNow = inputTime - state.timingOffsetMs / 1000;
+  if (audioNow < rhythmBeatTime(0) - state.beatDuration * 0.5) {
+    const firstBeat = getBeatEventAt(0);
+    state.lastJudgedBeat = -1;
+    applyRhythmJudge("Miss", point, firstBeat, "太快");
     return;
   }
-  const elapsed = audioNow - state.rhythmStartTime;
-  const beatFloat = elapsed / state.beatDuration;
-  const nearestBeat = Math.round(beatFloat);
-  if (nearestBeat < 0 || nearestBeat === state.lastJudgedBeat) return;
+  const after = Math.max(0, rhythmBeatAtOrAfter(audioNow));
+  const before = Math.max(0, after - 1);
+  const nearestBeat = audioNow - rhythmBeatTime(before) <= rhythmBeatTime(after) - audioNow ? before : after;
+  if (nearestBeat === state.lastJudgedBeat) {
+    const early = audioNow < rhythmBeatTime(nearestBeat);
+    setJudgeState(early ? "太快" : "已判", early ? "miss" : "good");
+    return;
+  }
   const beatEvent = getBeatEventAt(nearestBeat);
   const plannedTime = rhythmBeatTime(nearestBeat);
-  const beatDeltaMs = Math.abs(audioNow - plannedTime) * 1000;
-  const windows = getJudgeWindows(beatEvent, getCurrentSong().bpm);
+  const signedDeltaMs = (audioNow - plannedTime) * 1000;
+  const beatDeltaMs = Math.abs(signedDeltaMs);
+  const neighborBeat = nearestBeat + (signedDeltaMs < 0 ? -1 : 1);
+  const neighborGap = Math.abs(rhythmBeatTime(neighborBeat) - plannedTime);
+  const windows = getJudgeWindows(beatEvent, Math.min(rhythmIntervalAt(nearestBeat), neighborGap));
   state.lastJudgedBeat = nearestBeat;
 
   if (inputType && beatEvent.judgeable && inputType !== beatEvent.key && beatDeltaMs <= windows.judgeWindow) {
     applyRhythmJudge("Miss", point, beatEvent, "按错键");
     return;
   }
-  if (!beatEvent.judgeable || beatDeltaMs > windows.judgeWindow) { applyRhythmJudge("Miss", point, beatEvent); }
+  if (!beatEvent.judgeable) { applyRhythmJudge("Miss", point, beatEvent, "空拍"); }
+  else if (beatDeltaMs > windows.judgeWindow) { applyRhythmJudge("Miss", point, beatEvent, signedDeltaMs < 0 ? "太快" : "太慢"); }
   else if (beatDeltaMs <= windows.perfectWindow) { applyRhythmJudge("Perfect", point, beatEvent); }
   else { applyRhythmJudge("Good", point, beatEvent); }
 }
@@ -2750,7 +3311,13 @@ function applyRhythmJudge(result, point, beatEvent, missLabel) {
     Miss:    { score: 0, comfort: -4, alert: 12, color: "#ff9b8a", label: missLabel },
   }[result];
 
-  setJudgeState(result, result.toLowerCase());
+  setJudgeState(config.label, result.toLowerCase());
+  if (result !== "Miss") {
+    stage.classList.remove("hit-tap", "hit-accent");
+    void stage.offsetWidth;
+    stage.classList.add(beatEvent.key === "accent" ? "hit-accent" : "hit-tap");
+    window.setTimeout(() => stage.classList.remove("hit-tap", "hit-accent"), 150);
+  }
   if (result === "Perfect") state.statsPerfect += 1;
   else if (result === "Good") state.statsGood += 1;
   else state.statsMiss += 1;
@@ -2765,17 +3332,19 @@ function applyRhythmJudge(result, point, beatEvent, missLabel) {
   updateCareMeters();
 
   if (result !== "Miss") {
-    spawnPlusOne(point, Math.max(0, config.score - 1), result === "Perfect");
-    if (furPool) furPool.spawn(point, stage.getBoundingClientRect());
-    playBrushAccent(result);
+    if (!state.rhythmGuideEnabled) {
+      spawnPlusOne(point, Math.max(0, config.score - 1), result === "Perfect");
+      if (furPool) furPool.spawn(point, stage.getBoundingClientRect());
+    }
+    playBrushAccent(result, beatEvent.key);
     flashCat(result);
-    if (result === "Perfect") {
+    if (result === "Perfect" && !state.rhythmGuideEnabled) {
       spawnHint(config.label, config.color);
       if ([25, 50, 75, 100].includes(state.combo)) spawnComboMilestone(state.combo);
     }
   } else {
     playMissSound();
-    spawnHint(config.label, config.color);
+    if (!state.rhythmGuideEnabled) spawnHint(config.label, config.color);
     flashCat("Miss");
   }
 }
@@ -2784,6 +3353,21 @@ function applyRhythmJudge(result, point, beatEvent, missLabel) {
 function handlePointerStart(event) {
   if (!state.running) return;
   if (isUiInteractionTarget(event.target)) return;
+  if (state.rhythmMode) {
+    if (event.button === 2) {
+      event.preventDefault();
+      performRhythmInput("accent");
+      return;
+    }
+    if (event.button !== undefined && event.button !== 0) return;
+    event.preventDefault();
+    state.swipeStartPoint = {
+      ...getPoint(event),
+      mouseDownTime: event.button === 0 ? currentAudioTime() : null,
+    };
+    return;
+  }
+  if (event.button !== undefined && event.button !== 0) return;
   event.preventDefault();
   unlockAudio();
   const point = getPoint(event);
@@ -2791,16 +3375,26 @@ function handlePointerStart(event) {
   state.grooming = pointInsideCat(point);
   state.lastPoint = state.grooming ? point : null;
   state.lastMoveAt = performance.now();
-  moveComb(point);
+  if (event.touches) moveComb(point);
   if (state.grooming && !state.watching && !state.rhythmMode) scheduleWatch();
-  if (state.grooming && state.rhythmMode) judgeRhythmHit(point);
+  if (state.rhythmMode) state.grooming = false;
   if (state.watching && state.grooming && performance.now() >= state.warningGraceUntil) endGame();
 }
 
 function handlePointerMove(event) {
-  if (isUiInteractionTarget(event.target)) return;
   const point = getPoint(event);
-  moveComb(point);
+  if (state.rhythmMode) {
+    if (!state.running || !state.swipeStartPoint) return;
+    const distanceY = point.y - state.swipeStartPoint.y;
+    const distanceX = point.x - state.swipeStartPoint.x;
+    if (Math.abs(distanceY) < Math.max(36, Math.abs(distanceX))) return;
+    const eventKey = distanceY < 0 ? "swipeUp" : "swipeDown";
+    state.swipeStartPoint = null;
+    performRhythmInput(eventKey);
+    return;
+  }
+  if (isUiInteractionTarget(event.target)) return;
+  if (event.touches) moveComb(point);
   if (!state.running || !state.pointerDown) return;
   event.preventDefault();
   if (state.watching) {
@@ -2821,7 +3415,11 @@ function handlePointerMove(event) {
   const shouldStartWatchTimer = !state.grooming;
   state.grooming = true;
   if (shouldStartWatchTimer && !state.rhythmMode) scheduleWatch();
-  if (shouldStartWatchTimer && state.rhythmMode) judgeRhythmHit(point);
+  if (state.rhythmMode) {
+    state.grooming = false;
+    state.lastPoint = null;
+    return;
+  }
   stage.classList.add("brushing");
   if (!state.lastPoint) { state.lastPoint = point; return; }
   const dx = point.x - state.lastPoint.x;
@@ -2846,6 +3444,7 @@ function handlePointerMove(event) {
 }
 
 function handlePointerEnd() {
+  state.swipeStartPoint = null;
   state.pointerDown = false;
   state.grooming = false;
   state.lastPoint = null;
@@ -2856,25 +3455,35 @@ function handlePointerEnd() {
   state.nextWatchTimer = 0;
   state.nextWatchAt = 0;
   stage.classList.remove("brushing");
+  combGhost.classList.remove("visible");
   stopBrushLoop();
   updateCareMeters();
 }
 
 /* ---------- Keyboard input ---------- */
+function performRhythmInput(inputType, inputTime = currentAudioTime()) {
+  if (!state.running || !state.rhythmMode || !state.beatDuration) return;
+  animateCatOnRhythmInput(inputType);
+  if (state.watching && performance.now() >= state.warningGraceUntil) {
+    endGame();
+  } else {
+    judgeRhythmHit(createRhythmPoint(), inputType, inputTime);
+  }
+}
+
 function handleRhythmKeyDown(event) {
-  if (!state.running || !state.rhythmMode || event.repeat || isUiInteractionTarget(event.target)) return;
+  if (!state.running || !state.rhythmMode || event.repeat || isTextEntryTarget(event.target)) return;
+  if (songModal.classList.contains("show") || catModal.classList.contains("show")) return;
   const inputType = RHYTHM_KEY_BINDINGS[event.code];
   if (!inputType) return;
   event.preventDefault();
   unlockAudio();
   state.activeRhythmKeys.add(event.code);
-  if (state.watching) {
-    if (performance.now() >= state.warningGraceUntil) endGame();
-    return;
+  if (!state.watching) {
+    state.pointerDown = true;
+    state.grooming = true;
   }
-  state.pointerDown = true;
-  state.grooming = true;
-  judgeRhythmHit(createRhythmPoint(), inputType);
+  performRhythmInput(inputType);
 }
 
 function handleRhythmKeyUp(event) {
@@ -2886,21 +3495,65 @@ function handleRhythmKeyUp(event) {
 
 /* ---------- Mode / Song / Cat / Tool management ---------- */
 function setRhythmMode(enabled) {
+  state.swipeStartPoint = null;
+  const wasRunning = state.running;
+  const wasRhythmMode = state.rhythmMode;
+  if (enabled && wasRunning && !wasRhythmMode) {
+    state.running = false;
+    state.pointerDown = false;
+    state.grooming = false;
+    state.watching = false;
+    state.activeRhythmKeys.clear();
+    clearTimers();
+    stopBackgroundMusic();
+    stopBrushLoop();
+    stage.classList.remove("running", "brushing", "watching", "grace");
+  }
+  if (!enabled && wasRunning && wasRhythmMode) {
+    state.pointerDown = false;
+    state.grooming = false;
+    state.watching = false;
+    state.activeRhythmKeys.clear();
+    clearTimers();
+    stopBrushLoop();
+    stopRhythmTrack();
+    setRelaxedState();
+    stage.classList.remove("watching", "grace", "brushing");
+    startBackgroundMusic();
+  }
   state.rhythmMode = enabled;
+  if (!enabled) {
+    stage.classList.remove("rhythm-intro-active");
+    window.clearTimeout(state.rhythmIntroTimer);
+    nextKeyIndicator.classList.remove("show", "tap-indicator", "accent-indicator", "watch-indicator");
+    combGhost.classList.remove("visible");
+    stage.classList.remove("rhythm-tool-tap", "rhythm-tool-accent");
+    window.clearTimeout(state.rhythmToolTimer);
+  }
   modeBtn.textContent = enabled ? "节奏模式" : "自由模式";
   stage.classList.toggle("rhythm-mode", enabled);
   setJudgeState(enabled ? "预备" : "准备");
   updateBeatTip(enabled ? describeSongRhythm(getCurrentSong()) : "普通模式下，小猫会随机回头。");
   updateKeyHint(enabled ? describeRhythmKeys() : "普通模式主要用鼠标或触摸梳毛。");
   updateOverlayCopy();
-  resetRoundVisuals();
+  if (!wasRunning || (enabled && !wasRhythmMode)) resetRoundVisuals();
+  if (enabled && !wasRhythmMode) {
+    startBtn.textContent = "开始节奏模式";
+    showRhythmIntro();
+  }
 }
 
 function changeSong(direction) {
-  /* 如果正在游戏中，确认后才切换，防止误触丢进度 */
-  if (state.running && state.rhythmMode) {
-    if (!confirm("正在节奏模式中，切换歌曲会结束当前游戏。确定吗？")) return;
-    endGame();
+  const wasRunning = state.running && state.rhythmMode;
+  if (wasRunning) {
+    state.pointerDown = false;
+    state.grooming = false;
+    state.watching = false;
+    state.activeRhythmKeys.clear();
+    clearTimers();
+    stopBrushLoop();
+    stopRhythmTrack();
+    stage.classList.remove("watching", "grace", "brushing");
   }
   state.songIndex = (state.songIndex + direction + songs.length) % songs.length;
   applySong();
@@ -2910,7 +3563,18 @@ function changeSong(direction) {
     updateBeatTip(state.rhythmMode ? describeSongRhythm(getCurrentSong()) : "普通模式下，小猫会随机回头。");
     if (state.rhythmMode) updateKeyHint(describeRhythmKeys());
   }
-  if (state.rhythmMode && !state.running) {
+  if (wasRunning) {
+    state.combo = 0;
+    state.statsPerfect = 0;
+    state.statsGood = 0;
+    state.statsMiss = 0;
+    state.statsMaxCombo = 0;
+    state.score = 0;
+    scoreEl.textContent = "0";
+    updateCareMeters();
+    setRelaxedState();
+    startRhythmTrack(true);
+  } else if (state.rhythmMode && !state.running) {
     stopRhythmTrack();
     rhythmPreview.innerHTML = "";
   }
@@ -2968,6 +3632,8 @@ function deleteCurrentTool() {
 
 function resetRoundVisuals() {
   state.running = false;
+  stage.classList.remove("running", "rhythm-intro-active", "rhythm-input-tap", "rhythm-input-accent");
+  window.clearTimeout(state.rhythmIntroTimer);
   state.pointerDown = false;
   state.grooming = false;
   state.watching = false;
@@ -3013,21 +3679,14 @@ function fillCatForm(cat) {
 }
 
 function serializePatternForInput(pattern) {
-  const tokenMap = { tap: "1", accent: "2", rest: "0", peek: "S", look: "L" };
+  const tokenMap = { tap: "1", accent: "2", rest: "0", peek: "S", look: "L", swipeUp: "U", swipeDown: "D" };
   return pattern.map((token) => tokenMap[token] || token).join(",");
 }
 
 /* beatSource 模式切换：自动→隐藏pattern且移除required；手动→显示且加回required */
 function applyBeatSourceMode(mode) {
-  var pat = document.getElementById("newSongPattern");
-  var label = pat ? pat.closest("label") : null;
-  if (mode === "auto") {
-    if (pat) { pat.removeAttribute("required"); pat.value = pat.value || ""; }
-    if (label) label.style.display = "none";
-  } else {
-    if (pat) pat.setAttribute("required", "");
-    if (label) label.style.display = "grid";
-  }
+  songPatternFields.hidden = mode === "auto";
+  newSongPattern.required = mode === "manual";
 }
 
 function fillSongForm(song) {
@@ -3035,7 +3694,9 @@ function fillSongForm(song) {
   newSongBpm.value = String(song?.bpm || 100);
   newSongPattern.value = song ? serializePatternForInput(song.pattern) : "";
   newSongAudio.value = "";
-  var source = song?.source || "manual";
+  newSongAudioStatus.textContent = song?.audioBlob?.name || "尚未选择文件";
+  songFormError.hidden = true;
+  var source = song?.source || "auto";
   var radio = document.querySelector('input[name="beatSource"][value="' + source + '"]');
   if (radio) radio.checked = true;
   applyBeatSourceMode(source);
@@ -3068,7 +3729,7 @@ function openSongModal(mode, song) {
   handlePointerEnd();
   state.editingSongId = song?.id || null;
   songModalTitle.textContent = mode === "edit" ? "编辑歌曲" : "添加歌曲";
-  songModalHint.textContent = mode === "edit" ? "可以替换 BPM、节拍和音频；留空则保留当前音频。" : "支持继续使用 1 / 2 / 0 / S / L 的旧节拍格式。";
+  songModalHint.textContent = mode === "edit" ? "不选新文件会保留当前音频。" : "选好音频后，选择自动识别或填写自定义节拍。";
   saveSongBtn.textContent = mode === "edit" ? "保存修改" : "添加歌曲";
   restoreSongBtn.hidden = !(mode === "edit" && song?.builtin);
   fillSongForm(song);
@@ -3079,10 +3740,12 @@ function openSongModal(mode, song) {
   songModal.classList.add("show");
   songModal.removeAttribute("inert");
   songModal.setAttribute("aria-hidden", "false");
-  newSongName.focus();
+  songForm.scrollTop = 0;
+  newSongName.focus({ preventScroll: true });
 }
 
 function closeSongModal() {
+  if (saveSongBtn.disabled) return;
   if (document.activeElement) document.activeElement.blur();
   state.editingSongId = null;
   songModal.classList.remove("show");
@@ -3098,7 +3761,7 @@ function parseSongPatternInput(input) {
   if (!rawTokens.length) throw new Error("节拍序列不能为空");
   const pattern = rawTokens.map((token) => {
     const normalized = parseBeatToken(token);
-    if (!normalized) throw new Error(`不认识 "${token}"。可用 1、2、0、L、S`);
+    if (!normalized) throw new Error(`不认识 "${token}"。可用 1、2、0、S、L、U、D。`);
     return normalized;
   });
   if (pattern.length < 4) throw new Error("至少需要 4 拍，小猫才来得及进入状态。");
@@ -3159,60 +3822,25 @@ async function restoreCurrentCatDefault() {
 async function saveSongFromForm() {
   const bpm = Number(newSongBpm.value);
   if (!Number.isFinite(bpm) || bpm < 40 || bpm > 220) throw new Error("BPM 请填 40 到 220。");
-  const beatSourceRadio = document.querySelector('input[name="beatSource"]:checked');
-  const beatSource = beatSourceRadio ? beatSourceRadio.value : "manual";
-
-  /* 自动模式：跳过 required 校验，先移除 required 再 checkValidity */
-  if (beatSource === "auto") {
-    newSongPattern.removeAttribute("required");
-  }
-
-  /* 自动模式且 pattern 为空 → 用预设 pattern 兜底，避免 parseSongPatternInput("") 抛异常 */
-  var patternInputRaw = newSongPattern.value.trim();
-  var pattern;
-  if (beatSource === "auto" && !patternInputRaw) {
-    pattern = generateFallbackPattern(bpm);
-  } else {
-    pattern = parseSongPatternInput(patternInputRaw || newSongPattern.placeholder);
-  }
-
+  const source = songForm.elements.beatSource.value;
+  const patternProvided = source === "manual";
+  const pattern = patternProvided ? parseSongPatternInput(newSongPattern.value) : [];
   const name = newSongName.value.trim() || "自定义节拍";
-  const audioFile = newSongAudio.files?.[0] || null;
-  const userProvidedPattern = beatSource === "manual" && patternInputRaw.length > 0;
-
-  /* 解码音频（容错：失败也不影响歌曲保存） */
-  var audioBlob = audioFile || null;
-  var audioBuffer = null;
-  if (audioFile) {
-    setJudgeState("解码中", "good");
-    updateBeatTip("正在解码音频文件...");
-    try { audioBuffer = await decodeAudioBlob(audioFile); }
-    catch (e) { console.warn("音频解码异常，将保存无音频的歌曲", e); audioBuffer = null; }
-  }
-
-  if (state.editingSongId) {
-    const index = songs.findIndex(function(s) { return s.id === state.editingSongId; });
-    const currentSong = songs[index];
-    if (!currentSong) return;
-    if (!audioFile) { audioBlob = currentSong.audioBlob || null; audioBuffer = currentSong.audioBuffer || null; }
-    songs[index] = normalizeSongDefinition({ ...currentSong, name, bpm: Math.round(bpm), pattern, audioBlob: audioBlob, audioBuffer: audioBuffer, patternProvided: userProvidedPattern, source: beatSource, override: currentSong.builtin ? true : currentSong.override });
-    await persistSongs();
-    applySong();
-    closeSongModal();
-    if (state.rhythmMode) resetRoundVisuals();
-    setJudgeState("已保存", "perfect");
-    spawnHint("歌曲配置已更新", "#9fdfeb");
-    return;
-  }
-
-  songs.push(normalizeSongDefinition({ id: createId("custom-song"), name, bpm: Math.round(bpm), pattern, custom: true, builtin: false, override: false, audioBlob: audioBlob, audioBuffer: audioBuffer, patternProvided: userProvidedPattern, source: beatSource }));
-  state.songIndex = songs.length - 1;
-  await persistSongs();
-  applySong();
-  closeSongModal();
-  if (state.rhythmMode) resetRoundVisuals();
-  setJudgeState("已保存", "perfect");
-  spawnHint("新歌入场", "#9fdfeb");
+  const index = songs.findIndex((song) => song.id === state.editingSongId);
+  const current = songs[index];
+  const file = newSongAudio.files[0];
+  const audioBlob = file || current?.audioBlob || null;
+  const audioBuffer = file ? await decodeAudioBlob(file) : current?.audioBuffer;
+  if (file && !audioBuffer) throw new Error("无法读取所选音频，请试试 MP3 或 WAV 文件。");
+  const song = normalizeSongDefinition({
+    ...(current || { id: createId("custom-song"), custom: true }),
+    name, bpm: Math.round(bpm), pattern, audioBlob, audioBuffer, patternProvided, source,
+    override: Boolean(current?.builtin || current?.override),
+    analysis: undefined,
+  });
+  await idbPut(DB_SONG_STORE, serializeSongRecord(song));
+  state.songIndex = index < 0 ? songs.length : index;
+  songs[state.songIndex] = song;
 }
 
 async function restoreCurrentSongDefault() {
@@ -3230,7 +3858,13 @@ function addUploadedTool(file) {
   const url = createManagedUrl(file);
   const img = new Image();
   img.onload = () => {
-    tools.push({ name: file.name.replace(/\.[^.]+$/, "") || "自定义工具", img: url, cursorHotspot: `${Math.round(img.naturalWidth / 2)} ${Math.round(img.naturalHeight / 2)}` });
+    const scale = Math.min(1, 112 / img.naturalWidth, 112 / img.naturalHeight);
+    const canvas = document.createElement("canvas");
+    canvas.width = Math.max(1, Math.round(img.naturalWidth * scale));
+    canvas.height = Math.max(1, Math.round(img.naturalHeight * scale));
+    canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
+    const cursorHotspot = `${Math.floor(canvas.width / 2)} ${Math.floor(canvas.height / 2)}`;
+    tools.push({ name: file.name.replace(/\.[^.]+$/, "") || "Tool", img: url, cursorImg: canvas.toDataURL("image/png"), cursorHotspot });
     state.toolIndex = tools.length - 1;
     applyTool();
   };
@@ -3238,12 +3872,23 @@ function addUploadedTool(file) {
 }
 
 function toggleMute() {
-  state.muted = !state.muted;
+  const levels = [1, 0.65, 0.3, 0];
+  const current = levels.findIndex((level) => Math.abs(level - state.volumeLevel) < 0.01);
+  state.volumeLevel = levels[(current + 1) % levels.length];
+  state.muted = state.volumeLevel === 0;
   if (state.muted) stopBrushLoop();
-  if (state.songGain) state.songGain.gain.setTargetAtTime(state.muted ? 0.0001 : 0.18, state.audio?.currentTime || 0, 0.03);
-  if (state.muted) { stopSongAudio(); }
-  else if (state.running && state.rhythmMode) { startSongAudio(state.songStartAudioTime, state.audioOffset || 0); }
+  updateRhythmAudioMix();
+  if (state.running && !state.rhythmMode) {
+    if (state.muted) stopBackgroundMusic();
+    else startBackgroundMusic();
+  }
   updateMuteButton();
+  const percent = Math.round(state.volumeLevel * 100);
+  volumeMeter.value = percent;
+  volumePercent.textContent = `${percent}%`;
+  volumePopup.hidden = false;
+  clearTimeout(state.volumePopupTimer);
+  state.volumePopupTimer = setTimeout(() => { volumePopup.hidden = true; }, 1600);
 }
 
 /* ---------- File:// protocol check ---------- */
@@ -3253,7 +3898,7 @@ function toggleMute() {
     banner.className = "file-warning";
     banner.textContent = "⚠ file:// 协议运行中。自动节拍识别、IndexedDB、Web Audio 解码等功能可能受限。请用 Live Server 或 http-server 打开。";
     document.body.insertBefore(banner, document.body.firstChild);
-    console.warn("file:// 协议检测：CDN 模块、Web Audio 解码、IndexedDB 可能受限。建议用本地服务器打开。");
+    console.warn("file:// 协议检测：Web Audio 解码、IndexedDB 可能受限。建议用本地服务器打开。");
   }
 })();
 
@@ -3272,10 +3917,11 @@ function toggleMute() {
 /* ---------- Bootstrap ---------- */
 bestEl.textContent = String(state.best);
 updateMuteButton();
+updateTimingOffset();
 updateCareMeters();
 startBtn.disabled = true;
 startBtn.textContent = "加载中...";
-bootstrap();
+const gameReady = bootstrap();
 
 async function bootstrap() {
   try {
@@ -3319,7 +3965,19 @@ async function initializeFallbackData() {
 /* ---------- Event binding ---------- */
 startBtn.addEventListener("click", startGame);
 muteBtn.addEventListener("click", toggleMute);
-modeBtn.addEventListener("click", () => setRhythmMode(!state.rhythmMode));
+updateRhythmGuideButton();
+rhythmGuideBtn.addEventListener("click", () => {
+  state.rhythmGuideEnabled = !state.rhythmGuideEnabled;
+  localStorage.setItem("pet-beamer-listen", state.rhythmGuideEnabled ? "on" : "off");
+  updateRhythmGuideButton();
+  updateRhythmAudioMix();
+  if (state.running && state.rhythmMode && !state.previewFrame) renderRhythmPreview();
+});
+rhythmGuideDemo.addEventListener("click", previewRhythmGuide);
+modeBtn.addEventListener("click", () => window.openIntegratedRhythm());
+exitRhythmBtn.addEventListener("click", () => setRhythmMode(false));
+timingMinusBtn.addEventListener("click", () => adjustTimingOffset(-10));
+timingPlusBtn.addEventListener("click", () => adjustTimingOffset(10));
 prevSongBtn.addEventListener("click", () => changeSong(-1));
 nextSongBtn.addEventListener("click", () => changeSong(1));
 editSongBtn.addEventListener("click", () => openSongModal("edit", getCurrentSong()));
@@ -3345,8 +4003,26 @@ songModal.addEventListener("mousedown", (event) => { if (event.target === songMo
 songModal.addEventListener("touchstart", (event) => { if (event.target === songModal) closeSongModal(); });
 songForm.addEventListener("submit", async (event) => {
   event.preventDefault();
-  try { await saveSongFromForm(); }
-  catch (error) { const message = error instanceof Error ? error.message : "保存歌曲失败"; setJudgeState("保存失败", "miss"); updateBeatTip(message); spawnHint(message, "#ff9b8a"); }
+  if (saveSongBtn.disabled) return;
+  const buttonLabel = saveSongBtn.textContent;
+  saveSongBtn.disabled = cancelSongBtn.disabled = restoreSongBtn.disabled = true;
+  saveSongBtn.textContent = "正在保存…";
+  songFormError.hidden = true;
+  try {
+    await saveSongFromForm();
+  } catch (error) {
+    songFormError.textContent = error.message || "保存歌曲失败，请重试。";
+    songFormError.hidden = false;
+    songFormError.scrollIntoView({ block: "nearest" });
+    return;
+  } finally {
+    saveSongBtn.disabled = cancelSongBtn.disabled = restoreSongBtn.disabled = false;
+    saveSongBtn.textContent = buttonLabel;
+  }
+  closeSongModal();
+  applySong();
+  if (state.rhythmMode) resetRoundVisuals();
+  setJudgeState("已保存", "perfect");
 });
 window.addEventListener("keydown", (event) => {
   handleRhythmKeyDown(event);
@@ -3359,6 +4035,21 @@ prevToolBtn.addEventListener("click", () => changeTool(-1));
 nextToolBtn.addEventListener("click", () => changeTool(1));
 deleteToolBtn.addEventListener("click", deleteCurrentTool);
 toolUpload.addEventListener("change", () => { const file = toolUpload.files?.[0]; if (file) addUploadedTool(file); toolUpload.value = ""; });
+newSongAudio.addEventListener("change", () => {
+  newSongAudioStatus.textContent = newSongAudio.files[0]?.name || "尚未选择文件";
+  songFormError.hidden = true;
+});
+document.querySelectorAll("[data-pattern-token]").forEach((button) => {
+  button.addEventListener("click", () => {
+    const input = newSongPattern.value.trim();
+    const beats = /^[120SLUD↑↓]+$/i.test(input)
+      ? [...input]
+      : input.split(/[\s,|/]+/).filter(Boolean);
+    beats.push(button.dataset.patternToken);
+    newSongPattern.value = beats.join(",");
+    newSongPattern.focus();
+  });
+});
 
 catStateImg.addEventListener("load", () => {
   const currentCat = getCurrentCat();
@@ -3368,17 +4059,37 @@ catStateImg.addEventListener("load", () => {
   if (ratio) catZone.style.aspectRatio = String(ratio);
 });
 
+function releaseGameplayPointer(event) {
+  if (!state.rhythmMode) {
+    handlePointerEnd();
+    return;
+  }
+  if (event.button === 2) return;
+  const start = state.swipeStartPoint;
+  state.swipeStartPoint = null;
+  if (event.type !== "mouseup" || event.button !== 0 || start?.mouseDownTime == null) return;
+  const point = getPoint(event);
+  if (Math.hypot(point.x - start.x, point.y - start.y) < 18 && !isUiInteractionTarget(event.target)) {
+    performRhythmInput("tap", start.mouseDownTime);
+  }
+}
+
 stage.addEventListener("mousedown", handlePointerStart);
+stage.addEventListener("contextmenu", (event) => {
+  if (state.running && state.rhythmMode && !isUiInteractionTarget(event.target)) event.preventDefault();
+});
 stage.addEventListener("mousemove", handlePointerMove);
-window.addEventListener("mouseup", handlePointerEnd);
+window.addEventListener("mouseup", releaseGameplayPointer);
 
 stage.addEventListener("touchstart", handlePointerStart, { passive: false });
 stage.addEventListener("touchmove", handlePointerMove, { passive: false });
-window.addEventListener("touchend", handlePointerEnd);
-window.addEventListener("touchcancel", handlePointerEnd);
+window.addEventListener("touchend", releaseGameplayPointer);
+window.addEventListener("touchcancel", releaseGameplayPointer);
 
 stage.addEventListener("mouseleave", () => { combGhost.classList.remove("visible"); });
 </script>
+<script src="play-guide.js"></script>
+<script src="integrated-rhythm.js"></script>
 
 </body>
 </html>

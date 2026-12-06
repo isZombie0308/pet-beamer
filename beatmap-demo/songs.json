@@ -1,0 +1,52 @@
+{
+    "songs":  [
+                  {
+                      "name":  "遇见",
+                      "audio":  "../歌曲/遇见.mp3",
+                      "chart":  "charts/841b6e3e2dbc4b0c.json",
+                      "stems":  {
+                                    "drums":  "stems/841b6e3e2dbc4b0c-htdemucs/drums.wav",
+                                    "bass":  "stems/841b6e3e2dbc4b0c-htdemucs/bass.wav",
+                                    "vocals":  "stems/841b6e3e2dbc4b0c-htdemucs/vocals.wav",
+                                    "other":  "stems/841b6e3e2dbc4b0c-htdemucs/other.wav"
+                                },
+                      "notes":  946
+                  },
+                  {
+                      "name":  "世界贈予我的",
+                      "audio":  "../歌曲/世界贈予我的.mp3",
+                      "chart":  "charts/c5ba3ed8c4d23bdc.json",
+                      "stems":  {
+                                    "drums":  "stems/c5ba3ed8c4d23bdc-htdemucs/drums.wav",
+                                    "bass":  "stems/c5ba3ed8c4d23bdc-htdemucs/bass.wav",
+                                    "vocals":  "stems/c5ba3ed8c4d23bdc-htdemucs/vocals.wav",
+                                    "other":  "stems/c5ba3ed8c4d23bdc-htdemucs/other.wav"
+                                },
+                      "notes":  939
+                  },
+                  {
+                      "name":  "你要跳舞吗",
+                      "audio":  "../歌曲/你要跳舞吗.mp3",
+                      "chart":  "charts/56cc1340e444f6a8.json",
+                      "stems":  {
+                                    "drums":  "stems/56cc1340e444f6a8-htdemucs/drums.wav",
+                                    "bass":  "stems/56cc1340e444f6a8-htdemucs/bass.wav",
+                                    "vocals":  "stems/56cc1340e444f6a8-htdemucs/vocals.wav",
+                                    "other":  "stems/56cc1340e444f6a8-htdemucs/other.wav"
+                                },
+                      "notes":  940
+                  },
+                  {
+                      "name":  "Viva La Vida",
+                      "audio":  "../歌曲/Viva La Vida.mp3",
+                      "chart":  "charts/4f46549cd96f53cf.json",
+                      "stems":  {
+                                    "drums":  "stems/4f46549cd96f53cf-htdemucs/drums.wav",
+                                    "bass":  "stems/4f46549cd96f53cf-htdemucs/bass.wav",
+                                    "vocals":  "stems/4f46549cd96f53cf-htdemucs/vocals.wav",
+                                    "other":  "stems/4f46549cd96f53cf-htdemucs/other.wav"
+                                },
+                      "notes":  1021
+                  }
+              ]
+}
