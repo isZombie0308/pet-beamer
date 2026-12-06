@@ -1,0 +1,617 @@
+{
+  "bpm": 93.96,
+  "method": "stems",
+  "notes": [
+    {
+      "time": 0.94,
+      "type": "melody",
+      "lane": 3,
+      "duration": 2.496
+    },
+    {
+      "time": 3.476,
+      "type": "melody",
+      "lane": 3,
+      "duration": 2.495
+    },
+    {
+      "time": 6.011,
+      "type": "melody",
+      "lane": 3,
+      "duration": 2.503
+    },
+    {
+      "time": 8.554,
+      "type": "melody",
+      "lane": 3,
+      "duration": 2.498
+    },
+    {
+      "time": 11.092,
+      "type": "melody",
+      "lane": 3,
+      "duration": 2.502
+    },
+    {
+      "time": 13.634,
+      "type": "melody",
+      "lane": 3,
+      "duration": 2.496
+    },
+    {
+      "time": 16.17,
+      "type": "melody",
+      "lane": 3,
+      "duration": 2.51
+    },
+    {
+      "time": 18.72,
+      "type": "melody",
+      "lane": 3,
+      "duration": 2.495
+    },
+    {
+      "time": 21.255,
+      "type": "melody",
+      "lane": 3,
+      "duration": 2.498
+    },
+    {
+      "time": 23.793,
+      "type": "melody",
+      "lane": 3,
+      "duration": 2.284
+    },
+    {
+      "time": 26.233,
+      "type": "melody",
+      "lane": 3,
+      "duration": 2.392
+    },
+    {
+      "time": 28.725,
+      "type": "melody",
+      "lane": 3,
+      "duration": 2.411
+    },
+    {
+      "time": 31.176,
+      "type": "melody",
+      "lane": 3,
+      "duration": 2.523
+    },
+    {
+      "time": 33.798,
+      "type": "melody",
+      "lane": 3,
+      "duration": 1.801
+    },
+    {
+      "time": 36.01,
+      "type": "melody",
+      "lane": 3,
+      "duration": 2.425
+    },
+    {
+      "time": 38.475,
+      "type": "melody",
+      "lane": 3,
+      "duration": 0.971
+    },
+    {
+      "time": 40.2,
+      "type": "melody",
+      "lane": 3,
+      "duration": 2.369
+    },
+    {
+      "time": 42.609,
+      "type": "melody",
+      "lane": 3
+    },
+    {
+      "time": 42.728,
+      "type": "melody",
+      "lane": 3
+    },
+    {
+      "time": 43.085,
+      "type": "melody",
+      "lane": 3
+    },
+    {
+      "time": 44.025,
+      "type": "melody",
+      "lane": 3,
+      "duration": 1.184
+    },
+    {
+      "time": 45.929,
+      "type": "melody",
+      "lane": 3,
+      "duration": 2.429
+    },
+    {
+      "time": 48.398,
+      "type": "melody",
+      "lane": 3,
+      "duration": 2.523
+    },
+    {
+      "time": 51.177,
+      "type": "melody",
+      "lane": 3,
+      "duration": 2.588
+    },
+    {
+      "time": 53.94,
+      "type": "melody",
+      "lane": 3,
+      "duration": 2.398
+    },
+    {
+      "time": 56.378,
+      "type": "melody",
+      "lane": 3,
+      "duration": 2.159
+    },
+    {
+      "time": 58.793,
+      "type": "melody",
+      "lane": 3,
+      "duration": 0.934
+    },
+    {
+      "time": 60.221,
+      "type": "melody",
+      "lane": 3,
+      "duration": 2.424
+    },
+    {
+      "time": 62.685,
+      "type": "melody",
+      "lane": 3,
+      "duration": 2.516
+    },
+    {
+      "time": 65.933,
+      "type": "melody",
+      "lane": 3,
+      "duration": 2.578
+    },
+    {
+      "time": 68.551,
+      "type": "melody",
+      "lane": 3,
+      "duration": 2.52
+    },
+    {
+      "time": 71.111,
+      "type": "melody",
+      "lane": 3,
+      "duration": 2.493
+    },
+    {
+      "time": 73.644,
+      "type": "melody",
+      "lane": 3,
+      "duration": 2.369
+    },
+    {
+      "time": 76.053,
+      "type": "melody",
+      "lane": 3,
+      "duration": 2.463
+    },
+    {
+      "time": 78.556,
+      "type": "melody",
+      "lane": 3,
+      "duration": 2.491
+    },
+    {
+      "time": 81.087,
+      "type": "melody",
+      "lane": 3,
+      "duration": 2.513
+    },
+    {
+      "time": 83.64,
+      "type": "melody",
+      "lane": 3,
+      "duration": 1.485
+    },
+    {
+      "time": 85.544,
+      "type": "melody",
+      "lane": 3,
+      "duration": 1.475
+    },
+    {
+      "time": 87.783,
+      "type": "melody",
+      "lane": 3,
+      "duration": 2.422
+    },
+    {
+      "time": 90.304,
+      "type": "melody",
+      "lane": 3,
+      "duration": 2.443
+    },
+    {
+      "time": 92.846,
+      "type": "melody",
+      "lane": 3
+    },
+    {
+      "time": 93.166,
+      "type": "melody",
+      "lane": 3
+    },
+    {
+      "time": 93.325,
+      "type": "melody",
+      "lane": 3
+    },
+    {
+      "time": 93.957,
+      "type": "melody",
+      "lane": 3,
+      "duration": 2.594
+    },
+    {
+      "time": 96.962,
+      "type": "melody",
+      "lane": 3,
+      "duration": 2.616
+    },
+    {
+      "time": 99.683,
+      "type": "melody",
+      "lane": 3
+    },
+    {
+      "time": 100.007,
+      "type": "melody",
+      "lane": 3
+    },
+    {
+      "time": 100.167,
+      "type": "melody",
+      "lane": 3
+    },
+    {
+      "time": 101.114,
+      "type": "melody",
+      "lane": 3,
+      "duration": 2.59
+    },
+    {
+      "time": 103.963,
+      "type": "melody",
+      "lane": 3
+    },
+    {
+      "time": 104.911,
+      "type": "melody",
+      "lane": 3,
+      "duration": 2.491
+    },
+    {
+      "time": 107.442,
+      "type": "melody",
+      "lane": 3,
+      "duration": 2.441
+    },
+    {
+      "time": 109.983,
+      "type": "melody",
+      "lane": 3,
+      "duration": 2.443
+    },
+    {
+      "time": 112.525,
+      "type": "melody",
+      "lane": 3,
+      "duration": 2.444
+    },
+    {
+      "time": 115.068,
+      "type": "melody",
+      "lane": 3,
+      "duration": 2.439
+    },
+    {
+      "time": 117.6,
+      "type": "melody",
+      "lane": 3,
+      "duration": 2.502
+    },
+    {
+      "time": 120.169,
+      "type": "melody",
+      "lane": 3,
+      "duration": 1.224
+    },
+    {
+      "time": 122.114,
+      "type": "melody",
+      "lane": 3,
+      "duration": 2.436
+    },
+    {
+      "time": 124.59,
+      "type": "melody",
+      "lane": 3,
+      "duration": 2.515
+    },
+    {
+      "time": 127.361,
+      "type": "melody",
+      "lane": 3,
+      "duration": 2.6
+    },
+    {
+      "time": 130.046,
+      "type": "melody",
+      "lane": 3,
+      "duration": 2.48
+    },
+    {
+      "time": 132.566,
+      "type": "melody",
+      "lane": 3,
+      "duration": 2.156
+    },
+    {
+      "time": 134.983,
+      "type": "melody",
+      "lane": 3,
+      "duration": 2.436
+    },
+    {
+      "time": 137.459,
+      "type": "melody",
+      "lane": 3,
+      "duration": 2.494
+    },
+    {
+      "time": 139.993,
+      "type": "melody",
+      "lane": 3,
+      "duration": 2.572
+    },
+    {
+      "time": 142.605,
+      "type": "melody",
+      "lane": 3,
+      "duration": 2.589
+    },
+    {
+      "time": 145.369,
+      "type": "melody",
+      "lane": 3,
+      "duration": 2.398
+    },
+    {
+      "time": 147.807,
+      "type": "melody",
+      "lane": 3,
+      "duration": 2.158
+    },
+    {
+      "time": 150.221,
+      "type": "melody",
+      "lane": 3,
+      "duration": 1.649
+    },
+    {
+      "time": 152.602,
+      "type": "melody",
+      "lane": 3,
+      "duration": 1.718
+    },
+    {
+      "time": 154.517,
+      "type": "melody",
+      "lane": 3
+    },
+    {
+      "time": 156.398,
+      "type": "melody",
+      "lane": 3
+    },
+    {
+      "time": 157.362,
+      "type": "melody",
+      "lane": 3
+    },
+    {
+      "time": 158.314,
+      "type": "melody",
+      "lane": 3
+    },
+    {
+      "time": 159.266,
+      "type": "melody",
+      "lane": 3
+    },
+    {
+      "time": 160.218,
+      "type": "melody",
+      "lane": 3,
+      "duration": 0.902
+    },
+    {
+      "time": 162.122,
+      "type": "melody",
+      "lane": 3,
+      "duration": 1.118
+    },
+    {
+      "time": 163.309,
+      "type": "melody",
+      "lane": 3,
+      "duration": 2.484
+    },
+    {
+      "time": 165.93,
+      "type": "melody",
+      "lane": 3,
+      "duration": 2.456
+    },
+    {
+      "time": 168.426,
+      "type": "melody",
+      "lane": 3,
+      "duration": 2.475
+    },
+    {
+      "time": 170.941,
+      "type": "melody",
+      "lane": 3,
+      "duration": 2.498
+    },
+    {
+      "time": 173.479,
+      "type": "melody",
+      "lane": 3,
+      "duration": 2.438
+    },
+    {
+      "time": 176.015,
+      "type": "melody",
+      "lane": 3,
+      "duration": 2.473
+    },
+    {
+      "time": 178.564,
+      "type": "melody",
+      "lane": 3
+    },
+    {
+      "time": 178.878,
+      "type": "melody",
+      "lane": 3
+    },
+    {
+      "time": 179.037,
+      "type": "melody",
+      "lane": 3
+    },
+    {
+      "time": 179.683,
+      "type": "melody",
+      "lane": 3,
+      "duration": 2.264
+    },
+    {
+      "time": 182.126,
+      "type": "melody",
+      "lane": 3,
+      "duration": 1.172
+    },
+    {
+      "time": 184.053,
+      "type": "melody",
+      "lane": 3
+    },
+    {
+      "time": 184.866,
+      "type": "melody",
+      "lane": 3,
+      "duration": 1.214
+    },
+    {
+      "time": 186.874,
+      "type": "melody",
+      "lane": 3
+    },
+    {
+      "time": 187.849,
+      "type": "melody",
+      "lane": 3
+    },
+    {
+      "time": 188.79,
+      "type": "melody",
+      "lane": 3
+    },
+    {
+      "time": 190.694,
+      "type": "melody",
+      "lane": 3
+    },
+    {
+      "time": 191.646,
+      "type": "melody",
+      "lane": 3
+    },
+    {
+      "time": 192.598,
+      "type": "melody",
+      "lane": 3
+    },
+    {
+      "time": 193.562,
+      "type": "melody",
+      "lane": 3
+    },
+    {
+      "time": 194.502,
+      "type": "melody",
+      "lane": 3
+    },
+    {
+      "time": 195.454,
+      "type": "melody",
+      "lane": 3
+    },
+    {
+      "time": 196.406,
+      "type": "melody",
+      "lane": 3
+    },
+    {
+      "time": 198.333,
+      "type": "melody",
+      "lane": 3
+    },
+    {
+      "time": 199.297,
+      "type": "melody",
+      "lane": 3,
+      "duration": 0.943
+    },
+    {
+      "time": 200.319,
+      "type": "melody",
+      "lane": 3
+    },
+    {
+      "time": 201.421,
+      "type": "melody",
+      "lane": 3
+    },
+    {
+      "time": 202.652,
+      "type": "melody",
+      "lane": 3
+    },
+    {
+      "time": 202.823,
+      "type": "melody",
+      "lane": 3,
+      "duration": 1.017
+    },
+    {
+      "time": 203.916,
+      "type": "melody",
+      "lane": 3,
+      "duration": 1.661
+    }
+  ],
+  "audio": "../歌曲/golden hour (Piano Version).mp3",
+  "hold_version": 1
+}

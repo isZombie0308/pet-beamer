@@ -1,0 +1,6840 @@
+{
+  "bpm": 107.67,
+  "method": "stems",
+  "notes": [
+    {
+      "time": 12.398,
+      "type": "light",
+      "lane": 1
+    },
+    {
+      "time": 12.492,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 13.247,
+      "type": "light",
+      "lane": 1
+    },
+    {
+      "time": 13.907,
+      "type": "light",
+      "lane": 1
+    },
+    {
+      "time": 14.652,
+      "type": "melody",
+      "lane": 3
+    },
+    {
+      "time": 14.839,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 15.028,
+      "type": "melody",
+      "lane": 3
+    },
+    {
+      "time": 15.216,
+      "type": "melody",
+      "lane": 3,
+      "duration": 0.984
+    },
+    {
+      "time": 15.405,
+      "type": "light",
+      "lane": 1
+    },
+    {
+      "time": 15.499,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 15.971,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 16.254,
+      "type": "melody",
+      "lane": 3,
+      "duration": 0.946
+    },
+    {
+      "time": 16.914,
+      "type": "light",
+      "lane": 1
+    },
+    {
+      "time": 17.009,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 17.287,
+      "type": "melody",
+      "lane": 3,
+      "duration": 2.593
+    },
+    {
+      "time": 17.473,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 17.845,
+      "type": "light",
+      "lane": 1
+    },
+    {
+      "time": 18.123,
+      "type": "light",
+      "lane": 1
+    },
+    {
+      "time": 18.402,
+      "type": "light",
+      "lane": 1
+    },
+    {
+      "time": 18.495,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 19.145,
+      "type": "light",
+      "lane": 1
+    },
+    {
+      "time": 19.908,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 20.283,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 20.747,
+      "type": "light",
+      "lane": 1
+    },
+    {
+      "time": 20.841,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 21.219,
+      "type": "melody",
+      "lane": 3,
+      "duration": 2.581
+    },
+    {
+      "time": 21.407,
+      "type": "light",
+      "lane": 1
+    },
+    {
+      "time": 21.502,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 22.059,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 22.905,
+      "type": "light",
+      "lane": 1
+    },
+    {
+      "time": 22.999,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 23.471,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 23.754,
+      "type": "light",
+      "lane": 1
+    },
+    {
+      "time": 23.848,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 24.226,
+      "type": "light",
+      "lane": 1
+    },
+    {
+      "time": 24.414,
+      "type": "light",
+      "lane": 1
+    },
+    {
+      "time": 24.602,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 24.694,
+      "type": "light",
+      "lane": 1
+    },
+    {
+      "time": 24.973,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 25.159,
+      "type": "light",
+      "lane": 1
+    },
+    {
+      "time": 25.252,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 25.932,
+      "type": "light",
+      "lane": 1
+    },
+    {
+      "time": 26.121,
+      "type": "vocal",
+      "lane": 2,
+      "duration": 1.792
+    },
+    {
+      "time": 26.67,
+      "type": "light",
+      "lane": 1
+    },
+    {
+      "time": 27.225,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 27.411,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 27.504,
+      "type": "melody",
+      "lane": 3,
+      "duration": 2.096
+    },
+    {
+      "time": 27.976,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 28.259,
+      "type": "light",
+      "lane": 1
+    },
+    {
+      "time": 28.356,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 28.55,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 28.939,
+      "type": "light",
+      "lane": 1
+    },
+    {
+      "time": 29.037,
+      "type": "vocal",
+      "lane": 2
+    },
+    {
+      "time": 29.217,
+      "type": "vocal",
+      "lane": 2
+    },
+    {
+      "time": 29.396,
+      "type": "vocal",
+      "lane": 2,
+      "duration": 0.844
+    },
+    {
+      "time": 29.486,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 29.666,
+      "type": "melody",
+      "lane": 3,
+      "duration": 2.574
+    },
+    {
+      "time": 29.756,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 29.942,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 30.035,
+      "type": "light",
+      "lane": 1
+    },
+    {
+      "time": 30.128,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 30.221,
+      "type": "light",
+      "lane": 1
+    },
+    {
+      "time": 30.314,
+      "type": "vocal",
+      "lane": 2,
+      "duration": 1.046
+    },
+    {
+      "time": 30.407,
+      "type": "light",
+      "lane": 1
+    },
+    {
+      "time": 30.499,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 30.688,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 30.877,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 31.254,
+      "type": "light",
+      "lane": 1
+    },
+    {
+      "time": 31.443,
+      "type": "vocal",
+      "lane": 2
+    },
+    {
+      "time": 31.726,
+      "type": "vocal",
+      "lane": 2
+    },
+    {
+      "time": 31.914,
+      "type": "light",
+      "lane": 1
+    },
+    {
+      "time": 32.009,
+      "type": "vocal",
+      "lane": 2
+    },
+    {
+      "time": 32.287,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 32.566,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 32.659,
+      "type": "light",
+      "lane": 1
+    },
+    {
+      "time": 32.752,
+      "type": "vocal",
+      "lane": 2,
+      "duration": 1.257
+    },
+    {
+      "time": 32.846,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 33.035,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 33.223,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 33.412,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 33.601,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 33.978,
+      "type": "light",
+      "lane": 1
+    },
+    {
+      "time": 34.072,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 34.261,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 34.447,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 34.818,
+      "type": "vocal",
+      "lane": 2
+    },
+    {
+      "time": 34.911,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 35.004,
+      "type": "vocal",
+      "lane": 2
+    },
+    {
+      "time": 35.097,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 35.19,
+      "type": "vocal",
+      "lane": 2
+    },
+    {
+      "time": 35.283,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 35.376,
+      "type": "vocal",
+      "lane": 2
+    },
+    {
+      "time": 35.468,
+      "type": "light",
+      "lane": 1
+    },
+    {
+      "time": 35.561,
+      "type": "vocal",
+      "lane": 2
+    },
+    {
+      "time": 35.747,
+      "type": "light",
+      "lane": 1
+    },
+    {
+      "time": 35.849,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 36.052,
+      "type": "light",
+      "lane": 1
+    },
+    {
+      "time": 36.153,
+      "type": "vocal",
+      "lane": 2
+    },
+    {
+      "time": 36.255,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 36.357,
+      "type": "vocal",
+      "lane": 2
+    },
+    {
+      "time": 36.458,
+      "type": "vocal",
+      "lane": 2,
+      "duration": 0.862
+    },
+    {
+      "time": 37.159,
+      "type": "light",
+      "lane": 1
+    },
+    {
+      "time": 37.82,
+      "type": "vocal",
+      "lane": 2,
+      "duration": 1.247
+    },
+    {
+      "time": 37.915,
+      "type": "light",
+      "lane": 1
+    },
+    {
+      "time": 38.29,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 38.754,
+      "type": "light",
+      "lane": 1
+    },
+    {
+      "time": 38.94,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 39.126,
+      "type": "melody",
+      "lane": 3
+    },
+    {
+      "time": 39.219,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 39.311,
+      "type": "vocal",
+      "lane": 2,
+      "duration": 0.972
+    },
+    {
+      "time": 39.404,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 39.497,
+      "type": "melody",
+      "lane": 3,
+      "duration": 2.583
+    },
+    {
+      "time": 39.969,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 40.252,
+      "type": "light",
+      "lane": 1
+    },
+    {
+      "time": 40.329,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 40.406,
+      "type": "light",
+      "lane": 1
+    },
+    {
+      "time": 40.483,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 40.713,
+      "type": "vocal",
+      "lane": 2,
+      "duration": 1.822
+    },
+    {
+      "time": 40.977,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 41.198,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 41.529,
+      "type": "light",
+      "lane": 1
+    },
+    {
+      "time": 41.639,
+      "type": "light",
+      "lane": 1
+    },
+    {
+      "time": 41.844,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 42.032,
+      "type": "light",
+      "lane": 1
+    },
+    {
+      "time": 42.127,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 42.41,
+      "type": "light",
+      "lane": 1
+    },
+    {
+      "time": 42.504,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 42.69,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 42.783,
+      "type": "light",
+      "lane": 1
+    },
+    {
+      "time": 43.247,
+      "type": "light",
+      "lane": 1
+    },
+    {
+      "time": 43.343,
+      "type": "melody",
+      "lane": 3,
+      "duration": 2.577
+    },
+    {
+      "time": 43.535,
+      "type": "vocal",
+      "lane": 2,
+      "duration": 1.256
+    },
+    {
+      "time": 43.918,
+      "type": "light",
+      "lane": 1
+    },
+    {
+      "time": 44.292,
+      "type": "light",
+      "lane": 1
+    },
+    {
+      "time": 44.385,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 44.756,
+      "type": "light",
+      "lane": 1
+    },
+    {
+      "time": 44.922,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 45.17,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 45.336,
+      "type": "vocal",
+      "lane": 2,
+      "duration": 1.1
+    },
+    {
+      "time": 45.418,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 45.825,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 45.987,
+      "type": "light",
+      "lane": 1
+    },
+    {
+      "time": 46.068,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 46.29,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 46.438,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 46.804,
+      "type": "vocal",
+      "lane": 2,
+      "duration": 0.889
+    },
+    {
+      "time": 46.948,
+      "type": "light",
+      "lane": 1
+    },
+    {
+      "time": 47.338,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 47.705,
+      "type": "light",
+      "lane": 1
+    },
+    {
+      "time": 47.9,
+      "type": "light",
+      "lane": 1
+    },
+    {
+      "time": 48.097,
+      "type": "light",
+      "lane": 1
+    },
+    {
+      "time": 48.192,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 48.327,
+      "type": "vocal",
+      "lane": 2,
+      "duration": 1.05
+    },
+    {
+      "time": 48.461,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 48.599,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 48.785,
+      "type": "light",
+      "lane": 1
+    },
+    {
+      "time": 49.788,
+      "type": "vocal",
+      "lane": 2
+    },
+    {
+      "time": 49.936,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 50.007,
+      "type": "vocal",
+      "lane": 2
+    },
+    {
+      "time": 50.149,
+      "type": "vocal",
+      "lane": 2
+    },
+    {
+      "time": 50.22,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 50.363,
+      "type": "vocal",
+      "lane": 2,
+      "duration": 2.671
+    },
+    {
+      "time": 50.695,
+      "type": "melody",
+      "lane": 3
+    },
+    {
+      "time": 50.956,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 51.026,
+      "type": "melody",
+      "lane": 3
+    },
+    {
+      "time": 51.304,
+      "type": "melody",
+      "lane": 3,
+      "duration": 2.576
+    },
+    {
+      "time": 51.444,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 51.653,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 52.071,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 52.222,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 52.373,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 52.953,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 53.092,
+      "type": "vocal",
+      "lane": 2,
+      "duration": 0.894
+    },
+    {
+      "time": 53.499,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 53.908,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 54.05,
+      "type": "light",
+      "lane": 1
+    },
+    {
+      "time": 54.121,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 54.264,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 54.406,
+      "type": "light",
+      "lane": 1
+    },
+    {
+      "time": 54.477,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 54.619,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 54.761,
+      "type": "light",
+      "lane": 1
+    },
+    {
+      "time": 54.832,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 54.904,
+      "type": "vocal",
+      "lane": 2,
+      "duration": 2.82
+    },
+    {
+      "time": 55.252,
+      "type": "light",
+      "lane": 1
+    },
+    {
+      "time": 55.938,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 56.239,
+      "type": "melody",
+      "lane": 3
+    },
+    {
+      "time": 56.618,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 56.713,
+      "type": "light",
+      "lane": 1
+    },
+    {
+      "time": 57.04,
+      "type": "melody",
+      "lane": 3,
+      "duration": 1.92
+    },
+    {
+      "time": 57.133,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 57.411,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 57.693,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 57.882,
+      "type": "vocal",
+      "lane": 2,
+      "duration": 1.475
+    },
+    {
+      "time": 57.976,
+      "type": "light",
+      "lane": 1
+    },
+    {
+      "time": 58.07,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 58.259,
+      "type": "light",
+      "lane": 1
+    },
+    {
+      "time": 58.358,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 58.95,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 59.048,
+      "type": "melody",
+      "lane": 3,
+      "duration": 0.912
+    },
+    {
+      "time": 59.225,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 59.402,
+      "type": "vocal",
+      "lane": 2
+    },
+    {
+      "time": 59.491,
+      "type": "light",
+      "lane": 1
+    },
+    {
+      "time": 59.668,
+      "type": "vocal",
+      "lane": 2
+    },
+    {
+      "time": 59.849,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 59.942,
+      "type": "vocal",
+      "lane": 2
+    },
+    {
+      "time": 60.128,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 60.221,
+      "type": "light",
+      "lane": 1
+    },
+    {
+      "time": 60.314,
+      "type": "vocal",
+      "lane": 2,
+      "duration": 0.972
+    },
+    {
+      "time": 60.407,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 60.5,
+      "type": "melody",
+      "lane": 3,
+      "duration": 1.06
+    },
+    {
+      "time": 60.594,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 60.783,
+      "type": "light",
+      "lane": 1
+    },
+    {
+      "time": 60.971,
+      "type": "bass",
+      "lane": 0
+    },
+    {
+      "time": 61.16,
+      "type": "light",
+      "lane": 1
+    },
+    {
+      "time": 61.546,
+      "type": "bass",
+      "lane": 0
+    },
+    {
+      "time": 61.643,
+      "type": "melody",
+      "lane": 3
+    },
+    {
+      "time": 61.74,
+      "type": "bass",
+      "lane": 0
+    },
+    {
+      "time": 61.935,
+      "type": "light",
+      "lane": 1
+    },
+    {
+      "time": 62.032,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 62.302,
+      "type": "melody",
+      "lane": 3,
+      "duration": 1.018
+    },
+    {
+      "time": 62.482,
+      "type": "bass",
+      "lane": 0
+    },
+    {
+      "time": 62.662,
+      "type": "vocal",
+      "lane": 2
+    },
+    {
+      "time": 62.909,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 63.065,
+      "type": "vocal",
+      "lane": 2,
+      "duration": 2.772
+    },
+    {
+      "time": 63.144,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 63.379,
+      "type": "melody",
+      "lane": 3,
+      "duration": 1.541
+    },
+    {
+      "time": 63.464,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 63.721,
+      "type": "light",
+      "lane": 1
+    },
+    {
+      "time": 63.807,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 63.978,
+      "type": "light",
+      "lane": 1
+    },
+    {
+      "time": 64.215,
+      "type": "light",
+      "lane": 1
+    },
+    {
+      "time": 64.366,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 64.517,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 64.733,
+      "type": "bass",
+      "lane": 0
+    },
+    {
+      "time": 64.929,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 64.994,
+      "type": "melody",
+      "lane": 3
+    },
+    {
+      "time": 65.059,
+      "type": "bass",
+      "lane": 0
+    },
+    {
+      "time": 65.261,
+      "type": "bass",
+      "lane": 0
+    },
+    {
+      "time": 65.332,
+      "type": "melody",
+      "lane": 3,
+      "duration": 2.588
+    },
+    {
+      "time": 65.474,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 65.688,
+      "type": "light",
+      "lane": 1
+    },
+    {
+      "time": 65.759,
+      "type": "bass",
+      "lane": 0
+    },
+    {
+      "time": 65.884,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 65.946,
+      "type": "vocal",
+      "lane": 2,
+      "duration": 0.959
+    },
+    {
+      "time": 66.009,
+      "type": "bass",
+      "lane": 0
+    },
+    {
+      "time": 66.071,
+      "type": "light",
+      "lane": 1
+    },
+    {
+      "time": 66.258,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 66.441,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 66.624,
+      "type": "bass",
+      "lane": 0
+    },
+    {
+      "time": 66.746,
+      "type": "light",
+      "lane": 1
+    },
+    {
+      "time": 66.81,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 66.937,
+      "type": "bass",
+      "lane": 0
+    },
+    {
+      "time": 67.001,
+      "type": "light",
+      "lane": 1
+    },
+    {
+      "time": 67.065,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 67.193,
+      "type": "bass",
+      "lane": 0
+    },
+    {
+      "time": 67.32,
+      "type": "light",
+      "lane": 1
+    },
+    {
+      "time": 67.384,
+      "type": "bass",
+      "lane": 0
+    },
+    {
+      "time": 67.448,
+      "type": "vocal",
+      "lane": 2
+    },
+    {
+      "time": 67.704,
+      "type": "bass",
+      "lane": 0
+    },
+    {
+      "time": 67.827,
+      "type": "bass",
+      "lane": 0
+    },
+    {
+      "time": 67.946,
+      "type": "light",
+      "lane": 1
+    },
+    {
+      "time": 68.005,
+      "type": "vocal",
+      "lane": 2,
+      "duration": 1.437
+    },
+    {
+      "time": 68.124,
+      "type": "bass",
+      "lane": 0
+    },
+    {
+      "time": 68.307,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 68.499,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 68.69,
+      "type": "bass",
+      "lane": 0
+    },
+    {
+      "time": 68.955,
+      "type": "light",
+      "lane": 1
+    },
+    {
+      "time": 69.088,
+      "type": "bass",
+      "lane": 0
+    },
+    {
+      "time": 69.41,
+      "type": "light",
+      "lane": 1
+    },
+    {
+      "time": 69.471,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 69.715,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 69.837,
+      "type": "bass",
+      "lane": 0
+    },
+    {
+      "time": 69.898,
+      "type": "melody",
+      "lane": 3
+    },
+    {
+      "time": 70.02,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 70.203,
+      "type": "light",
+      "lane": 1
+    },
+    {
+      "time": 70.323,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 70.502,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 70.561,
+      "type": "melody",
+      "lane": 3,
+      "duration": 2.599
+    },
+    {
+      "time": 70.799,
+      "type": "bass",
+      "lane": 0
+    },
+    {
+      "time": 70.859,
+      "type": "vocal",
+      "lane": 2,
+      "duration": 2.695
+    },
+    {
+      "time": 70.918,
+      "type": "light",
+      "lane": 1
+    },
+    {
+      "time": 70.978,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 71.216,
+      "type": "bass",
+      "lane": 0
+    },
+    {
+      "time": 71.683,
+      "type": "light",
+      "lane": 1
+    },
+    {
+      "time": 71.866,
+      "type": "light",
+      "lane": 1
+    },
+    {
+      "time": 72.098,
+      "type": "light",
+      "lane": 1
+    },
+    {
+      "time": 72.281,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 72.481,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 72.548,
+      "type": "light",
+      "lane": 1
+    },
+    {
+      "time": 72.615,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 72.681,
+      "type": "light",
+      "lane": 1
+    },
+    {
+      "time": 73.067,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 73.259,
+      "type": "light",
+      "lane": 1
+    },
+    {
+      "time": 73.712,
+      "type": "melody",
+      "lane": 3
+    },
+    {
+      "time": 73.863,
+      "type": "vocal",
+      "lane": 2,
+      "duration": 1.655
+    },
+    {
+      "time": 73.928,
+      "type": "light",
+      "lane": 1
+    },
+    {
+      "time": 73.993,
+      "type": "melody",
+      "lane": 3,
+      "duration": 2.007
+    },
+    {
+      "time": 74.32,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 74.594,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 74.733,
+      "type": "light",
+      "lane": 1
+    },
+    {
+      "time": 74.873,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 75.156,
+      "type": "light",
+      "lane": 1
+    },
+    {
+      "time": 75.44,
+      "type": "light",
+      "lane": 1
+    },
+    {
+      "time": 75.511,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 75.79,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 75.999,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 76.069,
+      "type": "melody",
+      "lane": 3,
+      "duration": 1.011
+    },
+    {
+      "time": 76.214,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 76.286,
+      "type": "vocal",
+      "lane": 2,
+      "duration": 2.574
+    },
+    {
+      "time": 76.359,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 76.939,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 77.157,
+      "type": "melody",
+      "lane": 3
+    },
+    {
+      "time": 77.43,
+      "type": "bass",
+      "lane": 0
+    },
+    {
+      "time": 77.563,
+      "type": "melody",
+      "lane": 3,
+      "duration": 2.597
+    },
+    {
+      "time": 77.697,
+      "type": "light",
+      "lane": 1
+    },
+    {
+      "time": 77.912,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 78.06,
+      "type": "light",
+      "lane": 1
+    },
+    {
+      "time": 78.282,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 78.427,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 78.569,
+      "type": "light",
+      "lane": 1
+    },
+    {
+      "time": 78.711,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 78.782,
+      "type": "light",
+      "lane": 1
+    },
+    {
+      "time": 78.854,
+      "type": "bass",
+      "lane": 0
+    },
+    {
+      "time": 78.925,
+      "type": "light",
+      "lane": 1
+    },
+    {
+      "time": 79.061,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 79.197,
+      "type": "bass",
+      "lane": 0
+    },
+    {
+      "time": 79.334,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 79.402,
+      "type": "vocal",
+      "lane": 2
+    },
+    {
+      "time": 79.541,
+      "type": "vocal",
+      "lane": 2
+    },
+    {
+      "time": 79.684,
+      "type": "bass",
+      "lane": 0
+    },
+    {
+      "time": 79.968,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 80.176,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 80.312,
+      "type": "bass",
+      "lane": 0
+    },
+    {
+      "time": 80.38,
+      "type": "vocal",
+      "lane": 2
+    },
+    {
+      "time": 80.448,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 80.517,
+      "type": "vocal",
+      "lane": 2
+    },
+    {
+      "time": 80.585,
+      "type": "bass",
+      "lane": 0
+    },
+    {
+      "time": 80.724,
+      "type": "light",
+      "lane": 1
+    },
+    {
+      "time": 80.863,
+      "type": "vocal",
+      "lane": 2,
+      "duration": 1.187
+    },
+    {
+      "time": 81.072,
+      "type": "melody",
+      "lane": 3,
+      "duration": 1.488
+    },
+    {
+      "time": 81.21,
+      "type": "bass",
+      "lane": 0
+    },
+    {
+      "time": 81.415,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 81.551,
+      "type": "light",
+      "lane": 1
+    },
+    {
+      "time": 81.688,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 81.759,
+      "type": "light",
+      "lane": 1
+    },
+    {
+      "time": 82.043,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 82.186,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 82.328,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 82.541,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 82.612,
+      "type": "melody",
+      "lane": 3,
+      "duration": 1.308
+    },
+    {
+      "time": 82.683,
+      "type": "vocal",
+      "lane": 2,
+      "duration": 1.833
+    },
+    {
+      "time": 82.826,
+      "type": "bass",
+      "lane": 0
+    },
+    {
+      "time": 82.965,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 83.313,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 83.522,
+      "type": "bass",
+      "lane": 0
+    },
+    {
+      "time": 83.661,
+      "type": "bass",
+      "lane": 0
+    },
+    {
+      "time": 83.87,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 84.082,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 84.225,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 84.438,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 84.509,
+      "type": "melody",
+      "lane": 3,
+      "duration": 1.011
+    },
+    {
+      "time": 84.651,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 84.722,
+      "type": "light",
+      "lane": 1
+    },
+    {
+      "time": 84.936,
+      "type": "bass",
+      "lane": 0
+    },
+    {
+      "time": 85.22,
+      "type": "bass",
+      "lane": 0
+    },
+    {
+      "time": 85.291,
+      "type": "vocal",
+      "lane": 2
+    },
+    {
+      "time": 85.433,
+      "type": "bass",
+      "lane": 0
+    },
+    {
+      "time": 85.576,
+      "type": "melody",
+      "lane": 3,
+      "duration": 0.979
+    },
+    {
+      "time": 85.851,
+      "type": "bass",
+      "lane": 0
+    },
+    {
+      "time": 85.92,
+      "type": "light",
+      "lane": 1
+    },
+    {
+      "time": 86.056,
+      "type": "bass",
+      "lane": 0
+    },
+    {
+      "time": 86.124,
+      "type": "vocal",
+      "lane": 2,
+      "duration": 2.351
+    },
+    {
+      "time": 86.192,
+      "type": "bass",
+      "lane": 0
+    },
+    {
+      "time": 86.69,
+      "type": "light",
+      "lane": 1
+    },
+    {
+      "time": 87.131,
+      "type": "bass",
+      "lane": 0
+    },
+    {
+      "time": 87.279,
+      "type": "light",
+      "lane": 1
+    },
+    {
+      "time": 87.353,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 87.422,
+      "type": "light",
+      "lane": 1
+    },
+    {
+      "time": 87.49,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 87.763,
+      "type": "bass",
+      "lane": 0
+    },
+    {
+      "time": 87.831,
+      "type": "light",
+      "lane": 1
+    },
+    {
+      "time": 87.899,
+      "type": "bass",
+      "lane": 0
+    },
+    {
+      "time": 87.97,
+      "type": "light",
+      "lane": 1
+    },
+    {
+      "time": 88.041,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 88.397,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 88.604,
+      "type": "melody",
+      "lane": 3
+    },
+    {
+      "time": 88.673,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 88.877,
+      "type": "vocal",
+      "lane": 2,
+      "duration": 2.597
+    },
+    {
+      "time": 88.945,
+      "type": "light",
+      "lane": 1
+    },
+    {
+      "time": 89.083,
+      "type": "bass",
+      "lane": 0
+    },
+    {
+      "time": 89.223,
+      "type": "bass",
+      "lane": 0
+    },
+    {
+      "time": 89.362,
+      "type": "melody",
+      "lane": 3,
+      "duration": 2.598
+    },
+    {
+      "time": 89.501,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 89.644,
+      "type": "bass",
+      "lane": 0
+    },
+    {
+      "time": 89.789,
+      "type": "bass",
+      "lane": 0
+    },
+    {
+      "time": 89.861,
+      "type": "light",
+      "lane": 1
+    },
+    {
+      "time": 90.006,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 90.151,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 90.291,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 90.43,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 90.709,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 90.845,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 90.913,
+      "type": "light",
+      "lane": 1
+    },
+    {
+      "time": 90.982,
+      "type": "bass",
+      "lane": 0
+    },
+    {
+      "time": 91.186,
+      "type": "bass",
+      "lane": 0
+    },
+    {
+      "time": 91.371,
+      "type": "bass",
+      "lane": 0
+    },
+    {
+      "time": 91.603,
+      "type": "bass",
+      "lane": 0
+    },
+    {
+      "time": 91.781,
+      "type": "bass",
+      "lane": 0
+    },
+    {
+      "time": 91.968,
+      "type": "light",
+      "lane": 1
+    },
+    {
+      "time": 92.031,
+      "type": "vocal",
+      "lane": 2,
+      "duration": 2.45
+    },
+    {
+      "time": 92.093,
+      "type": "bass",
+      "lane": 0
+    },
+    {
+      "time": 92.218,
+      "type": "bass",
+      "lane": 0
+    },
+    {
+      "time": 92.285,
+      "type": "light",
+      "lane": 1
+    },
+    {
+      "time": 92.418,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 92.552,
+      "type": "bass",
+      "lane": 0
+    },
+    {
+      "time": 92.685,
+      "type": "light",
+      "lane": 1
+    },
+    {
+      "time": 92.871,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 92.99,
+      "type": "bass",
+      "lane": 0
+    },
+    {
+      "time": 93.109,
+      "type": "bass",
+      "lane": 0
+    },
+    {
+      "time": 93.292,
+      "type": "bass",
+      "lane": 0
+    },
+    {
+      "time": 93.42,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 93.547,
+      "type": "bass",
+      "lane": 0
+    },
+    {
+      "time": 93.804,
+      "type": "bass",
+      "lane": 0
+    },
+    {
+      "time": 93.87,
+      "type": "light",
+      "lane": 1
+    },
+    {
+      "time": 93.935,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 94.0,
+      "type": "light",
+      "lane": 1
+    },
+    {
+      "time": 94.065,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 94.196,
+      "type": "bass",
+      "lane": 0
+    },
+    {
+      "time": 94.378,
+      "type": "bass",
+      "lane": 0
+    },
+    {
+      "time": 94.494,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 94.61,
+      "type": "bass",
+      "lane": 0
+    },
+    {
+      "time": 94.851,
+      "type": "bass",
+      "lane": 0
+    },
+    {
+      "time": 94.913,
+      "type": "light",
+      "lane": 1
+    },
+    {
+      "time": 94.975,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 95.038,
+      "type": "vocal",
+      "lane": 2,
+      "duration": 2.404
+    },
+    {
+      "time": 95.1,
+      "type": "bass",
+      "lane": 0
+    },
+    {
+      "time": 95.492,
+      "type": "light",
+      "lane": 1
+    },
+    {
+      "time": 95.559,
+      "type": "bass",
+      "lane": 0
+    },
+    {
+      "time": 95.692,
+      "type": "light",
+      "lane": 1
+    },
+    {
+      "time": 95.898,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 96.038,
+      "type": "bass",
+      "lane": 0
+    },
+    {
+      "time": 96.247,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 96.456,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 98.203,
+      "type": "vocal",
+      "lane": 2
+    },
+    {
+      "time": 98.505,
+      "type": "vocal",
+      "lane": 2,
+      "duration": 0.895
+    },
+    {
+      "time": 99.453,
+      "type": "vocal",
+      "lane": 2,
+      "duration": 1.034
+    },
+    {
+      "time": 100.415,
+      "type": "bass",
+      "lane": 0
+    },
+    {
+      "time": 100.554,
+      "type": "bass",
+      "lane": 0
+    },
+    {
+      "time": 101.046,
+      "type": "bass",
+      "lane": 0
+    },
+    {
+      "time": 101.12,
+      "type": "vocal",
+      "lane": 2
+    },
+    {
+      "time": 101.342,
+      "type": "vocal",
+      "lane": 2
+    },
+    {
+      "time": 101.564,
+      "type": "vocal",
+      "lane": 2,
+      "duration": 2.259
+    },
+    {
+      "time": 101.631,
+      "type": "bass",
+      "lane": 0
+    },
+    {
+      "time": 101.764,
+      "type": "bass",
+      "lane": 0
+    },
+    {
+      "time": 102.461,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 102.679,
+      "type": "bass",
+      "lane": 0
+    },
+    {
+      "time": 102.821,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 103.176,
+      "type": "bass",
+      "lane": 0
+    },
+    {
+      "time": 103.248,
+      "type": "melody",
+      "lane": 3,
+      "duration": 2.592
+    },
+    {
+      "time": 103.319,
+      "type": "bass",
+      "lane": 0
+    },
+    {
+      "time": 103.674,
+      "type": "bass",
+      "lane": 0
+    },
+    {
+      "time": 103.956,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 104.095,
+      "type": "vocal",
+      "lane": 2,
+      "duration": 1.242
+    },
+    {
+      "time": 104.304,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 104.451,
+      "type": "bass",
+      "lane": 0
+    },
+    {
+      "time": 104.604,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 104.681,
+      "type": "light",
+      "lane": 1
+    },
+    {
+      "time": 104.758,
+      "type": "bass",
+      "lane": 0
+    },
+    {
+      "time": 104.989,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 105.053,
+      "type": "light",
+      "lane": 1
+    },
+    {
+      "time": 105.244,
+      "type": "bass",
+      "lane": 0
+    },
+    {
+      "time": 105.372,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 105.436,
+      "type": "vocal",
+      "lane": 2,
+      "duration": 1.877
+    },
+    {
+      "time": 105.779,
+      "type": "bass",
+      "lane": 0
+    },
+    {
+      "time": 106.176,
+      "type": "light",
+      "lane": 1
+    },
+    {
+      "time": 106.236,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 106.355,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 106.414,
+      "type": "light",
+      "lane": 1
+    },
+    {
+      "time": 106.969,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 107.273,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 107.353,
+      "type": "vocal",
+      "lane": 2
+    },
+    {
+      "time": 107.513,
+      "type": "vocal",
+      "lane": 2
+    },
+    {
+      "time": 107.672,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 107.752,
+      "type": "vocal",
+      "lane": 2,
+      "duration": 1.346
+    },
+    {
+      "time": 107.845,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 108.031,
+      "type": "light",
+      "lane": 1
+    },
+    {
+      "time": 108.309,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 108.495,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 108.687,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 108.974,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 109.07,
+      "type": "melody",
+      "lane": 3
+    },
+    {
+      "time": 109.166,
+      "type": "light",
+      "lane": 1
+    },
+    {
+      "time": 109.45,
+      "type": "melody",
+      "lane": 3,
+      "duration": 1.79
+    },
+    {
+      "time": 109.827,
+      "type": "vocal",
+      "lane": 2,
+      "duration": 1.338
+    },
+    {
+      "time": 109.922,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 110.295,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 110.666,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 110.852,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 111.131,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 111.316,
+      "type": "melody",
+      "lane": 3,
+      "duration": 2.564
+    },
+    {
+      "time": 111.409,
+      "type": "vocal",
+      "lane": 2,
+      "duration": 1.574
+    },
+    {
+      "time": 111.88,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 111.974,
+      "type": "light",
+      "lane": 1
+    },
+    {
+      "time": 112.068,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 112.353,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 112.927,
+      "type": "light",
+      "lane": 1
+    },
+    {
+      "time": 113.023,
+      "type": "vocal",
+      "lane": 2
+    },
+    {
+      "time": 113.206,
+      "type": "vocal",
+      "lane": 2,
+      "duration": 1.266
+    },
+    {
+      "time": 113.48,
+      "type": "light",
+      "lane": 1
+    },
+    {
+      "time": 113.663,
+      "type": "light",
+      "lane": 1
+    },
+    {
+      "time": 114.039,
+      "type": "light",
+      "lane": 1
+    },
+    {
+      "time": 114.11,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 114.323,
+      "type": "melody",
+      "lane": 3
+    },
+    {
+      "time": 114.466,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 114.537,
+      "type": "vocal",
+      "lane": 2,
+      "duration": 1.234
+    },
+    {
+      "time": 114.679,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 114.75,
+      "type": "light",
+      "lane": 1
+    },
+    {
+      "time": 114.892,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 115.037,
+      "type": "melody",
+      "lane": 3,
+      "duration": 1.963
+    },
+    {
+      "time": 115.183,
+      "type": "light",
+      "lane": 1
+    },
+    {
+      "time": 115.943,
+      "type": "light",
+      "lane": 1
+    },
+    {
+      "time": 116.021,
+      "type": "vocal",
+      "lane": 2,
+      "duration": 2.319
+    },
+    {
+      "time": 116.339,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 116.659,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 116.904,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 116.959,
+      "type": "light",
+      "lane": 1
+    },
+    {
+      "time": 117.014,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 117.069,
+      "type": "melody",
+      "lane": 3,
+      "duration": 0.992
+    },
+    {
+      "time": 117.441,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 118.19,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 118.355,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 118.642,
+      "type": "vocal",
+      "lane": 2
+    },
+    {
+      "time": 118.738,
+      "type": "melody",
+      "lane": 3,
+      "duration": 1.416
+    },
+    {
+      "time": 118.834,
+      "type": "vocal",
+      "lane": 2
+    },
+    {
+      "time": 118.93,
+      "type": "light",
+      "lane": 1
+    },
+    {
+      "time": 119.115,
+      "type": "vocal",
+      "lane": 2
+    },
+    {
+      "time": 119.295,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 119.475,
+      "type": "vocal",
+      "lane": 2
+    },
+    {
+      "time": 119.655,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 119.745,
+      "type": "vocal",
+      "lane": 2
+    },
+    {
+      "time": 119.84,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 120.123,
+      "type": "vocal",
+      "lane": 2
+    },
+    {
+      "time": 120.217,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 120.311,
+      "type": "vocal",
+      "lane": 2
+    },
+    {
+      "time": 120.406,
+      "type": "light",
+      "lane": 1
+    },
+    {
+      "time": 120.5,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 120.689,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 120.877,
+      "type": "melody",
+      "lane": 3
+    },
+    {
+      "time": 121.16,
+      "type": "vocal",
+      "lane": 2,
+      "duration": 1.925
+    },
+    {
+      "time": 121.255,
+      "type": "light",
+      "lane": 1
+    },
+    {
+      "time": 121.802,
+      "type": "melody",
+      "lane": 3,
+      "duration": 1.398
+    },
+    {
+      "time": 121.921,
+      "type": "light",
+      "lane": 1
+    },
+    {
+      "time": 122.218,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 122.686,
+      "type": "light",
+      "lane": 1
+    },
+    {
+      "time": 123.148,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 123.205,
+      "type": "vocal",
+      "lane": 2,
+      "duration": 2.811
+    },
+    {
+      "time": 123.27,
+      "type": "melody",
+      "lane": 3,
+      "duration": 1.011
+    },
+    {
+      "time": 123.466,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 124.195,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 124.337,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 124.488,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 124.954,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 125.722,
+      "type": "light",
+      "lane": 1
+    },
+    {
+      "time": 125.87,
+      "type": "light",
+      "lane": 1
+    },
+    {
+      "time": 125.944,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 126.092,
+      "type": "light",
+      "lane": 1
+    },
+    {
+      "time": 126.232,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 126.299,
+      "type": "vocal",
+      "lane": 2,
+      "duration": 2.802
+    },
+    {
+      "time": 126.433,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 126.633,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 126.769,
+      "type": "light",
+      "lane": 1
+    },
+    {
+      "time": 126.909,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 127.187,
+      "type": "light",
+      "lane": 1
+    },
+    {
+      "time": 127.971,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 128.419,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 128.563,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 129.086,
+      "type": "melody",
+      "lane": 3,
+      "duration": 2.594
+    },
+    {
+      "time": 129.141,
+      "type": "vocal",
+      "lane": 2,
+      "duration": 2.617
+    },
+    {
+      "time": 129.457,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 129.718,
+      "type": "light",
+      "lane": 1
+    },
+    {
+      "time": 129.785,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 130.186,
+      "type": "light",
+      "lane": 1
+    },
+    {
+      "time": 130.252,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 130.914,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 131.675,
+      "type": "light",
+      "lane": 1
+    },
+    {
+      "time": 131.879,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 131.947,
+      "type": "vocal",
+      "lane": 2
+    },
+    {
+      "time": 132.087,
+      "type": "light",
+      "lane": 1
+    },
+    {
+      "time": 132.156,
+      "type": "vocal",
+      "lane": 2,
+      "duration": 1.04
+    },
+    {
+      "time": 132.226,
+      "type": "light",
+      "lane": 1
+    },
+    {
+      "time": 132.296,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 132.435,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 132.505,
+      "type": "melody",
+      "lane": 3
+    },
+    {
+      "time": 132.693,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 133.165,
+      "type": "light",
+      "lane": 1
+    },
+    {
+      "time": 133.259,
+      "type": "melody",
+      "lane": 3
+    },
+    {
+      "time": 133.642,
+      "type": "melody",
+      "lane": 3
+    },
+    {
+      "time": 133.93,
+      "type": "light",
+      "lane": 1
+    },
+    {
+      "time": 134.026,
+      "type": "vocal",
+      "lane": 2,
+      "duration": 2.726
+    },
+    {
+      "time": 134.117,
+      "type": "light",
+      "lane": 1
+    },
+    {
+      "time": 134.3,
+      "type": "melody",
+      "lane": 3,
+      "duration": 2.58
+    },
+    {
+      "time": 134.85,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 135.129,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 135.407,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 135.722,
+      "type": "light",
+      "lane": 1
+    },
+    {
+      "time": 135.796,
+      "type": "bass",
+      "lane": 0
+    },
+    {
+      "time": 136.018,
+      "type": "light",
+      "lane": 1
+    },
+    {
+      "time": 136.092,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 136.234,
+      "type": "light",
+      "lane": 1
+    },
+    {
+      "time": 136.377,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 136.519,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 136.661,
+      "type": "bass",
+      "lane": 0
+    },
+    {
+      "time": 136.792,
+      "type": "vocal",
+      "lane": 2,
+      "duration": 2.717
+    },
+    {
+      "time": 136.922,
+      "type": "light",
+      "lane": 1
+    },
+    {
+      "time": 136.988,
+      "type": "bass",
+      "lane": 0
+    },
+    {
+      "time": 137.183,
+      "type": "bass",
+      "lane": 0
+    },
+    {
+      "time": 137.329,
+      "type": "bass",
+      "lane": 0
+    },
+    {
+      "time": 137.474,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 137.691,
+      "type": "light",
+      "lane": 1
+    },
+    {
+      "time": 137.921,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 138.077,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 138.234,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 138.391,
+      "type": "bass",
+      "lane": 0
+    },
+    {
+      "time": 138.5,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 138.609,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 138.826,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 138.935,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 139.044,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 139.153,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 139.262,
+      "type": "bass",
+      "lane": 0
+    },
+    {
+      "time": 139.453,
+      "type": "bass",
+      "lane": 0
+    },
+    {
+      "time": 139.549,
+      "type": "vocal",
+      "lane": 2
+    },
+    {
+      "time": 139.645,
+      "type": "bass",
+      "lane": 0
+    },
+    {
+      "time": 139.932,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 140.028,
+      "type": "vocal",
+      "lane": 2,
+      "duration": 1.416
+    },
+    {
+      "time": 140.302,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 140.485,
+      "type": "bass",
+      "lane": 0
+    },
+    {
+      "time": 140.668,
+      "type": "bass",
+      "lane": 0
+    },
+    {
+      "time": 140.945,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 141.131,
+      "type": "melody",
+      "lane": 3,
+      "duration": 1.349
+    },
+    {
+      "time": 141.41,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 141.691,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 141.785,
+      "type": "light",
+      "lane": 1
+    },
+    {
+      "time": 141.974,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 142.163,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 142.379,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 142.562,
+      "type": "melody",
+      "lane": 3,
+      "duration": 2.598
+    },
+    {
+      "time": 142.623,
+      "type": "bass",
+      "lane": 0
+    },
+    {
+      "time": 142.806,
+      "type": "bass",
+      "lane": 0
+    },
+    {
+      "time": 142.867,
+      "type": "vocal",
+      "lane": 2,
+      "duration": 2.69
+    },
+    {
+      "time": 142.928,
+      "type": "light",
+      "lane": 1
+    },
+    {
+      "time": 143.232,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 143.689,
+      "type": "light",
+      "lane": 1
+    },
+    {
+      "time": 143.874,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 144.052,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 144.296,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 144.557,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 144.817,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 144.945,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 145.136,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 145.409,
+      "type": "bass",
+      "lane": 0
+    },
+    {
+      "time": 145.845,
+      "type": "vocal",
+      "lane": 2,
+      "duration": 2.591
+    },
+    {
+      "time": 145.911,
+      "type": "light",
+      "lane": 1
+    },
+    {
+      "time": 145.978,
+      "type": "melody",
+      "lane": 3,
+      "duration": 2.542
+    },
+    {
+      "time": 146.312,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 146.588,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 146.866,
+      "type": "light",
+      "lane": 1
+    },
+    {
+      "time": 146.936,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 147.078,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 147.22,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 147.434,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 147.789,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 148.003,
+      "type": "light",
+      "lane": 1
+    },
+    {
+      "time": 148.074,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 148.358,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 148.5,
+      "type": "light",
+      "lane": 1
+    },
+    {
+      "time": 148.571,
+      "type": "melody",
+      "lane": 3,
+      "duration": 2.589
+    },
+    {
+      "time": 148.643,
+      "type": "vocal",
+      "lane": 2,
+      "duration": 2.248
+    },
+    {
+      "time": 148.933,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 149.223,
+      "type": "bass",
+      "lane": 0
+    },
+    {
+      "time": 149.624,
+      "type": "bass",
+      "lane": 0
+    },
+    {
+      "time": 149.69,
+      "type": "light",
+      "lane": 1
+    },
+    {
+      "time": 149.879,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 150.062,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 150.245,
+      "type": "bass",
+      "lane": 0
+    },
+    {
+      "time": 150.367,
+      "type": "light",
+      "lane": 1
+    },
+    {
+      "time": 150.428,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 150.61,
+      "type": "light",
+      "lane": 1
+    },
+    {
+      "time": 150.798,
+      "type": "light",
+      "lane": 1
+    },
+    {
+      "time": 150.928,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 151.059,
+      "type": "bass",
+      "lane": 0
+    },
+    {
+      "time": 151.189,
+      "type": "bass",
+      "lane": 0
+    },
+    {
+      "time": 151.377,
+      "type": "vocal",
+      "lane": 2
+    },
+    {
+      "time": 151.438,
+      "type": "bass",
+      "lane": 0
+    },
+    {
+      "time": 151.56,
+      "type": "vocal",
+      "lane": 2
+    },
+    {
+      "time": 151.62,
+      "type": "melody",
+      "lane": 3
+    },
+    {
+      "time": 151.742,
+      "type": "bass",
+      "lane": 0
+    },
+    {
+      "time": 151.925,
+      "type": "light",
+      "lane": 1
+    },
+    {
+      "time": 151.986,
+      "type": "vocal",
+      "lane": 2
+    },
+    {
+      "time": 152.297,
+      "type": "bass",
+      "lane": 0
+    },
+    {
+      "time": 152.364,
+      "type": "melody",
+      "lane": 3,
+      "duration": 2.196
+    },
+    {
+      "time": 152.43,
+      "type": "vocal",
+      "lane": 2
+    },
+    {
+      "time": 152.564,
+      "type": "vocal",
+      "lane": 2,
+      "duration": 1.54
+    },
+    {
+      "time": 152.631,
+      "type": "bass",
+      "lane": 0
+    },
+    {
+      "time": 152.697,
+      "type": "light",
+      "lane": 1
+    },
+    {
+      "time": 152.857,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 153.043,
+      "type": "bass",
+      "lane": 0
+    },
+    {
+      "time": 153.228,
+      "type": "bass",
+      "lane": 0
+    },
+    {
+      "time": 153.414,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 153.696,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 153.79,
+      "type": "light",
+      "lane": 1
+    },
+    {
+      "time": 153.979,
+      "type": "light",
+      "lane": 1
+    },
+    {
+      "time": 154.073,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 154.167,
+      "type": "light",
+      "lane": 1
+    },
+    {
+      "time": 154.333,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 154.475,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 154.617,
+      "type": "melody",
+      "lane": 3,
+      "duration": 1.223
+    },
+    {
+      "time": 154.688,
+      "type": "vocal",
+      "lane": 2,
+      "duration": 2.058
+    },
+    {
+      "time": 154.831,
+      "type": "bass",
+      "lane": 0
+    },
+    {
+      "time": 154.97,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 155.179,
+      "type": "bass",
+      "lane": 0
+    },
+    {
+      "time": 155.318,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 155.53,
+      "type": "bass",
+      "lane": 0
+    },
+    {
+      "time": 155.672,
+      "type": "light",
+      "lane": 1
+    },
+    {
+      "time": 155.886,
+      "type": "light",
+      "lane": 1
+    },
+    {
+      "time": 155.957,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 156.099,
+      "type": "light",
+      "lane": 1
+    },
+    {
+      "time": 156.455,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 156.739,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 156.81,
+      "type": "light",
+      "lane": 1
+    },
+    {
+      "time": 157.023,
+      "type": "bass",
+      "lane": 0
+    },
+    {
+      "time": 157.237,
+      "type": "light",
+      "lane": 1
+    },
+    {
+      "time": 157.308,
+      "type": "bass",
+      "lane": 0
+    },
+    {
+      "time": 157.592,
+      "type": "bass",
+      "lane": 0
+    },
+    {
+      "time": 157.663,
+      "type": "melody",
+      "lane": 3
+    },
+    {
+      "time": 157.925,
+      "type": "bass",
+      "lane": 0
+    },
+    {
+      "time": 157.99,
+      "type": "melody",
+      "lane": 3
+    },
+    {
+      "time": 158.055,
+      "type": "bass",
+      "lane": 0
+    },
+    {
+      "time": 158.121,
+      "type": "vocal",
+      "lane": 2,
+      "duration": 1.588
+    },
+    {
+      "time": 158.186,
+      "type": "bass",
+      "lane": 0
+    },
+    {
+      "time": 158.328,
+      "type": "bass",
+      "lane": 0
+    },
+    {
+      "time": 158.541,
+      "type": "bass",
+      "lane": 0
+    },
+    {
+      "time": 158.684,
+      "type": "bass",
+      "lane": 0
+    },
+    {
+      "time": 158.755,
+      "type": "melody",
+      "lane": 3,
+      "duration": 1.805
+    },
+    {
+      "time": 158.977,
+      "type": "bass",
+      "lane": 0
+    },
+    {
+      "time": 159.125,
+      "type": "bass",
+      "lane": 0
+    },
+    {
+      "time": 159.418,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 159.631,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 159.774,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 159.916,
+      "type": "bass",
+      "lane": 0
+    },
+    {
+      "time": 159.985,
+      "type": "light",
+      "lane": 1
+    },
+    {
+      "time": 160.194,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 160.264,
+      "type": "vocal",
+      "lane": 2,
+      "duration": 2.599
+    },
+    {
+      "time": 160.334,
+      "type": "bass",
+      "lane": 0
+    },
+    {
+      "time": 160.473,
+      "type": "bass",
+      "lane": 0
+    },
+    {
+      "time": 160.612,
+      "type": "melody",
+      "lane": 3,
+      "duration": 2.588
+    },
+    {
+      "time": 160.682,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 160.821,
+      "type": "bass",
+      "lane": 0
+    },
+    {
+      "time": 160.961,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 161.099,
+      "type": "bass",
+      "lane": 0
+    },
+    {
+      "time": 161.235,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 161.508,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 161.647,
+      "type": "bass",
+      "lane": 0
+    },
+    {
+      "time": 161.789,
+      "type": "bass",
+      "lane": 0
+    },
+    {
+      "time": 162.074,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 162.287,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 162.429,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 162.714,
+      "type": "bass",
+      "lane": 0
+    },
+    {
+      "time": 162.847,
+      "type": "bass",
+      "lane": 0
+    },
+    {
+      "time": 163.114,
+      "type": "bass",
+      "lane": 0
+    },
+    {
+      "time": 163.181,
+      "type": "vocal",
+      "lane": 2,
+      "duration": 2.708
+    },
+    {
+      "time": 163.361,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 163.474,
+      "type": "bass",
+      "lane": 0
+    },
+    {
+      "time": 163.587,
+      "type": "bass",
+      "lane": 0
+    },
+    {
+      "time": 163.765,
+      "type": "bass",
+      "lane": 0
+    },
+    {
+      "time": 163.956,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 164.084,
+      "type": "bass",
+      "lane": 0
+    },
+    {
+      "time": 164.348,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 164.484,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 164.689,
+      "type": "bass",
+      "lane": 0
+    },
+    {
+      "time": 164.757,
+      "type": "melody",
+      "lane": 3,
+      "duration": 1.803
+    },
+    {
+      "time": 164.873,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 164.989,
+      "type": "bass",
+      "lane": 0
+    },
+    {
+      "time": 165.164,
+      "type": "bass",
+      "lane": 0
+    },
+    {
+      "time": 165.285,
+      "type": "bass",
+      "lane": 0
+    },
+    {
+      "time": 165.413,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 165.605,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 165.732,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 165.863,
+      "type": "bass",
+      "lane": 0
+    },
+    {
+      "time": 165.994,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 166.19,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 166.255,
+      "type": "vocal",
+      "lane": 2
+    },
+    {
+      "time": 166.444,
+      "type": "bass",
+      "lane": 0
+    },
+    {
+      "time": 166.632,
+      "type": "melody",
+      "lane": 3,
+      "duration": 2.568
+    },
+    {
+      "time": 166.727,
+      "type": "bass",
+      "lane": 0
+    },
+    {
+      "time": 166.915,
+      "type": "bass",
+      "lane": 0
+    },
+    {
+      "time": 167.01,
+      "type": "vocal",
+      "lane": 2,
+      "duration": 1.286
+    },
+    {
+      "time": 167.081,
+      "type": "bass",
+      "lane": 0
+    },
+    {
+      "time": 167.294,
+      "type": "bass",
+      "lane": 0
+    },
+    {
+      "time": 167.507,
+      "type": "bass",
+      "lane": 0
+    },
+    {
+      "time": 167.721,
+      "type": "light",
+      "lane": 1
+    },
+    {
+      "time": 167.863,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 168.005,
+      "type": "bass",
+      "lane": 0
+    },
+    {
+      "time": 168.147,
+      "type": "bass",
+      "lane": 0
+    },
+    {
+      "time": 168.287,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 168.426,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 168.496,
+      "type": "light",
+      "lane": 1
+    },
+    {
+      "time": 168.774,
+      "type": "bass",
+      "lane": 0
+    },
+    {
+      "time": 168.844,
+      "type": "light",
+      "lane": 1
+    },
+    {
+      "time": 168.983,
+      "type": "bass",
+      "lane": 0
+    },
+    {
+      "time": 169.123,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 169.192,
+      "type": "light",
+      "lane": 1
+    },
+    {
+      "time": 169.262,
+      "type": "vocal",
+      "lane": 2
+    },
+    {
+      "time": 169.395,
+      "type": "bass",
+      "lane": 0
+    },
+    {
+      "time": 169.596,
+      "type": "melody",
+      "lane": 3
+    },
+    {
+      "time": 169.796,
+      "type": "bass",
+      "lane": 0
+    },
+    {
+      "time": 169.941,
+      "type": "light",
+      "lane": 1
+    },
+    {
+      "time": 170.014,
+      "type": "bass",
+      "lane": 0
+    },
+    {
+      "time": 170.159,
+      "type": "vocal",
+      "lane": 2,
+      "duration": 1.564
+    },
+    {
+      "time": 170.231,
+      "type": "bass",
+      "lane": 0
+    },
+    {
+      "time": 170.304,
+      "type": "melody",
+      "lane": 3
+    },
+    {
+      "time": 170.448,
+      "type": "bass",
+      "lane": 0
+    },
+    {
+      "time": 170.732,
+      "type": "bass",
+      "lane": 0
+    },
+    {
+      "time": 170.803,
+      "type": "melody",
+      "lane": 3,
+      "duration": 1.197
+    },
+    {
+      "time": 171.015,
+      "type": "bass",
+      "lane": 0
+    },
+    {
+      "time": 171.085,
+      "type": "light",
+      "lane": 1
+    },
+    {
+      "time": 171.154,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 171.294,
+      "type": "bass",
+      "lane": 0
+    },
+    {
+      "time": 171.433,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 171.645,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 171.787,
+      "type": "light",
+      "lane": 1
+    },
+    {
+      "time": 171.858,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 172.0,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 172.071,
+      "type": "melody",
+      "lane": 3
+    },
+    {
+      "time": 172.217,
+      "type": "bass",
+      "lane": 0
+    },
+    {
+      "time": 172.289,
+      "type": "vocal",
+      "lane": 2,
+      "duration": 1.686
+    },
+    {
+      "time": 172.362,
+      "type": "light",
+      "lane": 1
+    },
+    {
+      "time": 172.434,
+      "type": "bass",
+      "lane": 0
+    },
+    {
+      "time": 172.579,
+      "type": "melody",
+      "lane": 3,
+      "duration": 1.181
+    },
+    {
+      "time": 172.722,
+      "type": "bass",
+      "lane": 0
+    },
+    {
+      "time": 172.931,
+      "type": "light",
+      "lane": 1
+    },
+    {
+      "time": 173.07,
+      "type": "bass",
+      "lane": 0
+    },
+    {
+      "time": 173.209,
+      "type": "bass",
+      "lane": 0
+    },
+    {
+      "time": 173.482,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 173.687,
+      "type": "light",
+      "lane": 1
+    },
+    {
+      "time": 173.813,
+      "type": "melody",
+      "lane": 3
+    },
+    {
+      "time": 173.871,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 173.929,
+      "type": "melody",
+      "lane": 3,
+      "duration": 2.591
+    },
+    {
+      "time": 174.103,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 174.283,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 174.475,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 174.539,
+      "type": "vocal",
+      "lane": 2,
+      "duration": 0.868
+    },
+    {
+      "time": 174.602,
+      "type": "bass",
+      "lane": 0
+    },
+    {
+      "time": 174.795,
+      "type": "light",
+      "lane": 1
+    },
+    {
+      "time": 174.926,
+      "type": "bass",
+      "lane": 0
+    },
+    {
+      "time": 175.122,
+      "type": "bass",
+      "lane": 0
+    },
+    {
+      "time": 175.422,
+      "type": "bass",
+      "lane": 0
+    },
+    {
+      "time": 175.536,
+      "type": "bass",
+      "lane": 0
+    },
+    {
+      "time": 175.897,
+      "type": "bass",
+      "lane": 0
+    },
+    {
+      "time": 175.961,
+      "type": "light",
+      "lane": 1
+    },
+    {
+      "time": 176.025,
+      "type": "vocal",
+      "lane": 2,
+      "duration": 2.455
+    },
+    {
+      "time": 176.353,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 176.557,
+      "type": "bass",
+      "lane": 0
+    },
+    {
+      "time": 176.694,
+      "type": "light",
+      "lane": 1
+    },
+    {
+      "time": 176.762,
+      "type": "bass",
+      "lane": 0
+    },
+    {
+      "time": 176.884,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 177.006,
+      "type": "light",
+      "lane": 1
+    },
+    {
+      "time": 177.067,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 177.189,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 177.432,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 177.737,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 177.802,
+      "type": "light",
+      "lane": 1
+    },
+    {
+      "time": 177.868,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 177.998,
+      "type": "light",
+      "lane": 1
+    },
+    {
+      "time": 178.064,
+      "type": "bass",
+      "lane": 0
+    },
+    {
+      "time": 178.194,
+      "type": "light",
+      "lane": 1
+    },
+    {
+      "time": 178.448,
+      "type": "bass",
+      "lane": 0
+    },
+    {
+      "time": 178.543,
+      "type": "melody",
+      "lane": 3,
+      "duration": 2.577
+    },
+    {
+      "time": 178.731,
+      "type": "bass",
+      "lane": 0
+    },
+    {
+      "time": 178.92,
+      "type": "light",
+      "lane": 1
+    },
+    {
+      "time": 179.014,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 179.2,
+      "type": "vocal",
+      "lane": 2,
+      "duration": 2.275
+    },
+    {
+      "time": 179.293,
+      "type": "bass",
+      "lane": 0
+    },
+    {
+      "time": 179.572,
+      "type": "bass",
+      "lane": 0
+    },
+    {
+      "time": 179.664,
+      "type": "light",
+      "lane": 1
+    },
+    {
+      "time": 179.85,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 180.129,
+      "type": "light",
+      "lane": 1
+    },
+    {
+      "time": 180.315,
+      "type": "bass",
+      "lane": 0
+    },
+    {
+      "time": 180.407,
+      "type": "light",
+      "lane": 1
+    },
+    {
+      "time": 180.5,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 180.689,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 180.783,
+      "type": "light",
+      "lane": 1
+    },
+    {
+      "time": 181.915,
+      "type": "light",
+      "lane": 1
+    },
+    {
+      "time": 182.01,
+      "type": "melody",
+      "lane": 3,
+      "duration": 1.81
+    },
+    {
+      "time": 182.284,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 182.837,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 182.933,
+      "type": "light",
+      "lane": 1
+    },
+    {
+      "time": 183.124,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 183.412,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 183.972,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 184.25,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 184.52,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 184.88,
+      "type": "vocal",
+      "lane": 2,
+      "duration": 2.4
+    },
+    {
+      "time": 184.97,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 185.365,
+      "type": "melody",
+      "lane": 3,
+      "duration": 0.986
+    },
+    {
+      "time": 185.853,
+      "type": "light",
+      "lane": 1
+    },
+    {
+      "time": 185.945,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 186.41,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 186.781,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 187.153,
+      "type": "light",
+      "lane": 1
+    },
+    {
+      "time": 187.906,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 188.279,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 188.465,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 188.743,
+      "type": "light",
+      "lane": 1
+    },
+    {
+      "time": 188.838,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 189.026,
+      "type": "melody",
+      "lane": 3
+    },
+    {
+      "time": 189.121,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 189.215,
+      "type": "melody",
+      "lane": 3,
+      "duration": 0.905
+    },
+    {
+      "time": 189.404,
+      "type": "light",
+      "lane": 1
+    },
+    {
+      "time": 189.498,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 189.687,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 189.875,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 189.97,
+      "type": "light",
+      "lane": 1
+    },
+    {
+      "time": 190.158,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 190.253,
+      "type": "light",
+      "lane": 1
+    },
+    {
+      "time": 190.343,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 190.433,
+      "type": "light",
+      "lane": 1
+    },
+    {
+      "time": 190.883,
+      "type": "vocal",
+      "lane": 2,
+      "duration": 1.936
+    },
+    {
+      "time": 190.973,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 191.167,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 191.75,
+      "type": "light",
+      "lane": 1
+    },
+    {
+      "time": 191.845,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 192.128,
+      "type": "light",
+      "lane": 1
+    },
+    {
+      "time": 192.316,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 192.505,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 192.694,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 192.977,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 193.165,
+      "type": "light",
+      "lane": 1
+    },
+    {
+      "time": 193.91,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 194.003,
+      "type": "melody",
+      "lane": 3,
+      "duration": 1.439
+    },
+    {
+      "time": 194.097,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 194.286,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 194.474,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 194.85,
+      "type": "light",
+      "lane": 1
+    },
+    {
+      "time": 194.943,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 195.408,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 195.595,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 195.972,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 196.255,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 196.447,
+      "type": "light",
+      "lane": 1
+    },
+    {
+      "time": 196.926,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 197.021,
+      "type": "vocal",
+      "lane": 2,
+      "duration": 1.602
+    },
+    {
+      "time": 197.204,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 197.296,
+      "type": "melody",
+      "lane": 3
+    },
+    {
+      "time": 197.478,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 197.846,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 198.031,
+      "type": "melody",
+      "lane": 3,
+      "duration": 1.889
+    },
+    {
+      "time": 198.124,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 198.31,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 198.496,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 198.684,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 198.779,
+      "type": "light",
+      "lane": 1
+    },
+    {
+      "time": 198.967,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 199.25,
+      "type": "vocal",
+      "lane": 2,
+      "duration": 1.63
+    },
+    {
+      "time": 199.911,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 200.005,
+      "type": "melody",
+      "lane": 3
+    },
+    {
+      "time": 200.099,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 200.288,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 200.477,
+      "type": "melody",
+      "lane": 3,
+      "duration": 2.563
+    },
+    {
+      "time": 200.665,
+      "type": "light",
+      "lane": 1
+    },
+    {
+      "time": 200.853,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 200.945,
+      "type": "vocal",
+      "lane": 2
+    },
+    {
+      "time": 201.038,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 201.131,
+      "type": "vocal",
+      "lane": 2
+    },
+    {
+      "time": 201.224,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 201.41,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 201.597,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 201.786,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 201.974,
+      "type": "light",
+      "lane": 1
+    },
+    {
+      "time": 202.069,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 202.257,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 202.908,
+      "type": "light",
+      "lane": 1
+    },
+    {
+      "time": 203.0,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 203.283,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 203.566,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 203.755,
+      "type": "melody",
+      "lane": 3,
+      "duration": 2.565
+    },
+    {
+      "time": 203.848,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 204.405,
+      "type": "vocal",
+      "lane": 2,
+      "duration": 1.515
+    },
+    {
+      "time": 204.498,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 204.62,
+      "type": "light",
+      "lane": 1
+    },
+    {
+      "time": 204.681,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 205.105,
+      "type": "bass",
+      "lane": 0
+    },
+    {
+      "time": 205.523,
+      "type": "bass",
+      "lane": 0
+    },
+    {
+      "time": 205.827,
+      "type": "bass",
+      "lane": 0
+    },
+    {
+      "time": 206.704,
+      "type": "light",
+      "lane": 1
+    },
+    {
+      "time": 206.887,
+      "type": "light",
+      "lane": 1
+    },
+    {
+      "time": 207.084,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 207.152,
+      "type": "light",
+      "lane": 1
+    },
+    {
+      "time": 207.289,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 207.425,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 207.494,
+      "type": "melody",
+      "lane": 3
+    },
+    {
+      "time": 207.589,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 207.685,
+      "type": "light",
+      "lane": 1
+    },
+    {
+      "time": 207.972,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 208.164,
+      "type": "light",
+      "lane": 1
+    },
+    {
+      "time": 208.26,
+      "type": "melody",
+      "lane": 3
+    },
+    {
+      "time": 208.356,
+      "type": "bass",
+      "lane": 0
+    },
+    {
+      "time": 208.643,
+      "type": "melody",
+      "lane": 3
+    },
+    {
+      "time": 208.739,
+      "type": "bass",
+      "lane": 0
+    },
+    {
+      "time": 208.93,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 209.026,
+      "type": "vocal",
+      "lane": 2,
+      "duration": 0.854
+    },
+    {
+      "time": 209.117,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 209.392,
+      "type": "melody",
+      "lane": 3,
+      "duration": 2.528
+    },
+    {
+      "time": 209.575,
+      "type": "bass",
+      "lane": 0
+    },
+    {
+      "time": 209.666,
+      "type": "light",
+      "lane": 1
+    },
+    {
+      "time": 209.85,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 210.036,
+      "type": "bass",
+      "lane": 0
+    },
+    {
+      "time": 210.129,
+      "type": "vocal",
+      "lane": 2,
+      "duration": 2.429
+    },
+    {
+      "time": 210.408,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 210.785,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 210.998,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 211.143,
+      "type": "light",
+      "lane": 1
+    },
+    {
+      "time": 211.217,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 211.365,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 211.929,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 211.995,
+      "type": "melody",
+      "lane": 3
+    },
+    {
+      "time": 212.196,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 212.48,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 212.551,
+      "type": "light",
+      "lane": 1
+    },
+    {
+      "time": 212.693,
+      "type": "light",
+      "lane": 1
+    },
+    {
+      "time": 212.764,
+      "type": "melody",
+      "lane": 3,
+      "duration": 1.836
+    },
+    {
+      "time": 212.841,
+      "type": "bass",
+      "lane": 0
+    },
+    {
+      "time": 212.918,
+      "type": "light",
+      "lane": 1
+    },
+    {
+      "time": 212.995,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 213.072,
+      "type": "light",
+      "lane": 1
+    },
+    {
+      "time": 213.149,
+      "type": "bass",
+      "lane": 0
+    },
+    {
+      "time": 213.226,
+      "type": "light",
+      "lane": 1
+    },
+    {
+      "time": 213.303,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 213.451,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 213.664,
+      "type": "vocal",
+      "lane": 2,
+      "duration": 1.016
+    },
+    {
+      "time": 213.806,
+      "type": "light",
+      "lane": 1
+    },
+    {
+      "time": 213.878,
+      "type": "bass",
+      "lane": 0
+    },
+    {
+      "time": 213.949,
+      "type": "light",
+      "lane": 1
+    },
+    {
+      "time": 214.015,
+      "type": "bass",
+      "lane": 0
+    },
+    {
+      "time": 214.216,
+      "type": "bass",
+      "lane": 0
+    },
+    {
+      "time": 214.551,
+      "type": "bass",
+      "lane": 0
+    },
+    {
+      "time": 214.687,
+      "type": "melody",
+      "lane": 3,
+      "duration": 1.313
+    },
+    {
+      "time": 214.892,
+      "type": "bass",
+      "lane": 0
+    },
+    {
+      "time": 214.96,
+      "type": "vocal",
+      "lane": 2,
+      "duration": 1.124
+    },
+    {
+      "time": 215.237,
+      "type": "bass",
+      "lane": 0
+    },
+    {
+      "time": 215.307,
+      "type": "light",
+      "lane": 1
+    },
+    {
+      "time": 215.377,
+      "type": "bass",
+      "lane": 0
+    },
+    {
+      "time": 215.725,
+      "type": "light",
+      "lane": 1
+    },
+    {
+      "time": 215.934,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 216.073,
+      "type": "melody",
+      "lane": 3,
+      "duration": 1.167
+    },
+    {
+      "time": 216.143,
+      "type": "bass",
+      "lane": 0
+    },
+    {
+      "time": 216.416,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 216.689,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 216.831,
+      "type": "vocal",
+      "lane": 2,
+      "duration": 0.929
+    },
+    {
+      "time": 216.902,
+      "type": "bass",
+      "lane": 0
+    },
+    {
+      "time": 217.044,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 217.186,
+      "type": "light",
+      "lane": 1
+    },
+    {
+      "time": 217.258,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 217.318,
+      "type": "melody",
+      "lane": 3
+    },
+    {
+      "time": 217.379,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 217.501,
+      "type": "bass",
+      "lane": 0
+    },
+    {
+      "time": 217.562,
+      "type": "melody",
+      "lane": 3,
+      "duration": 1.038
+    },
+    {
+      "time": 217.867,
+      "type": "vocal",
+      "lane": 2,
+      "duration": 2.681
+    },
+    {
+      "time": 217.928,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 218.233,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 218.69,
+      "type": "melody",
+      "lane": 3,
+      "duration": 1.79
+    },
+    {
+      "time": 218.897,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 219.111,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 219.253,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 219.475,
+      "type": "light",
+      "lane": 1
+    },
+    {
+      "time": 219.55,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 219.777,
+      "type": "light",
+      "lane": 1
+    },
+    {
+      "time": 220.128,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 220.532,
+      "type": "melody",
+      "lane": 3,
+      "duration": 1.188
+    },
+    {
+      "time": 220.81,
+      "type": "vocal",
+      "lane": 2,
+      "duration": 1.695
+    },
+    {
+      "time": 220.949,
+      "type": "light",
+      "lane": 1
+    },
+    {
+      "time": 221.309,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 221.804,
+      "type": "melody",
+      "lane": 3,
+      "duration": 2.596
+    },
+    {
+      "time": 221.872,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 222.424,
+      "type": "light",
+      "lane": 1
+    },
+    {
+      "time": 222.494,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 222.703,
+      "type": "light",
+      "lane": 1
+    },
+    {
+      "time": 222.842,
+      "type": "bass",
+      "lane": 0
+    },
+    {
+      "time": 222.981,
+      "type": "light",
+      "lane": 1
+    },
+    {
+      "time": 223.051,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 223.26,
+      "type": "light",
+      "lane": 1
+    },
+    {
+      "time": 223.332,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 223.623,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 223.768,
+      "type": "vocal",
+      "lane": 2,
+      "duration": 1.764
+    },
+    {
+      "time": 223.911,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 224.125,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 224.409,
+      "type": "bass",
+      "lane": 0
+    },
+    {
+      "time": 224.48,
+      "type": "light",
+      "lane": 1
+    },
+    {
+      "time": 224.551,
+      "type": "bass",
+      "lane": 0
+    },
+    {
+      "time": 224.694,
+      "type": "light",
+      "lane": 1
+    },
+    {
+      "time": 224.907,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 225.045,
+      "type": "light",
+      "lane": 1
+    },
+    {
+      "time": 225.112,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 225.245,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 225.445,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 225.657,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 225.73,
+      "type": "light",
+      "lane": 1
+    },
+    {
+      "time": 225.875,
+      "type": "bass",
+      "lane": 0
+    },
+    {
+      "time": 225.948,
+      "type": "light",
+      "lane": 1
+    },
+    {
+      "time": 226.093,
+      "type": "bass",
+      "lane": 0
+    },
+    {
+      "time": 226.232,
+      "type": "bass",
+      "lane": 0
+    },
+    {
+      "time": 226.302,
+      "type": "melody",
+      "lane": 3,
+      "duration": 2.578
+    },
+    {
+      "time": 226.371,
+      "type": "bass",
+      "lane": 0
+    },
+    {
+      "time": 226.511,
+      "type": "vocal",
+      "lane": 2
+    },
+    {
+      "time": 226.58,
+      "type": "bass",
+      "lane": 0
+    },
+    {
+      "time": 226.723,
+      "type": "vocal",
+      "lane": 2
+    },
+    {
+      "time": 226.868,
+      "type": "bass",
+      "lane": 0
+    },
+    {
+      "time": 226.94,
+      "type": "light",
+      "lane": 1
+    },
+    {
+      "time": 227.013,
+      "type": "vocal",
+      "lane": 2
+    },
+    {
+      "time": 227.297,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 227.498,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 227.631,
+      "type": "light",
+      "lane": 1
+    },
+    {
+      "time": 227.698,
+      "type": "bass",
+      "lane": 0
+    },
+    {
+      "time": 227.765,
+      "type": "vocal",
+      "lane": 2,
+      "duration": 1.298
+    },
+    {
+      "time": 227.91,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 228.127,
+      "type": "bass",
+      "lane": 0
+    },
+    {
+      "time": 228.416,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 228.629,
+      "type": "bass",
+      "lane": 0
+    },
+    {
+      "time": 228.772,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 228.985,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 229.127,
+      "type": "bass",
+      "lane": 0
+    },
+    {
+      "time": 229.198,
+      "type": "light",
+      "lane": 1
+    },
+    {
+      "time": 229.341,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 229.483,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 229.554,
+      "type": "melody",
+      "lane": 3,
+      "duration": 1.286
+    },
+    {
+      "time": 229.838,
+      "type": "bass",
+      "lane": 0
+    },
+    {
+      "time": 229.909,
+      "type": "light",
+      "lane": 1
+    },
+    {
+      "time": 229.981,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 230.12,
+      "type": "vocal",
+      "lane": 2
+    },
+    {
+      "time": 230.325,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 230.393,
+      "type": "vocal",
+      "lane": 2
+    },
+    {
+      "time": 230.529,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 230.667,
+      "type": "light",
+      "lane": 1
+    },
+    {
+      "time": 230.737,
+      "type": "vocal",
+      "lane": 2,
+      "duration": 1.741
+    },
+    {
+      "time": 230.806,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 230.876,
+      "type": "light",
+      "lane": 1
+    },
+    {
+      "time": 230.946,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 231.085,
+      "type": "light",
+      "lane": 1
+    },
+    {
+      "time": 231.433,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 231.503,
+      "type": "melody",
+      "lane": 3
+    },
+    {
+      "time": 231.642,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 231.78,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 231.985,
+      "type": "bass",
+      "lane": 0
+    },
+    {
+      "time": 232.121,
+      "type": "bass",
+      "lane": 0
+    },
+    {
+      "time": 232.189,
+      "type": "light",
+      "lane": 1
+    },
+    {
+      "time": 232.32,
+      "type": "melody",
+      "lane": 3
+    },
+    {
+      "time": 232.382,
+      "type": "bass",
+      "lane": 0
+    },
+    {
+      "time": 232.57,
+      "type": "bass",
+      "lane": 0
+    },
+    {
+      "time": 232.632,
+      "type": "melody",
+      "lane": 3
+    },
+    {
+      "time": 232.694,
+      "type": "bass",
+      "lane": 0
+    },
+    {
+      "time": 232.948,
+      "type": "bass",
+      "lane": 0
+    },
+    {
+      "time": 233.012,
+      "type": "vocal",
+      "lane": 2,
+      "duration": 1.706
+    },
+    {
+      "time": 233.076,
+      "type": "bass",
+      "lane": 0
+    },
+    {
+      "time": 233.33,
+      "type": "melody",
+      "lane": 3
+    },
+    {
+      "time": 233.392,
+      "type": "bass",
+      "lane": 0
+    },
+    {
+      "time": 233.517,
+      "type": "bass",
+      "lane": 0
+    },
+    {
+      "time": 233.704,
+      "type": "light",
+      "lane": 1
+    },
+    {
+      "time": 233.767,
+      "type": "melody",
+      "lane": 3,
+      "duration": 0.993
+    },
+    {
+      "time": 233.915,
+      "type": "bass",
+      "lane": 0
+    },
+    {
+      "time": 233.989,
+      "type": "light",
+      "lane": 1
+    },
+    {
+      "time": 234.063,
+      "type": "bass",
+      "lane": 0
+    },
+    {
+      "time": 234.137,
+      "type": "light",
+      "lane": 1
+    },
+    {
+      "time": 234.285,
+      "type": "bass",
+      "lane": 0
+    },
+    {
+      "time": 234.429,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 234.638,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 234.777,
+      "type": "bass",
+      "lane": 0
+    },
+    {
+      "time": 234.847,
+      "type": "melody",
+      "lane": 3,
+      "duration": 2.593
+    },
+    {
+      "time": 234.986,
+      "type": "bass",
+      "lane": 0
+    },
+    {
+      "time": 235.125,
+      "type": "bass",
+      "lane": 0
+    },
+    {
+      "time": 235.195,
+      "type": "light",
+      "lane": 1
+    },
+    {
+      "time": 235.265,
+      "type": "vocal",
+      "lane": 2,
+      "duration": 2.598
+    },
+    {
+      "time": 235.334,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 235.474,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 235.613,
+      "type": "bass",
+      "lane": 0
+    },
+    {
+      "time": 235.961,
+      "type": "light",
+      "lane": 1
+    },
+    {
+      "time": 236.031,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 236.508,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 236.648,
+      "type": "bass",
+      "lane": 0
+    },
+    {
+      "time": 236.79,
+      "type": "bass",
+      "lane": 0
+    },
+    {
+      "time": 236.861,
+      "type": "light",
+      "lane": 1
+    },
+    {
+      "time": 237.003,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 237.145,
+      "type": "bass",
+      "lane": 0
+    },
+    {
+      "time": 237.288,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 237.43,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 237.572,
+      "type": "light",
+      "lane": 1
+    },
+    {
+      "time": 237.714,
+      "type": "light",
+      "lane": 1
+    },
+    {
+      "time": 237.851,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 238.055,
+      "type": "bass",
+      "lane": 0
+    },
+    {
+      "time": 238.192,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 238.26,
+      "type": "vocal",
+      "lane": 2
+    },
+    {
+      "time": 238.317,
+      "type": "light",
+      "lane": 1
+    },
+    {
+      "time": 238.373,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 238.6,
+      "type": "bass",
+      "lane": 0
+    },
+    {
+      "time": 238.962,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 239.025,
+      "type": "vocal",
+      "lane": 2,
+      "duration": 2.462
+    },
+    {
+      "time": 239.348,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 239.485,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 239.689,
+      "type": "bass",
+      "lane": 0
+    },
+    {
+      "time": 239.877,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 239.996,
+      "type": "bass",
+      "lane": 0
+    },
+    {
+      "time": 240.174,
+      "type": "bass",
+      "lane": 0
+    },
+    {
+      "time": 240.421,
+      "type": "light",
+      "lane": 1
+    },
+    {
+      "time": 240.483,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 240.608,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 240.733,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 241.0,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 241.2,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 241.546,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 241.731,
+      "type": "bass",
+      "lane": 0
+    },
+    {
+      "time": 241.917,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 242.01,
+      "type": "melody",
+      "lane": 3
+    },
+    {
+      "time": 242.081,
+      "type": "bass",
+      "lane": 0
+    },
+    {
+      "time": 242.152,
+      "type": "vocal",
+      "lane": 2,
+      "duration": 1.134
+    },
+    {
+      "time": 242.294,
+      "type": "bass",
+      "lane": 0
+    },
+    {
+      "time": 242.366,
+      "type": "melody",
+      "lane": 3
+    },
+    {
+      "time": 242.508,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 242.718,
+      "type": "light",
+      "lane": 1
+    },
+    {
+      "time": 242.858,
+      "type": "light",
+      "lane": 1
+    },
+    {
+      "time": 242.997,
+      "type": "bass",
+      "lane": 0
+    },
+    {
+      "time": 243.136,
+      "type": "melody",
+      "lane": 3,
+      "duration": 1.384
+    },
+    {
+      "time": 243.278,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 243.421,
+      "type": "light",
+      "lane": 1
+    },
+    {
+      "time": 243.492,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 243.705,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 243.844,
+      "type": "bass",
+      "lane": 0
+    },
+    {
+      "time": 243.984,
+      "type": "bass",
+      "lane": 0
+    },
+    {
+      "time": 244.123,
+      "type": "bass",
+      "lane": 0
+    },
+    {
+      "time": 244.193,
+      "type": "light",
+      "lane": 1
+    },
+    {
+      "time": 244.262,
+      "type": "bass",
+      "lane": 0
+    },
+    {
+      "time": 244.399,
+      "type": "bass",
+      "lane": 0
+    },
+    {
+      "time": 244.603,
+      "type": "melody",
+      "lane": 3,
+      "duration": 2.397
+    },
+    {
+      "time": 244.672,
+      "type": "bass",
+      "lane": 0
+    },
+    {
+      "time": 244.808,
+      "type": "bass",
+      "lane": 0
+    },
+    {
+      "time": 244.95,
+      "type": "bass",
+      "lane": 0
+    },
+    {
+      "time": 245.021,
+      "type": "vocal",
+      "lane": 2,
+      "duration": 1.702
+    },
+    {
+      "time": 245.235,
+      "type": "bass",
+      "lane": 0
+    },
+    {
+      "time": 245.306,
+      "type": "light",
+      "lane": 1
+    },
+    {
+      "time": 245.377,
+      "type": "bass",
+      "lane": 0
+    },
+    {
+      "time": 245.59,
+      "type": "bass",
+      "lane": 0
+    },
+    {
+      "time": 245.732,
+      "type": "bass",
+      "lane": 0
+    },
+    {
+      "time": 246.085,
+      "type": "bass",
+      "lane": 0
+    },
+    {
+      "time": 246.294,
+      "type": "bass",
+      "lane": 0
+    },
+    {
+      "time": 246.433,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 246.645,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 246.787,
+      "type": "light",
+      "lane": 1
+    },
+    {
+      "time": 247.001,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 247.072,
+      "type": "melody",
+      "lane": 3
+    },
+    {
+      "time": 247.217,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 247.29,
+      "type": "vocal",
+      "lane": 2,
+      "duration": 1.685
+    },
+    {
+      "time": 247.435,
+      "type": "bass",
+      "lane": 0
+    },
+    {
+      "time": 247.58,
+      "type": "melody",
+      "lane": 3,
+      "duration": 1.18
+    },
+    {
+      "time": 247.652,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 247.931,
+      "type": "light",
+      "lane": 1
+    },
+    {
+      "time": 248.07,
+      "type": "bass",
+      "lane": 0
+    },
+    {
+      "time": 248.21,
+      "type": "bass",
+      "lane": 0
+    },
+    {
+      "time": 248.346,
+      "type": "bass",
+      "lane": 0
+    },
+    {
+      "time": 248.483,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 248.619,
+      "type": "bass",
+      "lane": 0
+    },
+    {
+      "time": 248.687,
+      "type": "light",
+      "lane": 1
+    },
+    {
+      "time": 248.816,
+      "type": "melody",
+      "lane": 3,
+      "duration": 2.584
+    },
+    {
+      "time": 248.877,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 249.06,
+      "type": "light",
+      "lane": 1
+    },
+    {
+      "time": 249.121,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 249.243,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 249.304,
+      "type": "light",
+      "lane": 1
+    },
+    {
+      "time": 249.426,
+      "type": "light",
+      "lane": 1
+    },
+    {
+      "time": 249.487,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 249.67,
+      "type": "vocal",
+      "lane": 2,
+      "duration": 2.678
+    },
+    {
+      "time": 249.796,
+      "type": "light",
+      "lane": 1
+    },
+    {
+      "time": 249.861,
+      "type": "bass",
+      "lane": 0
+    },
+    {
+      "time": 249.927,
+      "type": "light",
+      "lane": 1
+    },
+    {
+      "time": 249.992,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 250.122,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 250.253,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 250.536,
+      "type": "bass",
+      "lane": 0
+    },
+    {
+      "time": 250.77,
+      "type": "bass",
+      "lane": 0
+    },
+    {
+      "time": 250.961,
+      "type": "bass",
+      "lane": 0
+    },
+    {
+      "time": 251.089,
+      "type": "bass",
+      "lane": 0
+    },
+    {
+      "time": 251.285,
+      "type": "bass",
+      "lane": 0
+    },
+    {
+      "time": 251.421,
+      "type": "bass",
+      "lane": 0
+    },
+    {
+      "time": 251.694,
+      "type": "bass",
+      "lane": 0
+    },
+    {
+      "time": 251.762,
+      "type": "melody",
+      "lane": 3,
+      "duration": 2.598
+    },
+    {
+      "time": 251.823,
+      "type": "bass",
+      "lane": 0
+    },
+    {
+      "time": 251.884,
+      "type": "light",
+      "lane": 1
+    },
+    {
+      "time": 252.006,
+      "type": "light",
+      "lane": 1
+    },
+    {
+      "time": 252.067,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 252.189,
+      "type": "bass",
+      "lane": 0
+    },
+    {
+      "time": 252.433,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 252.494,
+      "type": "vocal",
+      "lane": 2
+    },
+    {
+      "time": 252.677,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 252.803,
+      "type": "light",
+      "lane": 1
+    },
+    {
+      "time": 252.868,
+      "type": "bass",
+      "lane": 0
+    },
+    {
+      "time": 252.999,
+      "type": "light",
+      "lane": 1
+    },
+    {
+      "time": 253.064,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 253.195,
+      "type": "light",
+      "lane": 1
+    },
+    {
+      "time": 253.26,
+      "type": "vocal",
+      "lane": 2
+    },
+    {
+      "time": 253.354,
+      "type": "bass",
+      "lane": 0
+    },
+    {
+      "time": 253.543,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 253.732,
+      "type": "bass",
+      "lane": 0
+    },
+    {
+      "time": 253.92,
+      "type": "light",
+      "lane": 1
+    },
+    {
+      "time": 254.015,
+      "type": "vocal",
+      "lane": 2,
+      "duration": 1.241
+    },
+    {
+      "time": 254.108,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 254.293,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 254.665,
+      "type": "bass",
+      "lane": 0
+    },
+    {
+      "time": 254.851,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 255.129,
+      "type": "light",
+      "lane": 1
+    },
+    {
+      "time": 255.222,
+      "type": "bass",
+      "lane": 0
+    },
+    {
+      "time": 255.408,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 255.595,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 255.784,
+      "type": "light",
+      "lane": 1
+    },
+    {
+      "time": 255.972,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 256.161,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 256.255,
+      "type": "light",
+      "lane": 1
+    },
+    {
+      "time": 256.348,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 256.534,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 256.906,
+      "type": "light",
+      "lane": 1
+    },
+    {
+      "time": 256.998,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 257.281,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 257.47,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 257.846,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 258.032,
+      "type": "light",
+      "lane": 1
+    },
+    {
+      "time": 258.218,
+      "type": "light",
+      "lane": 1
+    },
+    {
+      "time": 258.496,
+      "type": "heavy",
+      "lane": 0
+    },
+    {
+      "time": 258.753,
+      "type": "light",
+      "lane": 1
+    }
+  ],
+  "audio": "../歌曲/Halo.mp3",
+  "hold_version": 1
+}

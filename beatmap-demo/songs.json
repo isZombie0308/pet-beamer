@@ -1,16 +1,16 @@
 {
     "songs":  [
                   {
-                      "name":  "遇见",
-                      "audio":  "../歌曲/遇见.mp3",
-                      "chart":  "charts/841b6e3e2dbc4b0c.json",
+                      "name":  "Viva La Vida",
+                      "audio":  "../歌曲/Viva La Vida.mp3",
+                      "chart":  "charts/4f46549cd96f53cf.json",
                       "stems":  {
-                                    "drums":  "stems/841b6e3e2dbc4b0c-htdemucs/drums.wav",
-                                    "bass":  "stems/841b6e3e2dbc4b0c-htdemucs/bass.wav",
-                                    "vocals":  "stems/841b6e3e2dbc4b0c-htdemucs/vocals.wav",
-                                    "other":  "stems/841b6e3e2dbc4b0c-htdemucs/other.wav"
+                                    "drums":  "stems/4f46549cd96f53cf-htdemucs/drums.wav",
+                                    "bass":  "stems/4f46549cd96f53cf-htdemucs/bass.wav",
+                                    "vocals":  "stems/4f46549cd96f53cf-htdemucs/vocals.wav",
+                                    "other":  "stems/4f46549cd96f53cf-htdemucs/other.wav"
                                 },
-                      "notes":  946
+                      "notes":  1021
                   },
                   {
                       "name":  "世界贈予我的",
@@ -37,16 +37,76 @@
                       "notes":  940
                   },
                   {
-                      "name":  "Viva La Vida",
-                      "audio":  "../歌曲/Viva La Vida.mp3",
-                      "chart":  "charts/4f46549cd96f53cf.json",
+                      "name":  "遇见",
+                      "audio":  "../歌曲/遇见.mp3",
+                      "chart":  "charts/841b6e3e2dbc4b0c.json",
                       "stems":  {
-                                    "drums":  "stems/4f46549cd96f53cf-htdemucs/drums.wav",
-                                    "bass":  "stems/4f46549cd96f53cf-htdemucs/bass.wav",
-                                    "vocals":  "stems/4f46549cd96f53cf-htdemucs/vocals.wav",
-                                    "other":  "stems/4f46549cd96f53cf-htdemucs/other.wav"
+                                    "drums":  "stems/841b6e3e2dbc4b0c-htdemucs/drums.wav",
+                                    "bass":  "stems/841b6e3e2dbc4b0c-htdemucs/bass.wav",
+                                    "vocals":  "stems/841b6e3e2dbc4b0c-htdemucs/vocals.wav",
+                                    "other":  "stems/841b6e3e2dbc4b0c-htdemucs/other.wav"
                                 },
-                      "notes":  1021
+                      "notes":  946
+                  },
+                  {
+                      "name":  "A Thousand Miles",
+                      "audio":  "../歌曲/A Thousand Miles.mp3",
+                      "chart":  "charts/3b68f01f2574b6f9.json",
+                      "notes":  854
+                  },
+                  {
+                      "name":  "Ain\u0027t It Fun",
+                      "audio":  "../歌曲/Ain\u0027t It Fun.mp3",
+                      "chart":  "charts/06d730e0855733ba.json",
+                      "notes":  1636
+                  },
+                  {
+                      "name":  "Be Wild",
+                      "audio":  "../歌曲/Be Wild.mp3",
+                      "chart":  "charts/1bcf5934fe653ddf.json",
+                      "notes":  1277
+                  },
+                  {
+                      "name":  "Counting stars",
+                      "audio":  "../歌曲/Counting stars.mp3",
+                      "chart":  "charts/7e8d44fb285ac6a9.json",
+                      "notes":  1178
+                  },
+                  {
+                      "name":  "Don\u0027t delete the kisses",
+                      "audio":  "../歌曲/Don\u0027t delete the kisses.mp3",
+                      "chart":  "charts/86a7d6b751a4cd6e.json",
+                      "notes":  1371
+                  },
+                  {
+                      "name":  "golden hour (Piano Version)",
+                      "audio":  "../歌曲/golden hour (Piano Version).mp3",
+                      "chart":  "charts/566221ab2a3af058.json",
+                      "notes":  107
+                  },
+                  {
+                      "name":  "Halo",
+                      "audio":  "../歌曲/Halo.mp3",
+                      "chart":  "charts/6c32b0b6ee0af1f2.json",
+                      "notes":  1335
+                  },
+                  {
+                      "name":  "Only Time",
+                      "audio":  "../歌曲/Only Time.mp3",
+                      "chart":  "charts/8f7def68b57f3293.json",
+                      "notes":  650
+                  },
+                  {
+                      "name":  "Que Sera Sera",
+                      "audio":  "../歌曲/Que Sera Sera.mp3",
+                      "chart":  "charts/2efeae6d26ce2c8f.json",
+                      "notes":  704
+                  },
+                  {
+                      "name":  "Wolf Alice - How Can I Make It Ok_ (Official Video) [iEfxTD13eLM]",
+                      "audio":  "../歌曲/Wolf Alice - How Can I Make It Ok_ (Official Video) [iEfxTD13eLM].mp3",
+                      "chart":  "charts/16686abd91dfcd17.json",
+                      "notes":  1364
                   }
               ]
 }
